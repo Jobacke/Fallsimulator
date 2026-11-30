@@ -1,0 +1,867 @@
+{
+  "id": "hypo-001",
+  "titel": "Der Nachbar auf dem Sofa",
+  "leitbild": "hypoglykaemie",
+  "rolle": "notsan",
+  "schwierigkeit": "mittel",
+  "grundlage": "aelrd",
+  "status": "entwurf",
+  "revision": 1,
+  "geprueftAm": null,
+  "hinweis": "Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.",
+  "grundlagen": [
+    {
+      "eintrag": "hypoglykaemie",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "2c-hypoglykaemie",
+      "stand": "2025-11"
+    },
+    {
+      "eintrag": "glucose-40",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "thiamin",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "elektrolytloesung",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "xabcde",
+      "stand": "2024-07"
+    },
+    {
+      "eintrag": "delegation-2c",
+      "stand": "2022-05"
+    }
+  ],
+  "schritte": [
+    {
+      "phase": "meldebild",
+      "titel": "Alarmierung",
+      "text": "Dienstag, 09:40 Uhr. Die ILS alarmiert euch: männlich, ca. 60 Jahre, in seiner Wohnung, reagiert kaum. Die Nachbarin hat mit dem Zweitschlüssel aufgesperrt, weil er nicht wie verabredet zum Einkaufen gekommen ist. Ihr seid ein RTW, Anfahrt 6 Minuten.",
+      "frage": "Woran denkst du auf der Anfahrt?",
+      "erwartet": [],
+      "bewertung": "keine – Einstimmung"
+    },
+    {
+      "phase": "ersteindruck",
+      "titel": "In der Wohnung",
+      "text": "Die Wohnung ist kühl, das Fenster gekippt. Der Patient liegt auf dem Sofa, sehr hager, Stirn schweißnass. Auf Ansprache öffnet er die Augen und murmelt Unverständliches. Speichel im Mundwinkel, auf die Aufforderung zu schlucken reagiert er nicht zuverlässig. Keine Verletzungen, keine Blutung zu sehen. Auf dem Tisch: mehrere leere Flaschen und eine Tablettenschachtel „Glimepirid“.",
+      "frage": "Beschreibe deine Ersteinschätzung. Was erhebst du?",
+      "werte": [
+        {
+          "name": "Atemweg",
+          "begriffe": [
+            "atemweg",
+            "airway",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "frei, Patient atmet spontan"
+        },
+        {
+          "name": "Atmung",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "breathing",
+            "auskultation",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "AF 16/min, ruhig, seitengleich belüftet"
+        },
+        {
+          "name": "SpO2",
+          "begriffe": [
+            "spo2",
+            "sauerstoffsaettigung",
+            "saettigung",
+            "sättigung",
+            "pulsoxy"
+          ],
+          "wert": "95 %"
+        },
+        {
+          "name": "Puls/HF",
+          "begriffe": [
+            "puls",
+            "hf",
+            "herzfrequenz",
+            "kreislauf",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "102/min, regelmäßig, Radialispuls gut tastbar"
+        },
+        {
+          "name": "Blutdruck",
+          "begriffe": [
+            "rr",
+            "blutdruck"
+          ],
+          "wert": "135/80 mmHg"
+        },
+        {
+          "name": "EKG",
+          "begriffe": [
+            "ekg",
+            "monitor"
+          ],
+          "wert": "Sinustachykardie"
+        },
+        {
+          "name": "Blutzucker",
+          "begriffe": [
+            "bz",
+            "blutzucker",
+            "zucker",
+            "glukose messen",
+            "glucose messen"
+          ],
+          "wert": "38 mg/dl (2,1 mmol/l)"
+        },
+        {
+          "name": "Temperatur",
+          "begriffe": [
+            "temperatur",
+            "temp",
+            "fieber",
+            "koerpertemperatur",
+            "körpertemperatur"
+          ],
+          "wert": "35,2 °C"
+        },
+        {
+          "name": "Pupillen",
+          "begriffe": [
+            "pupillen",
+            "pupille"
+          ],
+          "wert": "mittelweit, isokor, prompt lichtreagibel"
+        },
+        {
+          "name": "Bewusstsein/Neurologie",
+          "begriffe": [
+            "bewusstsein",
+            "neurologie",
+            "neuro",
+            "disability",
+            "orientierung",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "öffnet die Augen auf Ansprache, verwaschene, unverständliche Sprache, bewegt alle Extremitäten, keine Seitenbetonung erkennbar"
+        },
+        {
+          "name": "Haut/Exposure",
+          "begriffe": [
+            "haut",
+            "exposure",
+            "bodycheck",
+            "entkleiden",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "kaltschweißig, keine Verletzungen, keine Einstichstellen"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "xabcde",
+          "art": "pflicht",
+          "text": "Strukturierte Ersteinschätzung nach xABCDE",
+          "begriffe": [
+            "xabcde",
+            "abcde",
+            "ersteinschaetzung",
+            "ersteinschätzung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Ersteinschätzung und initiale Beurteilung erfolgen nach xABCDE."
+        },
+        {
+          "id": "bz-messen",
+          "art": "pflicht",
+          "text": "Blutzucker messen",
+          "begriffe": [
+            "bz",
+            "blutzucker",
+            "zucker messen"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Einstieg in den Algorithmus: BZ < 70 mg/dl und klinische Manifestation der Hypoglykämie."
+        },
+        {
+          "id": "basismonitoring",
+          "art": "pflicht",
+          "text": "Basismonitoring vor Behandlungsbeginn: EKG, SpO2, Blutdruck",
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Monitoring"
+          },
+          "erklaerung": "Bei 2c-Maßnahmen: Basismonitoring (EKG, SpO2, Blutdruck) vor Behandlungsbeginn. Alle drei müssen genannt sein.",
+          "begriffsgruppen": [
+            [
+              "ekg",
+              "monitor"
+            ],
+            [
+              "spo2",
+              "saettigung",
+              "sättigung",
+              "pulsoxy"
+            ],
+            [
+              "rr",
+              "blutdruck"
+            ]
+          ]
+        },
+        {
+          "id": "temperatur",
+          "art": "pflicht",
+          "text": "Körpertemperatur messen",
+          "begriffe": [
+            "temperatur",
+            "temp",
+            "koerpertemperatur",
+            "körpertemperatur"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Schwere Hypoglykämien gehen häufig mit Hypothermie einher → Temperaturmessung. Zusätzlich gilt für 2c allgemein: Körpertemperatur mindestens einmal erheben."
+        }
+      ]
+    },
+    {
+      "phase": "vitalwerte",
+      "titel": "Einschätzung",
+      "text": "Du hast deine Werte. Der Zustand ist unverändert.",
+      "frage": "Wie lautet deine Arbeitsdiagnose? Brauchst du einen Notarzt – ja oder nein, und warum?",
+      "erwartet": [
+        {
+          "id": "vd-hypo",
+          "art": "pflicht",
+          "text": "V. a. Hypoglykämie: BZ < 70 mg/dl und klinische Manifestation (Bewusstseinsstörung, Schwitzen)",
+          "begriffe": [
+            "hypoglykaemie",
+            "hypoglykämie",
+            "unterzucker",
+            "unterzuckerung",
+            "hypo"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Checkbox typische klinische Manifestationen (mindestens 1 erfüllt)"
+          },
+          "erklaerung": "Mindestens eine typische Manifestation muss vorliegen – hier Bewusstseinsstörung und Schwitzen."
+        },
+        {
+          "id": "kein-kritisches-abc",
+          "art": "pflicht",
+          "text": "Kein kritisches ABC-Problem → 2c-Algorithmus anwendbar",
+          "begriffe": [
+            "kein kritisch",
+            "nicht kritisch",
+            "abc stabil",
+            "stabil",
+            "2c"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Ausschluss"
+          },
+          "erklaerung": "Beim nicht-traumatologischen Patienten erfordern nur kritische ABCDE-Probleme grundsätzlich den Notarzt."
+        },
+        {
+          "id": "na-entscheidung",
+          "art": "vertretbar",
+          "text": "Notarzt: Nachforderung zunächst zurückstellen ODER nachfordern – beides zulässig, mit Begründung",
+          "begriffe": [
+            "notarzt",
+            "na",
+            "nef",
+            "zurueckstellen",
+            "zurückstellen",
+            "nachfordern",
+            "nachalarmieren"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Liegt bei einem bewusstseinsgestörten, aber nicht kritischen Patienten eine Hypoglykämie als alleinige Ursache nahe, kann die Notarzt-Alarmierung zunächst zurückgestellt werden. Bessert sich der Zustand nach der Behandlung nicht eindeutig → Notarzt-Nachforderung."
+        }
+      ]
+    },
+    {
+      "phase": "rueckfragen",
+      "titel": "Die Nachbarin",
+      "text": "Die Nachbarin steht in der Tür und will helfen.",
+      "frage": "Was willst du von ihr wissen?",
+      "antworten": [
+        {
+          "begriffe": [
+            "vorerkrankung",
+            "krankheit",
+            "diabetes",
+            "zucker",
+            "krank"
+          ],
+          "antwort": "„Er hat Zucker, schon seit Jahren. Spritzen tut er nicht, nur die Tabletten da.“"
+        },
+        {
+          "begriffe": [
+            "medikament",
+            "tabletten",
+            "glimepirid",
+            "nimmt er",
+            "insulin"
+          ],
+          "antwort": "„Nur die Tabletten auf dem Tisch, jeden Morgen eine, sagt er.“"
+        },
+        {
+          "begriffe": [
+            "alkohol",
+            "trinkt",
+            "flaschen",
+            "essen",
+            "isst",
+            "ernaehrung",
+            "ernährung",
+            "gewicht",
+            "abgenommen"
+          ],
+          "antwort": "„Er trinkt seit Jahren viel, essen tut er kaum noch. Er hat im letzten Jahr bestimmt 15 Kilo abgenommen.“"
+        },
+        {
+          "begriffe": [
+            "wann",
+            "zuletzt",
+            "gestern",
+            "seit wann",
+            "letztes mal"
+          ],
+          "antwort": "„Gestern Abend um acht war er noch normal, da hat er mir die Zeitung gebracht.“"
+        },
+        {
+          "begriffe": [
+            "absicht",
+            "suizid",
+            "umbringen",
+            "lebensmuede",
+            "lebensmüde",
+            "sorgen",
+            "absichtlich"
+          ],
+          "antwort": "„Nein, davon weiß ich nichts. Er war gestern ganz normal.“"
+        },
+        {
+          "begriffe": [
+            "allergie",
+            "allergien",
+            "unvertraeglich",
+            "unverträglich"
+          ],
+          "antwort": "„Da weiß ich nichts.“"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "medikation-su",
+          "art": "pflicht",
+          "text": "Medikation erfragen → Sulfonylharnstoff (Glimepirid)",
+          "begriffe": [
+            "medikament",
+            "tabletten",
+            "glimepirid",
+            "sulfonylharnstoff",
+            "antidiabetika"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Besondere Vorsicht bei oraler Sulfonylharnstoff-Therapie (z. B. Glimepirid): ausgeprägte, langanhaltende Hypoglykämien mit schweren Rückfällen."
+        },
+        {
+          "id": "mangelernaehrung",
+          "art": "pflicht",
+          "text": "V. a. schwere Mangelernährung abklären (Kachexie, schwerer chronischer Alkoholabusus)",
+          "begriffe": [
+            "alkohol",
+            "trinkt",
+            "essen",
+            "ernaehrung",
+            "ernährung",
+            "abgenommen",
+            "gewicht",
+            "mangelernaehrung",
+            "mangelernährung",
+            "kachexie"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Checkbox V. a. schwere Mangelernährung (mindestens 1 erfüllt)"
+          },
+          "erklaerung": "Kachexie und schwerer chronischer Alkoholabusus stehen beide auf der Checkliste – mindestens ein Kriterium genügt. Das entscheidet über Thiamin."
+        },
+        {
+          "id": "suizid-abklaeren",
+          "art": "plus",
+          "text": "Hinweise auf absichtliche Einnahme abklären",
+          "begriffe": [
+            "absicht",
+            "suizid",
+            "absichtlich",
+            "lebensmuede",
+            "lebensmüde"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Bei Verdacht auf suizidale Verabreichung ist ein Kliniktransport obligat."
+        }
+      ]
+    },
+    {
+      "phase": "massnahmen",
+      "titel": "Behandlung",
+      "text": "Ihr habt alles, was ihr braucht.",
+      "frage": "Welche Maßnahmen ergreifst du – in welcher Reihenfolge und mit welcher Dosis?",
+      "erwartet": [
+        {
+          "id": "aufklaerung",
+          "art": "pflicht",
+          "text": "Patientenaufklärung bzw. mutmaßliche Einwilligung",
+          "begriffe": [
+            "aufklaerung",
+            "aufklärung",
+            "aufklaeren",
+            "aufklären",
+            "einwilligung",
+            "mutmasslich",
+            "mutmaßlich"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Aufklärung / Verweigerung"
+          },
+          "erklaerung": "Einwilligung nach Aufklärung bzw. mutmaßliche Einwilligung, im Protokoll dokumentieren. Der Algorithmus beginnt jeden Ast mit „Patientenaufklärung“."
+        },
+        {
+          "id": "iv-statt-oral",
+          "art": "pflicht",
+          "text": "Nicht sicher schluckfähig → i.v.-Weg (2c: IV-Zugang)",
+          "begriffe": [
+            "zugang",
+            "iv",
+            "i.v.",
+            "venenzugang",
+            "viggo",
+            "braunuele",
+            "braunüle"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "„Patient kann nicht sicher schlucken“ → 2c: IV-Zugang. Max. 2 Punktionsversuche, kein IO-Zugang."
+        },
+        {
+          "id": "thiamin-vor-glukose",
+          "art": "pflicht",
+          "text": "Thiamin 100 mg langsam (über eine Minute) i.v. – VOR der Glukosegabe",
+          "begriffe": [
+            "thiamin",
+            "vitamin b1",
+            "b1"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "V. a. schwere Mangelernährung → 2c: Thiamin 100 mg langsam IV, möglichst vor der Glukosegabe."
+        },
+        {
+          "id": "glukose-iv",
+          "art": "pflicht",
+          "text": "Glukose 40 % 50 ml (20 g) i.v. zu schnelllaufender Infusion",
+          "begriffe": [
+            "glukose",
+            "glucose",
+            "g40",
+            "glukose 40",
+            "glucose 40",
+            "50 ml",
+            "20 g"
+          ],
+          "quelle": {
+            "eintrag": "glucose-40",
+            "abschnitt": "2c-Delegation (Algorithmus Hypoglykämie)"
+          },
+          "erklaerung": "20 g (50 ml) intravenös, langsam zu einer möglichst schnell laufenden Infusion zur Verdünnung; große Sorgfalt, damit kein Paravasat der hochosmolaren Lösung entsteht."
+        },
+        {
+          "id": "traegerinfusion",
+          "art": "plus",
+          "text": "Trägerinfusion: balancierte Elektrolytlösung",
+          "begriffe": [
+            "infusion",
+            "elektrolyt",
+            "vollelektrolyt",
+            "jonosteril",
+            "sterofundin",
+            "traeger",
+            "träger"
+          ],
+          "quelle": {
+            "eintrag": "elektrolytloesung",
+            "abschnitt": "Indikation nach § 2a NotSanG"
+          },
+          "erklaerung": "Balancierte Elektrolytlösung als Träger-Infusionslösung zur i.v.-Medikamentenapplikation."
+        },
+        {
+          "id": "bz-kontrolle-5",
+          "art": "pflicht",
+          "text": "BZ-Kontrolle nach 5 Minuten; nur wenn BZ weiter < 70 mg/dl einmalige Repetition",
+          "begriffe": [
+            "kontrolle",
+            "nach 5",
+            "5 min",
+            "reevaluation",
+            "erneut messen",
+            "nachmessen",
+            "bz kontrolle"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Nach 5 Min.: BZ < 70 mg/dl? → ggf. erneut Glukose 40 % 50 ml IV → nach 5 Min. Reevaluation."
+        },
+        {
+          "id": "f-oral",
+          "art": "fehler",
+          "text": "Orale Glukose trotz nicht sicherer Schluckfähigkeit",
+          "begriffe": [
+            "oral",
+            "per os",
+            "p.o.",
+            "gel",
+            "traubenzucker",
+            "saft",
+            "cola"
+          ],
+          "nachfrage": "Hast du dem Patienten Glukose über den Mund gegeben?",
+          "quelle": {
+            "eintrag": "glucose-gel",
+            "abschnitt": "2c-Delegation (Algorithmus Hypoglykämie)"
+          },
+          "erklaerung": "Orale Glukose nur bei erhaltener Schluckfähigkeit."
+        },
+        {
+          "id": "f-glukose-vor-thiamin",
+          "art": "fehler",
+          "text": "Glukose vor Thiamin trotz V. a. schwere Mangelernährung",
+          "begriffe": [],
+          "pruefung": "reihenfolge:glukose-iv<thiamin-vor-glukose",
+          "nachfrage": "Hast du die Glukose vor dem Thiamin gegeben?",
+          "quelle": {
+            "eintrag": "thiamin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Thiamin-Gabe vor i.v./i.o.-Hypoglykämie-Ausgleich."
+        },
+        {
+          "id": "f-io",
+          "art": "fehler",
+          "text": "i.o.-Zugang nach misslungenem i.v.-Zugang im 2c-Weg",
+          "begriffe": [
+            "io",
+            "i.o.",
+            "intraossaer",
+            "intraossär",
+            "ez-io",
+            "bohr",
+            "ezio"
+          ],
+          "nachfrage": "Hast du im Rahmen der 2c-Delegation einen i.o.-Zugang gelegt?",
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Hinweise"
+          },
+          "erklaerung": "IV-Zugang: max. 2 Versuche – kein IO-Zugang. Bei dringender Behandlungsindikation → Notarzt."
+        }
+      ]
+    },
+    {
+      "phase": "verlauf",
+      "titel": "Fünf Minuten später",
+      "text": "BZ 104 mg/dl (5,8 mmol/l). Der Patient öffnet spontan die Augen, ist orientiert und spricht klar. Er setzt sich auf: „Mir geht's gut, danke. Ich ess jetzt was – ins Krankenhaus geh ich nicht.“",
+      "frage": "Wie geht es weiter?",
+      "erwartet": [
+        {
+          "id": "keine-repetition",
+          "art": "plus",
+          "text": "Keine zweite Glukosegabe, da BZ ≥ 70 mg/dl",
+          "begriffe": [
+            "keine weitere",
+            "keine zweite",
+            "keine repetition",
+            "nicht nochmal",
+            "nicht erneut"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Repetition ist ausgeschlossen, wenn der BZ wieder im Normbereich ist – bei fortbestehenden Symptomen an eine andere Ursache denken."
+        },
+        {
+          "id": "transport",
+          "art": "pflicht",
+          "text": "Transport in eine geeignete Behandlungseinrichtung",
+          "begriffe": [
+            "transport",
+            "klinik",
+            "krankenhaus",
+            "mitnehmen",
+            "einweisung"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Transport"
+          },
+          "erklaerung": "Nach 2c-Maßnahmen immer Transport in eine geeignete Behandlungseinrichtung; Verbleib vor Ort nur bei Transportverweigerung."
+        },
+        {
+          "id": "su-rueckfall",
+          "art": "pflicht",
+          "text": "Auf Rückfallgefahr durch den Sulfonylharnstoff hinweisen und vom Verzicht auf die Klinik dringend abraten",
+          "begriffe": [
+            "glimepirid",
+            "sulfonylharnstoff",
+            "rueckfall",
+            "rückfall",
+            "wieder unterzucker",
+            "erneut",
+            "lang anhaltend",
+            "langanhaltend",
+            "tabletten wirken"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Sulfonylharnstoffe: ausgeprägte, langanhaltende Hypoglykämien mit schweren Rückfällen – vom Verzicht auf Krankenhauseinweisung dringend abraten."
+        },
+        {
+          "id": "verweigerung",
+          "art": "pflicht",
+          "text": "Falls er weiter ablehnt: Einwilligungsfähigkeit feststellen, über Folgen aufklären, schriftlich mit Zeugen dokumentieren",
+          "begriffe": [
+            "einwilligungsfaehig",
+            "einwilligungsfähig",
+            "einwilligungsfaehigkeit",
+            "einwilligungsfähigkeit",
+            "unterschrift",
+            "unterschreiben",
+            "zeuge",
+            "zeugen",
+            "verweigerung",
+            "dokumentieren"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Aufklärung / Verweigerung"
+          },
+          "erklaerung": "Transportverweigerung: Einwilligungsfähigkeit korrekt feststellen, über Folgen aufklären, schriftlich mit Zeugen dokumentieren."
+        },
+        {
+          "id": "f-zuhause",
+          "art": "fehler",
+          "text": "Patient ohne Aufklärung über die Rückfallgefahr zu Hause belassen",
+          "begriffe": [
+            "zuhause lassen",
+            "zu hause lassen",
+            "daheim lassen",
+            "bleibt zuhause",
+            "bleibt zu hause",
+            "kein transport"
+          ],
+          "nachfrage": "Hast du den Patienten zu Hause gelassen, ohne ihn über die Rückfallgefahr aufzuklären?",
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Bei Sulfonylharnstoff-Therapie vom Verzicht auf Krankenhauseinweisung dringend abraten."
+        }
+      ],
+      "aufloesung": "Nach deiner Aufklärung lenkt er ein und fährt mit."
+    },
+    {
+      "phase": "uebergabe",
+      "titel": "Notaufnahme",
+      "text": "Ihr kommt in der Notaufnahme an. Die Pflegekraft und die Ärztin warten.",
+      "frage": "Übergib den Patienten.",
+      "hinweisBewertung": "Für ein Übergabeschema ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – bewertet werden nur die Inhalte. Grundlage ist die Mindestdokumentation bei 2c-Maßnahmen plus die Hinweise aus den Erläuterungen.",
+      "erwartet": [
+        {
+          "id": "ue-ausgangsbefund",
+          "art": "pflicht",
+          "text": "Ausgangsbefund: Bewusstseinsstörung, BZ 38 mg/dl",
+          "begriffe": [
+            "38",
+            "bewusstsein",
+            "bewusstseinsstoerung",
+            "bewusstseinsstörung",
+            "somnolent",
+            "eingetruebt",
+            "eingetrübt"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Klinisches Zustandsbild zu allen im Algorithmus abgefragten Aspekten."
+        },
+        {
+          "id": "ue-massnahmen",
+          "art": "pflicht",
+          "text": "Maßnahmen mit Dosis: Thiamin 100 mg i.v., Glukose 40 % 50 ml i.v.",
+          "begriffe": [
+            "thiamin",
+            "glukose",
+            "glucose",
+            "100 mg",
+            "50 ml",
+            "20 g"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Maßnahme, Medikament mit Dosis, Überwachung."
+        },
+        {
+          "id": "ue-verlauf",
+          "art": "pflicht",
+          "text": "Zustand nach Behandlung: BZ 104 mg/dl, wach und orientiert",
+          "begriffe": [
+            "104",
+            "wach",
+            "orientiert",
+            "gebessert",
+            "besser"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Zustandsveränderung nach Behandlung."
+        },
+        {
+          "id": "ue-su",
+          "art": "pflicht",
+          "text": "Einnahme von Glimepirid (Sulfonylharnstoff) → Rückfallgefahr",
+          "begriffe": [
+            "glimepirid",
+            "sulfonylharnstoff",
+            "rueckfall",
+            "rückfall"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Langanhaltende Hypoglykämien mit schweren Rückfällen möglich – für die Klinik entscheidend."
+        },
+        {
+          "id": "ue-mangel-temp",
+          "art": "plus",
+          "text": "Kachexie / Alkoholabusus und Temperatur 35,2 °C",
+          "begriffe": [
+            "alkohol",
+            "kachex",
+            "mangelernaehrung",
+            "mangelernährung",
+            "35",
+            "temperatur",
+            "unterkuehlt",
+            "unterkühlt",
+            "hypotherm"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoglykaemie",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Begründet die Thiamin-Gabe; Hypothermie ist bei schwerer Hypoglykämie häufig."
+        },
+        {
+          "id": "ue-2c",
+          "art": "plus",
+          "text": "Als 2c-Behandlung gekennzeichnet (Protokoll)",
+          "begriffe": [
+            "2c",
+            "delegation"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Kennzeichnung als „2c-Behandlung“ im elektronischen Einsatzprotokoll."
+        }
+      ]
+    }
+  ],
+  "lernpunkte": [
+    {
+      "text": "Nicht sicher schluckfähig → kein oraler Zucker, sondern 2c-IV-Weg.",
+      "eintrag": "2c-hypoglykaemie"
+    },
+    {
+      "text": "Kachexie oder schwerer chronischer Alkoholabusus → Thiamin 100 mg langsam i.v. VOR der Glukose.",
+      "eintrag": "thiamin"
+    },
+    {
+      "text": "Glukose 40 % 50 ml langsam zu schnelllaufender Infusion – Paravasat vermeiden; nach 5 Minuten BZ-Kontrolle.",
+      "eintrag": "glucose-40"
+    },
+    {
+      "text": "Sulfonylharnstoff (z. B. Glimepirid) → Rückfallgefahr: vom Verzicht auf die Klinik dringend abraten.",
+      "eintrag": "2c-hypoglykaemie"
+    },
+    {
+      "text": "Nicht kritischer Patient, Hypoglykämie als naheliegende alleinige Ursache → Notarzt darf zunächst zurückgestellt werden; ohne eindeutige Besserung nachfordern.",
+      "eintrag": "2c-hypoglykaemie"
+    }
+  ],
+  "einordnung": "Rechtsgrundlage in diesem Fall: 2c-Delegation (Patient nicht kritisch). Wäre der Patient kritisch und eine Wartezeit auf den Notarzt nicht vertretbar, gälte § 2a NotSanG (Glucose 40 % 20 g i.v./i.o., Thiamin 100 mg vorher) – mit Notarzt-Nachforderung.",
+  "quellenTitel": {
+    "2c-hypoglykaemie": "Hypoglykämie: Delegation von IV-Zugang, Infusion, Thiamin- und Glukosegabe",
+    "delegation-2c": "2c-Delegation – Grundsätze",
+    "elektrolytloesung": "Balancierte Elektrolytlösung (Acetat/Malat)",
+    "glucose-40": "Glucose 40 %",
+    "glucose-gel": "Glucose-Gel (oral)",
+    "hypoglykaemie": "Hypoglykämie",
+    "thiamin": "Thiamin (Vitamin B1)",
+    "xabcde": "Ersteinschätzung und initiale Beurteilung xABCDE"
+  }
+}

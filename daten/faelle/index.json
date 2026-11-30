@@ -1,0 +1,4 @@
+{
+  "hinweis": "Liste aller Falldateien in diesem Ordner. Neuer Fall: Datei anlegen, hier eintragen, in sw.js unter SHELL ergänzen.",
+  "faelle": ["hypo-001.json"]
+}
