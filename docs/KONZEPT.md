@@ -123,7 +123,7 @@ verstanden – die Begriffslisten wachsen deshalb mit (wie die Lernschleife bei 
 
 | Weg | Funktion |
 |---|---|
-| Automation morgens (iPhone, Persönliche Automation „Tageszeit“) | Kurzbefehl sucht im Kalender „Familie“ nach Einträgen „RNM“/„RNH“ mit Beginn heute oder gestern. Kein Treffer → Mitteilung „Fall des Tages wartet“. Treffer → nichts. |
+| Automation **9:30 Uhr** (iPhone, Persönliche Automation „Tageszeit“) | Kurzbefehl sucht im Kalender „Familie“ nach Einträgen „RNM“/„RNH“ mit Beginn heute oder gestern. Kein Treffer → Mitteilung „Fall des Tages wartet“. Treffer → nichts. |
 | „Hey Siri, Fall des Tages“ | öffnet `simulator.vjbackhaus.de/#/heute` – auch an Ruhetagen (dann freiwillig) |
 
 Kein Push-Server und keine Mail nötig (Web-Push bräuchte Cloud Functions → kostenpflichtiger Blaze-Tarif).
@@ -212,9 +212,10 @@ und Wissen RD übernommen. Quelle: `icons/gen_icons.py` (Vorschlag 1) → `icons
 | 0.1 ✅ | Gerüst, Login, Icon, Version, ein Fall spielbar (ohne Bewertung) |
 | 0.2 ✅ | Bewertung + Auswertung mit Links nach Wissen RD, Farben Anthrazit/Rubin/Gold |
 | 0.3 ✅ | Verlauf + Wiederholung, Fall des Tages (vorerst nur auf dem Gerät), Fälle Trauma-Schmerz und Anaphylaxie |
-| 0.3.x | Verlauf über Firestore zwischen Geräten abgleichen (braucht Regel-Ergänzung im Repo WissenRD) |
-| 0.4 | Kurzbefehle (Siri + Automation mit Dienstplan), Board-Kachel |
-| 0.5 | Fallsammlung: ein bis zwei Fälle je ÄLRD-Leitbild, alle von dir geprüft |
+
+| 0.4 ✅ | Kurzbefehle (Siri + Automation 9:30 Uhr mit RNM/RNH-Prüfung), Board-Kachel (Board 2.4.5) |
+| 0.5 | Verlauf über Firestore zwischen Geräten (und Safari ↔ Home-Bildschirm) abgleichen – braucht Regel-Ergänzung im Repo WissenRD |
+| 0.6 | Fallsammlung: ein bis zwei Fälle je ÄLRD-Leitbild, alle von dir geprüft |
 | später | Quiz-Einbindung, RS-Modus, optional KI-gestützte Bewertung freier Antworten |
 
 ---

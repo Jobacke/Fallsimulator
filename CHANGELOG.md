@@ -1,5 +1,8 @@
 # Änderungsprotokoll Fallsimulator
 
+## v0.4.0 (Build 6) – 2026-11-30
+- Siri-Kurzbefehle „Fall des Tages“ und „Fall des Tages – Morgen“ (9:30 Uhr, keine Mitteilung an RNM/RNH-Ruhetagen) mit Anleitung docs/KURZBEFEHL.md; Kachel im Board
+
 ## v0.3.1 (Build 5) – 2026-11-30
 - Fall „Glatteis vor der Bäckerei“ (trauma-001) fachlich freigegeben
 
