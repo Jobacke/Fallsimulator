@@ -1,6 +1,6 @@
 # Prüfansicht trauma-001 – „Glatteis vor der Bäckerei“
 
-Status: **entwurf** · Revision 1 · Rolle notsan · Schwierigkeit mittel
+Status: **geprueft** · Revision 1 · Rolle notsan · Schwierigkeit mittel
 
 > Patientin, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.
 

@@ -1,5 +1,8 @@
 # Änderungsprotokoll Fallsimulator
 
+## v0.3.1 (Build 5) – 2026-11-30
+- Fall „Glatteis vor der Bäckerei“ (trauma-001) fachlich freigegeben
+
 ## v0.3.0 (Build 4) – 2026-11-30
 - Verlauf und Wiederholung (2 · 7 · 21 · 60 Tage), Auswahl „Fall des Tages“ (fällige Wiederholung zuerst), Kennzahlen und häufigste Lücken; zwei neue Fälle als Entwurf: „Glatteis vor der Bäckerei“ (2c traumatischer Schmerz) und „Wespe auf der Gartenparty“ (Anaphylaxie)
 
