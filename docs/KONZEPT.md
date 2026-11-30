@@ -43,23 +43,23 @@ wird jeder betroffene Fall automatisch auf **„neu prüfen“** gesetzt und nic
                                                │ Firebase-Projekt         │
                                                │ „wissen-rd“ (EU)         │
                                                │  eintraege   (Wissen RD) │◀─ nur lesen
-                                               │  sim_faelle  (Fälle)     │
-                                               │  sim_verlauf (deine      │
-                                               │   Ergebnisse, Wiederh.)  │
+                                               │  sim_nutzer/{uid}        │
+                                               │   Verlauf, Wiederholung, │
+                                               │   laufende Fälle         │
                                                └──────────────────────────┘
 ```
 
 | Baustein | Entscheidung | Warum |
 |---|---|---|
 | Eigene PWA | Repo `Jobacke/Fallsimulator`, GitHub Pages, CNAME `simulator.vjbackhaus.de` | Fall-Logik passt nicht in ein Nachschlagewerk |
-| Firebase | **gleiches Projekt `wissen-rd`**, neue Sammlungen `sim_faelle`, `sim_verlauf` | Ein Login, ÄLRD-Einträge direkt lesbar, nichts doppelt gepflegt |
+| Firebase | **gleiches Projekt `wissen-rd`**, Sammlung `sim_nutzer/{uid}` für deinen Stand; die Fälle selbst liegen als JSON im Repo | Ein Login, nichts doppelt gepflegt |
 | Verweise | Auswertung verlinkt auf `https://wissen.vjbackhaus.de/#/e/<eintrag-id>` | Ein Tipp – und du bist im Algorithmus |
 | Board | neue Kachel „Simulator“ | wie die anderen Apps |
 
 **Wichtig – Firestore-Regeln:** Regeln gelten pro Firebase-Projekt, nicht pro App. Die Regeln werden
 deshalb weiter **nur im Repo WissenRD** (`firestore.rules`) gepflegt und dort um die zwei neuen Sammlungen
 ergänzt – sonst überschreibt beim nächsten Veröffentlichen die eine App die Regeln der anderen.
-`sim_faelle`: lesen + schreiben nur dein Konto. `sim_verlauf`: lesen + schreiben nur dein Konto.
+`sim_nutzer/{uid}/…`: lesen + schreiben nur dein Konto (und nur im eigenen Pfad).
 Das Siri-Lesekonto bekommt keinen Zugriff (der Kurzbefehl öffnet nur die App).
 
 ---
@@ -166,12 +166,26 @@ in Fällen und in der Wiederholung nutzen; nicht belegbare Fragen bleiben drauß
 
 ---
 
-## 10. Datenmodell (Firestore)
+## 10. Datenmodell
 
-**`sim_faelle/<id>`** – Aufbau siehe `daten/faelle/hypo-001.json`:
+**Fälle:** `daten/faelle/*.json` im Repo (Aufbau siehe `hypo-001.json`) – Felder `id`, `titel`, `thema`, `leitbild`, `rolle`,
+`schwierigkeit`, `grundlage`, `status` (`entwurf` · `geprueft` · `neu-pruefen`), `revision`, `geprueftAm`, `grundlagen[]`
+(`{eintrag, stand}`), `schritte[]` (`{phase, titel, text, frage, werte[], antworten[], erwartet[], aufloesung}`),
+`erwartet[]` (`{id, art, text, begriffe[] | begriffsgruppen[][], quelle{eintrag, abschnitt}, erklaerung, nachfrage, betrifft}`),
+`lernpunkte[]`, `einordnung`, `quellenTitel` (vom Prüfskript gesetzt).
 
-| Feld | Inhalt |
-|---|---|
+**Dein Stand (ab v0.5, nur wenn angemeldet) – Firestore `sim_nutzer/{uid}`:**
+
+| Ort | Inhalt | Zusammenführen |
+|---|---|---|
+| Dokument `sim_nutzer/{uid}` | `wdh` (je Fall Stufe, fällig, stand), `heute` (Fall des Tages), `entwuerfe`, Löschmarken | Wiederholung: neuerer `stand` gewinnt · Fall des Tages: zuerst festgelegter gilt |
+| `…/verlauf/{zeit_fall}` | je gespieltem Fall Datum, Punkte, Prozent, Gefehlt, Fehler | Vereinigung (wird nur ergänzt) |
+| `…/laeufe/{fall}` | laufender Fall (JSON) + `geaendert` | neuere Änderung gewinnt |
+
+Löschen (Verlauf bzw. laufende Fälle) setzt eine Löschmarke, damit andere Geräte nichts wieder hochladen.
+Ohne Anmeldung liegt alles nur im Speicher des Geräts. Safari und Home-Bildschirm-App gelten als zwei Geräte.
+
+---|---|
 | `id`, `titel`, `leitbild` | `hypo-001`, Fallname, Wissen-RD-ID des Leitbilds |
 | `rolle`, `schwierigkeit` | `notsan`, `leicht`/`mittel`/`schwer` |
 | `grundlage` | `aelrd` oder `fremd` (dann Pflichtfeld `fremdquelle`) |
@@ -214,7 +228,7 @@ und Wissen RD übernommen. Quelle: `icons/gen_icons.py` (Vorschlag 1) → `icons
 | 0.3 ✅ | Verlauf + Wiederholung, Fall des Tages (vorerst nur auf dem Gerät), Fälle Trauma-Schmerz und Anaphylaxie |
 
 | 0.4 ✅ | Kurzbefehle (Siri + Automation 9:30 Uhr mit RNM/RNH-Prüfung), Board-Kachel (Board 2.4.5) |
-| 0.5 | Verlauf über Firestore zwischen Geräten (und Safari ↔ Home-Bildschirm) abgleichen – braucht Regel-Ergänzung im Repo WissenRD |
+| 0.5 ✅ | Abgleich über Firestore zwischen Geräten (und Safari ↔ Home-Bildschirm); Regel-Ergänzung im Repo WissenRD |
 | 0.6 | Fallsammlung: ein bis zwei Fälle je ÄLRD-Leitbild, alle von dir geprüft |
 | später | Quiz-Einbindung, RS-Modus, optional KI-gestützte Bewertung freier Antworten |
 

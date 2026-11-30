@@ -41,8 +41,8 @@ an einem Tag mit RNM/RNH (heute oder gestern) kommt nichts.
 - **Kalender:** Geprüft werden alle Kalender auf dem iPhone. Voraussetzung ist, dass der Google-Kalender „Familie“
   in der iPhone-Kalender-App eingebunden ist. Die Titel RNM/RNH kommen nur dort vor.
 - **Safari und Home-Bildschirm-App haben getrennten Speicher.** Der Siri-Kurzbefehl öffnet die Seite in Safari.
-  Bis der Abgleich über Firestore kommt (v0.5), siehst du dort einen eigenen Verlauf. Wer das vermeiden will,
-  öffnet den Fall bis dahin über das App-Symbol auf dem Home-Bildschirm.
+  Melde dich deshalb **einmal auch in Safari** an (⚙️ → Mit Konto anmelden) – ab v0.5 gleicht die App dann
+  Verlauf, Wiederholungen und laufende Fälle über Firestore ab.
 - **Die Mitteilung öffnet beim Antippen die Kurzbefehle-App, nicht den Fall** – das ist eine Grenze von iOS.
   Deshalb steht im Text „Hey Siri, Fall des Tages“.
 - **Nicht auf dem iPhone getestet:** Die Dateien sind maschinell erzeugt und konnten vorab nicht auf einem iPhone ausprobiert werden.

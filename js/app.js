@@ -7,6 +7,7 @@ import {
   setPersistence, browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
 import { firebaseConfig } from "./firebase-config.js";
+import { erstelleSync } from "./sync.js";
 import { trifft, erfuellt, erstePosition, esc, heute, plusTage } from "./text.js";
 
 const WISSEN = "https://wissen.vjbackhaus.de/#/e/";
@@ -36,9 +37,34 @@ const datumKurz = d => new Date(d + "T12:00:00").toLocaleDateString("de-DE", { d
 
 $("#version").textContent = `Version ${self.APP_VERSION} (Build ${self.APP_BUILD})`;
 
-// ---------------- Lokaler Speicher ----------------
+// ---------------- Lokaler Speicher (+ Abgleich, wenn angemeldet) ----------------
 const lies = (k, standard) => { try { return JSON.parse(localStorage.getItem(k)) ?? standard; } catch { return standard; } };
-const schreib = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* egal */ } };
+const schreibLokal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* egal */ } };
+const schreib = (k, v) => { schreibLokal(k, v); sync.gespeichert(k, v); };
+
+const sync = erstelleSync(app, {
+  lies, schreibLokal,
+  entferneLokal: k => localStorage.removeItem(k),
+  beiAenderung: (art, id) => {
+    zeigeSyncStatus();
+    if (art === "status" || !st.user) return;
+    const [, teil, fallId] = decodeURIComponent(location.hash.slice(1) || "/").split("/");
+    if (!teil) zeigeStart();
+    else if (teil === "verlauf") zeigeVerlauf();
+    else if (teil === "fall" && art === "lauf" && id === fallId && !document.activeElement?.matches("textarea, input")) zeigeFall(fallId);
+  }
+});
+function zeigeSyncStatus() {
+  const el = $("#sync");
+  if (!el) return;
+  const s = sync.status;
+  if (!s.aktiv) { el.textContent = ""; return; }
+  el.textContent = s.fehler ? " · ☁︎ Abgleich gestört" : s.offline || !navigator.onLine ? " · ☁︎ offline"
+    : s.zuletzt ? " · ☁︎ abgeglichen " + s.zuletzt.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : " · ☁︎ verbinde …";
+  el.classList.toggle("stoerung", !!s.fehler);
+}
+window.addEventListener("online", zeigeSyncStatus);
+window.addEventListener("offline", zeigeSyncStatus);
 const verlauf = () => lies("sim-verlauf", []);
 const wdh = () => lies("sim-wdh", {});
 const entwuerfeErlaubt = () => localStorage.getItem("sim-entwuerfe") !== "aus";
@@ -58,6 +84,8 @@ onAuthStateChanged(auth, async user => {
   st.forceLogin = false;
   st.user = user || lokal;
   document.body.classList.add("angemeldet");
+  if (user) sync.start(user.uid); else sync.stop();
+  zeigeSyncStatus();
   await ladeFaelle();
   route();
 });
@@ -117,7 +145,7 @@ const leererLauf = () => ({
   treffer: {}, selbst: {}, fehlerAntwort: {}, start: new Date().toISOString()
 });
 const lauf = id => lies("sim-lauf-" + id, null);
-const speichere = (id, l) => schreib("sim-lauf-" + id, l);
+const speichere = (id, l) => { l.geaendert = Date.now(); schreib("sim-lauf-" + id, l); };
 
 // ---------------- Fall des Tages ----------------
 function zugelassen(f) {
@@ -175,8 +203,8 @@ function fallZeile(f) {
   const e = letztesErgebnis(f.id), w = wdh()[f.id], l = lauf(f.id);
   const laufend = l && l.schritt > 0 && l.schritt < f.schritte.length;
   const info = laufend ? `Schritt ${l.schritt + 1} von ${f.schritte.length}`
-    : e ? `zuletzt ${datumKurz(e.datum)} · ${e.prozent} %` : "noch nicht gespielt";
-  const wieder = w ? (w.faellig <= heute() ? `<span class="chip rubin">fällig</span>` : `<span class="leise klein">wieder ${datumKurz(w.faellig)}</span>`) : "";
+    : e ? `zuletzt ${datumKurz(e.datum)} · ${e.prozent}&nbsp;%` : "noch nicht gespielt";
+  const wieder = w ? (w.faellig <= heute() ? `<span class="chip rubin">fällig</span>` : `<span class="leise klein">wieder&nbsp;${datumKurz(w.faellig)}</span>`) : "";
   return `
     <a class="karte zeile" href="#/fall/${esc(f.id)}" data-neu="${f.id}">
       <div><strong>${esc(f.titel)}</strong><div class="leise klein">${esc(f.thema || f.leitbild)} · ${info}</div></div>
@@ -215,6 +243,10 @@ function zeigeStart() {
       <a class="kz" href="#/verlauf"><strong>${schnitt ?? "–"}${schnitt != null ? " %" : ""}</strong><span>Durchschnitt</span></a>
       <a class="kz" href="#/verlauf"><strong>${faelligAnzahl()}</strong><span>fällig</span></a>
     </div>
+    ${st.user.localMode ? `<section class="karte anmelde-hinweis">
+      <strong>☁︎ Überall der gleiche Stand</strong>
+      <p class="klein">Melde dich mit deinem Wissen-RD-Konto an – dann sind Verlauf, Wiederholungen und laufende Fälle auf iPhone, Mac und beim Siri-Kurzbefehl gleich.</p>
+      <button id="anmelden-start" class="sekundaer">Anmelden</button></section>` : ""}
     <h3>Alle Fälle</h3>
     <div class="liste">${st.faelle.map(fallZeile).join("")}</div>
     <section class="karte hinweisbox">
@@ -223,6 +255,7 @@ function zeigeStart() {
       Maßgeblich im Einsatz bleiben die gültigen Originalvorgaben des ÄLRD Bayern. „Entwurf“ = von dir noch nicht fachlich freigegeben.</p>
     </section>`;
   if (f) $("#start").onclick = () => starte(f);
+  if ($("#anmelden-start")) $("#anmelden-start").onclick = () => { st.user = null; zeigeLogin(); };
   inhalt.querySelectorAll("[data-neu]").forEach(a => a.onclick = ev => {
     ev.preventDefault();
     starte(st.faelle.find(x => x.id === a.dataset.neu));
@@ -313,7 +346,7 @@ function speichereErgebnis(f, l) {
   const w = wdh();
   const fehlerhaft = g.fehlend.length > 0 || g.fehler.length > 0;
   const stufe = fehlerhaft ? 0 : Math.min((w[f.id]?.stufe ?? 0) + 1, INTERVALLE.length - 1);
-  w[f.id] = { stufe, faellig: plusTage(heute(), INTERVALLE[stufe]) };
+  w[f.id] = { stufe, faellig: plusTage(heute(), INTERVALLE[stufe]), stand: new Date().toISOString() };
   schreib("sim-wdh", w);
   l.gespeichert = true;
   speichere(f.id, l);
@@ -569,7 +602,7 @@ function zeigeVerlauf() {
     <section class="karte">${v.length ? [...v].reverse().map(x => `
       <div class="zeile-info"><span>${datumKurz(x.datum)} · ${esc(x.titel)}</span><strong>${x.prozent} %</strong></div>`).join("")
       : `<p class="leise klein">Noch nichts gespielt.</p>`}</section>
-    <p class="leise klein">Verlauf und Wiederholungen liegen bisher nur auf diesem Gerät.</p>`;
+    <p class="leise klein">${st.user.localMode ? "Ohne Anmeldung liegen Verlauf und Wiederholungen nur auf diesem Gerät." : "Verlauf und Wiederholungen werden zwischen deinen Geräten abgeglichen."}</p>`;
 }
 
 // ---------------- Einstellungen ----------------
@@ -590,7 +623,8 @@ async function zeigeEinstellungen() {
     </section>
     <h3>Konto</h3>
     <section class="karte">
-      <p class="klein">${angemeldet ? "Angemeldet als <strong>" + esc(st.user.email) + "</strong>" : "Ohne Anmeldung."} Verlauf und Wiederholungen liegen bisher nur auf diesem Gerät.</p>
+      <p class="klein">${angemeldet ? "Angemeldet als <strong>" + esc(st.user.email) + "</strong>. Verlauf, Wiederholungen und laufende Fälle werden zwischen deinen Geräten abgeglichen." : "Ohne Anmeldung – Verlauf und Wiederholungen liegen nur auf diesem Gerät."}</p>
+      ${angemeldet ? `<p class="klein leise" id="sync-detail"></p>` : ""}
       ${angemeldet ? `<button id="abmelden" class="sekundaer">Abmelden</button>` : `<button id="anmelden" class="sekundaer">Mit Konto anmelden</button>`}
     </section>
     <h3>Daten</h3>
@@ -601,24 +635,34 @@ async function zeigeEinstellungen() {
     <h3>Änderungsprotokoll</h3>
     <section class="karte"><div id="changelog" class="klein leise">Lade …</div></section>`;
   $("#entwuerfe").onchange = ev => {
-    localStorage.setItem("sim-entwuerfe", ev.target.checked ? "an" : "aus");
+    const wert = ev.target.checked ? "an" : "aus";
+    localStorage.setItem("sim-entwuerfe", wert);
+    sync.gespeichert("sim-entwuerfe", wert);
     localStorage.removeItem("sim-heute");
     hinweis(ev.target.checked ? "Entwürfe zugelassen" : "Nur geprüfte Fälle");
   };
   if ($("#abmelden")) $("#abmelden").onclick = async () => {
     localStorage.setItem("sim-passwort-schutz", "an");
     st.forceLogin = true;
+    sync.stop();
     await signOut(auth);
   };
+  if ($("#sync-detail")) {
+    const s = sync.status;
+    $("#sync-detail").textContent = s.fehler ? `Abgleich gestört (${s.fehler}). Sind die Firestore-Regeln veröffentlicht?`
+      : s.zuletzt ? `Zuletzt abgeglichen: ${s.zuletzt.toLocaleString("de-DE")}` : "Abgleich verbindet …";
+  }
   if ($("#anmelden")) $("#anmelden").onclick = () => { st.user = null; zeigeLogin(); };
   $("#zuruecksetzen").onclick = () => {
-    if (!confirm("Laufende Fälle auf diesem Gerät zurücksetzen? Verlauf bleibt erhalten.")) return;
+    if (!confirm("Laufende Fälle zurücksetzen (auf allen Geräten, wenn angemeldet)? Verlauf bleibt erhalten.")) return;
     Object.keys(localStorage).filter(k => k.startsWith("sim-lauf-")).forEach(k => localStorage.removeItem(k));
+    sync.loescheLaeufe();
     hinweis("Laufende Fälle zurückgesetzt");
   };
   $("#verlauf-weg").onclick = () => {
-    if (!confirm("Verlauf und alle Wiederholungstermine auf diesem Gerät endgültig löschen?")) return;
+    if (!confirm("Verlauf und alle Wiederholungstermine endgültig löschen (auf allen Geräten, wenn angemeldet)?")) return;
     ["sim-verlauf", "sim-wdh", "sim-heute"].forEach(k => localStorage.removeItem(k));
+    sync.loescheVerlauf();
     hinweis("Verlauf gelöscht");
   };
   try {

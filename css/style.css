@@ -183,3 +183,6 @@ label.schalter { display: flex; align-items: center; gap: 10px; margin: 0; }
 label.schalter input { width: 20px; height: 20px; margin: 0; accent-color: var(--akzent); }
 .knopfreihe { display: flex; flex-wrap: wrap; gap: 8px; }
 .punkte .plus { color: var(--gold); font-weight: 650; font-size: .85rem; }
+.anmelde-hinweis { border-left: 4px solid var(--gold-hell); }
+.anmelde-hinweis p { margin: .3em 0 .6em; }
+#sync.stoerung { color: var(--rot); }

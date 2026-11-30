@@ -1,5 +1,8 @@
 # Änderungsprotokoll Fallsimulator
 
+## v0.5.0 (Build 7) – 2026-11-30
+- Abgleich über Firestore (wenn angemeldet): Verlauf, Wiederholungen, Fall des Tages und laufende Fälle auf allen Geräten gleich – auch zwischen Safari (Siri) und Home-Bildschirm-App; Anmelde-Hinweis auf der Startseite, Abgleich-Status in der Fußzeile
+
 ## v0.4.0 (Build 6) – 2026-11-30
 - Siri-Kurzbefehle „Fall des Tages“ und „Fall des Tages – Morgen“ (9:30 Uhr, keine Mitteilung an RNM/RNH-Ruhetagen) mit Anleitung docs/KURZBEFEHL.md; Kachel im Board
 
