@@ -1,0 +1,16 @@
+{"muster": [
+ {"antwort":"Sturz, SHT"},
+ {"erheben":["GCS"],"antwort":"xABCDE, GCS, Bodycheck, Temperatur"},
+ {"fragen":["Wie ist es passiert, aus welcher Höhe?","Welche Medikamente?"],"antwort":"Hergang Sturz aus dem Stand"},
+ {"antwort":"Geriatrischer Patient 83 Jahre, leichtes SHT mit GCS 15, keine Schockraum-A-Indikation, 2c Verletzte Person ohne Notarzt"},
+ {"antwort":"Aufklärung, EKG, SpO2, RR, IV-Zugang mit langsamer Vollelektrolyt-Infusion, Voranmeldung Traumazentrum geriatrisches leichtes SHT IVENA 222, Transport ins Traumazentrum"},
+ {"antwort":"Notarzt nachfordern, Voranmeldung aktualisieren"},
+ {"antwort":"Sturz aus dem Stand im Bad, Platzwunde Stirn, GCS 15 jetzt 12, Zugang mit Infusion, Voranmeldung Traumazentrum, nimmt Eliquis"}],
+ "fehler": [
+ {"antwort":"x"},
+ {"antwort":"EKG"},
+ {"antwort":"nichts"},
+ {"antwort":"Nur Pflaster, kann zu Hause bleiben","fehler":{"f-daheim":"ja"}},
+ {"antwort":"IO-Zugang","fehler":{"f-io":"ja"}},
+ {"antwort":"weiterfahren"},
+ {"antwort":"nichts"}]}

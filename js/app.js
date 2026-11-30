@@ -67,7 +67,6 @@ window.addEventListener("online", zeigeSyncStatus);
 window.addEventListener("offline", zeigeSyncStatus);
 const verlauf = () => lies("sim-verlauf", []);
 const wdh = () => lies("sim-wdh", {});
-const entwuerfeErlaubt = () => localStorage.getItem("sim-entwuerfe") !== "aus";
 
 // ---------------- Anmeldung ----------------
 // Standard ist Direktstart (wie Wissen RD). Das Konto wird für den Abgleich zwischen Geräten gebraucht (folgt).
@@ -148,10 +147,10 @@ const lauf = id => lies("sim-lauf-" + id, null);
 const speichere = (id, l) => { l.geaendert = Date.now(); schreib("sim-lauf-" + id, l); };
 
 // ---------------- Fall des Tages ----------------
-function zugelassen(f) {
-  if (f.status === "geprueft") return true;
-  return f.status === "entwurf" && entwuerfeErlaubt();
-}
+// Nur Fälle, die den Prüfprozess durchlaufen haben (docs/PRUEFPROZESS.md)
+const zugelassen = f => f.status === "geprueft";
+const sichtbareFaelle = () => st.faelle.filter(zugelassen);
+const bekannt = f => !!letztesErgebnis(f.id) || (lauf(f.id)?.schritt > 0);
 function letztesErgebnis(id) {
   return verlauf().filter(v => v.fallId === id).at(-1) || null;
 }
@@ -174,7 +173,7 @@ function fallDesTages() {
 }
 const faelligAnzahl = () => {
   const w = wdh(), t = heute();
-  return st.faelle.filter(f => zugelassen(f) && w[f.id] && w[f.id].faellig <= t).length;
+  return sichtbareFaelle().filter(f => w[f.id] && w[f.id].faellig <= t).length;
 };
 
 // ---------------- Routing ----------------
@@ -194,21 +193,20 @@ function route() {
 }
 
 // ---------------- Startseite ----------------
-function statusChip(f) {
-  if (f.status === "geprueft") return `<span class="chip gruen">geprüft</span>`;
-  if (f.status === "neu-pruefen") return `<span class="chip rot">neu prüfen</span>`;
-  return `<span class="chip gelb">Entwurf</span>`;
-}
+const PHASE_SCHWER = { leicht: "leicht", mittel: "mittel", schwer: "schwer" };
 function fallZeile(f) {
   const e = letztesErgebnis(f.id), w = wdh()[f.id], l = lauf(f.id);
   const laufend = l && l.schritt > 0 && l.schritt < f.schritte.length;
   const info = laufend ? `Schritt ${l.schritt + 1} von ${f.schritte.length}`
     : e ? `zuletzt ${datumKurz(e.datum)} · ${e.prozent}&nbsp;%` : "noch nicht gespielt";
   const wieder = w ? (w.faellig <= heute() ? `<span class="chip rubin">fällig</span>` : `<span class="leise klein">wieder&nbsp;${datumKurz(w.faellig)}</span>`) : "";
+  // Ungespielte Fälle verraten weder Titel noch Thema
+  const titel = bekannt(f) ? esc(f.titel) : "Unbekannter Fall";
+  const thema = bekannt(f) ? esc(f.thema || f.leitbild) + " · " : esc(PHASE_SCHWER[f.schwierigkeit] || "") + " · ";
   return `
     <a class="karte zeile" href="#/fall/${esc(f.id)}" data-neu="${f.id}">
-      <div><strong>${esc(f.titel)}</strong><div class="leise klein">${esc(f.thema || f.leitbild)} · ${info}</div></div>
-      <div class="rechts">${statusChip(f)}${wieder}</div>
+      <div><strong>${titel}</strong><div class="leise klein">${thema}${info}</div></div>
+      <div class="rechts">${wieder}</div>
     </a>`;
 }
 
@@ -219,7 +217,7 @@ function zeigeStart() {
   let held;
   if (!f) {
     held = `<section class="karte held"><div class="ueber">Fall des Tages</div>
-      <p>Kein freigegebener Fall vorhanden. In den Einstellungen kannst du Entwürfe zulassen.</p></section>`;
+      <p>Noch kein geprüfter Fall vorhanden.</p></section>`;
   } else {
     const erledigt = v.find(x => x.datum === heute() && x.fallId === f.id);
     const l = lauf(f.id);
@@ -229,8 +227,8 @@ function zeigeStart() {
     held = `
       <section class="karte held">
         <div class="ueber">Fall des Tages · ${new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}</div>
-        <h2>${esc(f.titel)}</h2>
-        <div class="zeile-chips">${statusChip(f)}<span class="chip">${esc(f.thema || f.leitbild)}</span><span class="chip">${esc(f.schwierigkeit)}</span></div>
+        <h2>${bekannt(f) ? esc(f.titel) : "Neuer Einsatz"}</h2>
+        <div class="zeile-chips">${bekannt(f) ? `<span class="chip">${esc(f.thema || f.leitbild)}</span>` : `<span class="chip">❓ Thema unbekannt</span>`}<span class="chip">${esc(f.schwierigkeit)}</span></div>
         ${grund ? `<p class="klein rubin-text">↻ ${grund}</p>` : ""}
         ${erledigt ? `<p class="erledigt">✔︎ Heute erledigt – ${erledigt.prozent} %</p>` : ""}
         <button class="${erledigt ? "sekundaer" : "primaer"} breit" id="start">${knopf}</button>
@@ -247,15 +245,22 @@ function zeigeStart() {
       <strong>☁︎ Überall der gleiche Stand</strong>
       <p class="klein">Melde dich mit deinem Wissen-RD-Konto an – dann sind Verlauf, Wiederholungen und laufende Fälle auf iPhone, Mac und beim Siri-Kurzbefehl gleich.</p>
       <button id="anmelden-start" class="sekundaer">Anmelden</button></section>` : ""}
-    <h3>Alle Fälle</h3>
-    <div class="liste">${st.faelle.map(fallZeile).join("")}</div>
+    <h3>Alle Fälle (${sichtbareFaelle().length})</h3>
+    ${sichtbareFaelle().some(x => !bekannt(x)) ? `<button id="zufall" class="sekundaer breit">🎲 Zufälliger neuer Fall</button>` : ""}
+    <div class="liste">${sichtbareFaelle().map(fallZeile).join("")}</div>
     <section class="karte hinweisbox">
       <strong>Fachliche Grundlage</strong>
       <p class="klein">Bewertet wird nur, was in Wissen RD mit einer ÄLRD-Bayern-Quelle belegt ist. Patienten, Umgebung und Werte sind erfunden.
-      Maßgeblich im Einsatz bleiben die gültigen Originalvorgaben des ÄLRD Bayern. „Entwurf“ = von dir noch nicht fachlich freigegeben.</p>
+      Jeder Fall ist vor der Freigabe mehrstufig geprüft (Wissen RD, ÄLRD-Originaldokumente, Gegenprüfung, Spieltest) – ersetzt aber keine Ausbildung.
+      Maßgeblich im Einsatz bleiben die gültigen Originalvorgaben des ÄLRD Bayern. Fällt dir ein Fehler auf: in der Auswertung „⚑ melden“.</p>
     </section>`;
   if (f) $("#start").onclick = () => starte(f);
   if ($("#anmelden-start")) $("#anmelden-start").onclick = () => { st.user = null; zeigeLogin(); };
+  if ($("#zufall")) $("#zufall").onclick = () => {
+    const neu = sichtbareFaelle().filter(x => !bekannt(x) && x.id !== f?.id);
+    const auswahl = neu.length ? neu : sichtbareFaelle().filter(x => !bekannt(x));
+    if (auswahl.length) starte(auswahl[Math.floor(Math.random() * auswahl.length)]);
+  };
   inhalt.querySelectorAll("[data-neu]").forEach(a => a.onclick = ev => {
     ev.preventDefault();
     starte(st.faelle.find(x => x.id === a.dataset.neu));
@@ -359,8 +364,8 @@ function quelleHtml(f, q) {
 }
 
 function zeigeFall(id) {
-  const f = st.faelle.find(x => x.id === id);
-  if (!f) { inhalt.innerHTML = `<p class="leise mitte">Fall „${esc(id)}“ nicht gefunden.</p>`; return; }
+  const f = sichtbareFaelle().find(x => x.id === id);
+  if (!f) { inhalt.innerHTML = `<p class="leise mitte">Diesen Fall gibt es nicht (mehr).</p>`; return; }
   let l = lauf(id);
   if (!l || l.revision !== f.revision) { l = { ...leererLauf(), revision: f.revision }; speichere(id, l); }
   for (const k of ["eingaben", "treffer", "selbst", "fehlerAntwort"]) l[k] = l[k] || {};
@@ -482,6 +487,8 @@ function zeigeFall(id) {
     l.selbst[i] = { ...(l.selbst[i] || {}), [b.dataset.selbst]: !l.selbst[i]?.[b.dataset.selbst] };
     speichere(id, l); zeigeFall(id);
   });
+  inhalt.querySelectorAll("[data-melden]").forEach(b => b.onclick = () =>
+    melde(f, i, (s.erwartet || []).find(e => e.id === b.dataset.melden) || null));
   inhalt.querySelectorAll("[data-fehler]").forEach(b => b.onclick = () => {
     l.fehlerAntwort[i] = { ...(l.fehlerAntwort[i] || {}), [b.dataset.fehler]: b.dataset.wert };
     speichere(id, l); zeigeFall(id);
@@ -526,6 +533,7 @@ function aufloesungHtml(f, s, l, i, p) {
         <div class="soll-erkl">${esc(e.erklaerung)}</div>
         ${quelleHtml(f, e.quelle)}
         ${aktion}
+        <button class="melden" data-melden="${e.id}" title="Fehler melden">⚑ melden</button>
       </div>`;
   }).join("");
   const merk = erwartet.filter(e => e.art === "fehler" && !l.treffer[i]?.[e.id]);
@@ -544,6 +552,7 @@ function aufloesungHtml(f, s, l, i, p) {
           <table class="werte leise">${nichtErhoben.map(w => `<tr><th>${esc(w.name)}</th><td>${esc(w.wert)}</td></tr>`).join("")}</table>
         </div>` : ""}
       ${s.aufloesung ? `<p class="weiter-im-fall">➜ ${esc(s.aufloesung)}</p>` : ""}
+      <button class="melden" data-melden="" title="Fehler in diesem Schritt melden">⚑ Fehler in diesem Schritt melden</button>
     </section>`;
 }
 
@@ -580,9 +589,54 @@ function zeigeAbschluss(f, l) {
       ${f.schritte.map((s, n) => `
         <div class="rueckblick"><div class="leise klein">${n + 1}. ${esc(PHASEN[s.phase] || s.phase)}</div><div class="rb-text">${esc(l.antworten[n] || "–")}</div></div>`).join("")}
     </section>
+    <button class="melden" id="melden-fall">⚑ Fehler im Fall melden</button>
     <button id="nochmal" class="sekundaer breit">↻ Nochmal spielen</button>
     <a href="#/" class="primaer breit knopf-link">Zur Übersicht</a>`;
+  $("#melden-fall").onclick = () => melde(f, -1, null);
   $("#nochmal").onclick = () => { speichere(f.id, { ...leererLauf(), revision: f.revision }); zeigeFall(f.id); };
+}
+
+// ---------------- Fehler melden ----------------
+const meldungen = () => lies("sim-meldungen", []);
+function melde(f, i, e) {
+  const s = f.schritte[i];
+  const text = prompt(`Was stimmt hier nicht?\n${e ? "„" + e.text + "“" : (i >= 0 ? "Schritt " + (i + 1) + ": " + s.titel : "Fall allgemein")}`);
+  if (!text || !text.trim()) return;
+  const m = meldungen();
+  m.push({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), datum: new Date().toISOString(),
+    fallId: f.id, titel: f.titel, revision: f.revision, schritt: i >= 0 ? i + 1 : null,
+    phase: i >= 0 ? (PHASEN[s.phase] || s.phase) : null, erwartung: e ? e.id : null, erwartungText: e ? e.text : null,
+    text: text.trim(), erledigt: false
+  });
+  schreib("sim-meldungen", m);
+  hinweis("Danke – gemeldet. Zu finden unter ⚙️ → Gemeldete Fehler.");
+}
+function meldungsText(liste) {
+  return "Fallsimulator – gemeldete Fehler (bitte prüfen):\n\n" + liste.map((m, n) =>
+    `${n + 1}. ${m.fallId} (Rev. ${m.revision}) – ${m.schritt ? "Schritt " + m.schritt + " " + m.phase : "allgemein"}` +
+    `${m.erwartung ? " – Erwartung „" + m.erwartungText + "“ [" + m.erwartung + "]" : ""}\n   ${m.text}\n   (gemeldet ${new Date(m.datum).toLocaleString("de-DE")})`).join("\n\n");
+}
+function meldungenHtml() {
+  const offen = meldungen().filter(m => !m.erledigt);
+  if (!offen.length) return `<p class="leise klein">Keine offenen Meldungen. In jeder Auswertung kannst du mit „⚑ melden“ einen Fehler festhalten.</p>`;
+  return `${offen.map(m => `
+    <div class="meldung"><div class="klein"><strong>${esc(m.titel)}</strong> · ${m.schritt ? "Schritt " + m.schritt : "allgemein"}${m.erwartungText ? " · " + esc(m.erwartungText) : ""}</div>
+      <div>${esc(m.text)}</div>
+      <button class="mini" data-erledigt="${m.id}">✔︎ erledigt</button></div>`).join("")}
+    <button id="meldungen-kopieren" class="sekundaer breit">📋 Offene Meldungen für Claude kopieren</button>`;
+}
+function verdrahteMeldungen() {
+  inhalt.querySelectorAll("[data-erledigt]").forEach(b => b.onclick = () => {
+    schreib("sim-meldungen", meldungen().map(m => m.id === b.dataset.erledigt ? { ...m, erledigt: true } : m));
+    zeigeEinstellungen();
+  });
+  const k = $("#meldungen-kopieren");
+  if (k) k.onclick = async () => {
+    const t = meldungsText(meldungen().filter(m => !m.erledigt));
+    try { await navigator.clipboard.writeText(t); hinweis("Kopiert – einfach in den Chat mit Claude einfügen."); }
+    catch { prompt("Zum Kopieren markieren:", t); }
+  };
 }
 
 // ---------------- Verlauf ----------------
@@ -614,13 +668,10 @@ async function zeigeEinstellungen() {
     <section class="karte">
       <div class="zeile-info"><span>Version</span><strong>${self.APP_VERSION} (Build ${self.APP_BUILD})</strong></div>
       <div class="zeile-info"><span>Stand</span><strong>${new Date(self.APP_DATUM + "T12:00:00").toLocaleDateString("de-DE")}</strong></div>
-      <div class="zeile-info"><span>Fälle</span><strong>${st.faelle.length} (${st.faelle.filter(f => f.status === "geprueft").length} geprüft)</strong></div>
+      <div class="zeile-info"><span>Fälle</span><strong>${sichtbareFaelle().length} geprüft · ${sichtbareFaelle().filter(bekannt).length} gespielt</strong></div>
     </section>
-    <h3>Fall des Tages</h3>
-    <section class="karte">
-      <label class="schalter"><input type="checkbox" id="entwuerfe" ${entwuerfeErlaubt() ? "checked" : ""}> Auch Entwürfe als Fall des Tages</label>
-      <p class="leise klein">Solange du die Fälle noch nicht fachlich freigegeben hast. Entwürfe sind in der App gekennzeichnet.</p>
-    </section>
+    <h3>Gemeldete Fehler</h3>
+    <section class="karte">${meldungenHtml()}</section>
     <h3>Konto</h3>
     <section class="karte">
       <p class="klein">${angemeldet ? "Angemeldet als <strong>" + esc(st.user.email) + "</strong>. Verlauf, Wiederholungen und laufende Fälle werden zwischen deinen Geräten abgeglichen." : "Ohne Anmeldung – Verlauf und Wiederholungen liegen nur auf diesem Gerät."}</p>
@@ -634,13 +685,7 @@ async function zeigeEinstellungen() {
     </section>
     <h3>Änderungsprotokoll</h3>
     <section class="karte"><div id="changelog" class="klein leise">Lade …</div></section>`;
-  $("#entwuerfe").onchange = ev => {
-    const wert = ev.target.checked ? "an" : "aus";
-    localStorage.setItem("sim-entwuerfe", wert);
-    sync.gespeichert("sim-entwuerfe", wert);
-    localStorage.removeItem("sim-heute");
-    hinweis(ev.target.checked ? "Entwürfe zugelassen" : "Nur geprüfte Fälle");
-  };
+  verdrahteMeldungen();
   if ($("#abmelden")) $("#abmelden").onclick = async () => {
     localStorage.setItem("sim-passwort-schutz", "an");
     st.forceLogin = true;

@@ -64,5 +64,6 @@ Firebase-Konsole → Projekt **wissen-rd** → Authentication → **Einstellunge
 | Fall prüfen (Quellen gegen Wissen RD) | `python3 daten/pruefe_fall.py daten/faelle/hypo-001.json <Pfad zu WissenRD>/daten/aelrd-bayern-import.json` |
 | Icon-Vorschläge neu erzeugen | `python3 icons/gen_icons.py` |
 
-Neuer Fall: Datei in `daten/faelle/` anlegen → in `daten/faelle/index.json` eintragen → in `sw.js` unter `SHELL` ergänzen →
-Prüfskript laufen lassen → Version erhöhen.
+Neuer Fall: Prüfprozess nach [`docs/PRUEFPROZESS.md`](docs/PRUEFPROZESS.md) – Datei in `daten/faelle/`, Spieltest in
+`daten/spieltests/`, Prüfskript und `werkzeug/spieltest.py` laufen lassen, in `daten/faelle/index.json` und `sw.js` (SHELL) eintragen,
+Version erhöhen.

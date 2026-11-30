@@ -178,6 +178,29 @@ Die Notärztin steigt zu euch in den RTW.
 - Keine Repetition in 2c: Bleibt der Schmerz nicht tolerabel, wird der Notarzt nachgefordert. → [Traumatisch bedingter Schmerz: Delegation von IV-Zugang, Infusion, IV-Analgesie BtM und achsengerechter Lagerung](https://wissen.vjbackhaus.de/#/e/2c-trauma-schmerz)
 - Reposition nur bei Fehlstellung mit gestörter Durchblutung, Motorik oder Sensibilität. → [Reposition in achsengerechte Lage](https://wissen.vjbackhaus.de/#/e/reposition)
 
+## Prüfprotokoll
+
+**Freigabe:** Claude, 30.11.2026 – mehrstufig geprüft (docs/PRUEFPROZESS.md)
+
+**Stufen:**
+
+- 1 Grundlage: nur Wissen-RD-Einträge mit ÄLRD-Quelle; jede bewertete Erwartung mit Eintrag und Abschnitt
+- 2 Automatische Quellenprüfung (daten/pruefe_fall.py): Einträge, Abschnitte und Stände vorhanden
+- 3 Abgleich mit den ÄLRD-Originaldokumenten: Dosierungen, Grenzwerte, Abläufe
+- 4 Gegenprüfung als Prüfer: Keine Schockraum-A-Kriterien (HF 96, RR 145, SpO2 98, AF 18, GCS 15, 36,2 °C); kein Ausschlusskriterium; Gewicht 68 kg, nicht schwanger; nicht tolerabler Schmerz nach Gabe → Notarzt statt Repetition.
+- 5 Spieltest: Musterlösung erreicht 100 %, typische Fehler werden erkannt (daten/spieltests/)
+
+**Abgeglichene Originaldokumente:**
+
+- ÄLRD Bayern: Delegationsalgorithmen 2c, Stand 01.11.2025 (aelrd-bayern.de)
+- ÄLRD Bayern: Medizinische Erläuterungen zu den 2c-Algorithmen, gültig ab 01.11.2025 (aelrd-bayern.de)
+- ÄLRD Bayern: Medikamente nach § 4 Abs. 2 Nr. 2c NotSanG, Version 2.0, gültig ab 01.11.2025 (aelrd-bayern.de)
+- ÄLRD Bayern: Medikamente zur Anwendung nach § 2a NotSanG, Version 1.5, Stand 22.10.2025, gültig bis 31.10.2027 (aelrd-bayern.de)
+
+**Korrekturen in der Prüfung:**
+
+- Gültigkeit „ab 01.04.2024“ des Algorithmus bestätigt: Er ist unverändert Teil des Dokuments vom 01.11.2025 – kein Fehler in Wissen RD.
+
 ## Einordnung
 
 Rechtsgrundlage in diesem Fall: 2c-Delegation (kein xABCDE-Problem, kein Ausschlusskriterium). Eine zweite Analgetika-Gabe ist in der Delegation nicht vorgesehen – die weitere Analgesie übernimmt der Notarzt. Maßnahmen nach § 2a NotSanG kämen nach dem Algorithmus nur in Betracht, wenn eine Wartezeit auf den Notarzt medizinisch nicht vertretbar ist.

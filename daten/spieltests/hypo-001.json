@@ -1,0 +1,16 @@
+{"muster": [
+ {"antwort":"Hypoglykämie"},
+ {"antwort":"xABCDE, BZ, EKG, SpO2, RR, Temperatur"},
+ {"antwort":"Hypoglykämie mit Bewusstseinsstörung und Schwitzen, kein kritisches ABC-Problem, Notarzt zunächst zurückstellen"},
+ {"fragen":["Welche Medikamente nimmt er?","Trinkt er Alkohol, isst er genug?","Gibt es Hinweise auf Absicht?"],"antwort":"Medikamente Glimepirid, Alkohol und Mangelernährung, Absicht"},
+ {"antwort":"Mutmaßliche Einwilligung, IV-Zugang, Thiamin 100 mg langsam, dann Glukose 40 % 50 ml zu schnell laufender Infusion, BZ-Kontrolle nach 5 min"},
+ {"antwort":"Keine weitere Glukose, Transport in die Klinik, Rückfallgefahr wegen Glimepirid erklären, bei Ablehnung Einwilligungsfähigkeit prüfen und mit Zeugen unterschreiben lassen"},
+ {"antwort":"BZ 38, bewusstseinsgestört, Thiamin 100 mg und Glukose 50 ml, jetzt wach BZ 104, nimmt Glimepirid, Alkohol, Kachexie, Temperatur 35,2, 2c"}],
+ "fehler": [
+ {"antwort":"Schlaganfall"},
+ {"antwort":"EKG"},
+ {"antwort":"Schlaganfall"},
+ {"antwort":"nichts"},
+ {"antwort":"Glukose-Gel oral, dann IO-Zugang, Glukose 40 % und danach Thiamin","fehler":{"f-oral":"ja","f-glukose-vor-thiamin":"ja","f-io":"ja"}},
+ {"antwort":"Patient bleibt zu Hause","fehler":{"f-zuhause":"ja"}},
+ {"antwort":"nichts"}]}

@@ -1,0 +1,824 @@
+{
+  "id": "sepsis-001",
+  "titel": "Frau Huber ist heute anders",
+  "thema": "V. a. Sepsis",
+  "leitbild": "2c-sepsis",
+  "schwierigkeit": "mittel",
+  "rolle": "notsan",
+  "grundlage": "aelrd",
+  "status": "geprueft",
+  "revision": 1,
+  "geprueftAm": "2026-11-30",
+  "hinweis": "Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.",
+  "grundlagen": [
+    {
+      "eintrag": "2c-sepsis",
+      "stand": "2025-11"
+    },
+    {
+      "eintrag": "sepsis",
+      "stand": "2025-11"
+    },
+    {
+      "eintrag": "elektrolytloesung",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "sauerstoff",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "xabcde",
+      "stand": "2024-07"
+    },
+    {
+      "eintrag": "delegation-2c",
+      "stand": "2022-05"
+    }
+  ],
+  "schritte": [
+    {
+      "phase": "meldebild",
+      "titel": "Alarmierung",
+      "text": "Donnerstag, 14:10 Uhr. Die ILS alarmiert euch: weiblich, 74 Jahre, „seit gestern schlapp, heute Fieber“. Die Tochter hat angerufen.",
+      "frage": "Woran denkst du auf der Anfahrt?",
+      "erwartet": [],
+      "bewertung": "keine – Einstimmung"
+    },
+    {
+      "phase": "ersteindruck",
+      "titel": "Im Wohnzimmer",
+      "text": "Frau Huber sitzt im Sessel, in eine Decke gewickelt, und zittert. Sie ist wach, beantwortet Fragen langsam, aber richtig. Haut warm und gerötet. Die Tochter sagt: „So kraftlos kenne ich sie gar nicht.“",
+      "frage": "Beschreibe deine Ersteinschätzung. Was erhebst du?",
+      "werte": [
+        {
+          "name": "Atemweg",
+          "begriffe": [
+            "atemweg",
+            "airway",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "frei"
+        },
+        {
+          "name": "Atmung",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "auskultation",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "AF 22/min, Lunge seitengleich belüftet, keine Rasselgeräusche"
+        },
+        {
+          "name": "SpO2",
+          "begriffe": [
+            "spo2",
+            "saettigung",
+            "sättigung",
+            "pulsoxy"
+          ],
+          "wert": "95 % unter Raumluft"
+        },
+        {
+          "name": "Puls/HF",
+          "begriffe": [
+            "puls",
+            "hf",
+            "herzfrequenz",
+            "kreislauf",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "112/min, regelmäßig"
+        },
+        {
+          "name": "Blutdruck",
+          "begriffe": [
+            "rr",
+            "blutdruck"
+          ],
+          "wert": "104/62 mmHg"
+        },
+        {
+          "name": "EKG",
+          "begriffe": [
+            "ekg",
+            "monitor"
+          ],
+          "wert": "Sinustachykardie"
+        },
+        {
+          "name": "Bewusstsein",
+          "begriffe": [
+            "bewusstsein",
+            "gcs",
+            "neurologie",
+            "orientiert",
+            "orientierung",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "wach, orientiert – laut Tochter wie immer, nur langsamer"
+        },
+        {
+          "name": "Meningismus",
+          "begriffe": [
+            "meningismus",
+            "nacken",
+            "nackensteif",
+            "kernig",
+            "brudzinski",
+            "meningitis"
+          ],
+          "wert": "kein Meningismus, Nacken frei beweglich"
+        },
+        {
+          "name": "Temperatur",
+          "begriffe": [
+            "temperatur",
+            "temp",
+            "fieber",
+            "koerpertemperatur",
+            "körpertemperatur"
+          ],
+          "wert": "39,2 °C"
+        },
+        {
+          "name": "Blutzucker",
+          "begriffe": [
+            "bz",
+            "blutzucker"
+          ],
+          "wert": "156 mg/dl"
+        },
+        {
+          "name": "Haut",
+          "begriffe": [
+            "haut",
+            "exposure",
+            "bodycheck",
+            "wunde",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "warm, gerötet, keine Wunden, keine Petechien"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "xabcde",
+          "art": "pflicht",
+          "text": "Strukturierte Ersteinschätzung nach xABCDE",
+          "begriffe": [
+            "xabcde",
+            "abcde",
+            "ersteinschaetzung",
+            "ersteinschätzung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Ersteinschätzung und initiale Beurteilung erfolgen nach xABCDE."
+        },
+        {
+          "id": "temperatur",
+          "art": "pflicht",
+          "text": "Körpertemperatur messen",
+          "begriffe": [
+            "temperatur",
+            "temp",
+            "fieber messen",
+            "koerpertemperatur",
+            "körpertemperatur"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Vereinfachter NEWS-2 (Punkte)"
+          },
+          "erklaerung": "Die Temperatur ist Teil des NEWS-2 und ein Hinweis auf Infektion."
+        },
+        {
+          "id": "bz",
+          "art": "pflicht",
+          "text": "Blutzucker messen",
+          "begriffe": [
+            "bz",
+            "blutzucker"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Blutzucker bestimmen – Infektionshinweis bzw. Hypoglykämie als Differenzialdiagnose."
+        },
+        {
+          "id": "meningismus",
+          "art": "pflicht",
+          "text": "Auf Meningismus prüfen",
+          "begriffe": [
+            "meningismus",
+            "nacken",
+            "nackensteif",
+            "meningitis"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Notarzt"
+          },
+          "erklaerung": "Meningismus führt zur Notarzt-Nachforderung – unabhängig von einem kritischen ABCDE-Problem."
+        }
+      ]
+    },
+    {
+      "phase": "vitalwerte",
+      "titel": "Einschätzung",
+      "text": "Du hast deine Werte. Frau Huber zittert weiter.",
+      "frage": "Berechne den vereinfachten NEWS-2. Welcher Verdacht, welcher Weg – brauchst du einen Notarzt?",
+      "erwartet": [
+        {
+          "id": "news",
+          "art": "pflicht",
+          "text": "Vereinfachter NEWS-2 = 8 Punkte (AF 22 → 2, SpO2 95 % → 1, Raumluft → 0, RR 104 → 1, HF 112 → 2, wach → 0, 39,2 °C → 2)",
+          "begriffe": [
+            "news",
+            "8 punkte",
+            "acht punkte",
+            "8"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Vereinfachter NEWS-2 (Punkte)"
+          },
+          "erklaerung": "Summe mindestens 5 Punkte plus Hinweis auf Infektion ergibt den Verdacht auf Sepsis."
+        },
+        {
+          "id": "infekt",
+          "art": "pflicht",
+          "text": "Hinweis auf Infektion: Fieber, Schüttelfrost (und BZ > 140 mg/dl ohne Diabetes)",
+          "begriffe": [
+            "fieber",
+            "schuettelfrost",
+            "schüttelfrost",
+            "infekt",
+            "infektion"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Checkliste „Hinweise auf Infektion“"
+          },
+          "erklaerung": "Allgemeine Hinweise: Temperatur ≥ 38,0 °C, Schüttelfrost, Blutzucker > 140 mg/dl ohne Diabetes."
+        },
+        {
+          "id": "vd",
+          "art": "pflicht",
+          "text": "Verdacht auf Sepsis",
+          "begriffe": [
+            "sepsis",
+            "septisch",
+            "urosepsis"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "NEWS-2 ≥ 5 plus Infektionshinweis → V. a. Sepsis."
+        },
+        {
+          "id": "weg",
+          "art": "pflicht",
+          "text": "Kein kritisches ABCDE-Problem, kein Meningismus → 2c-Algorithmus Sepsis, kein Notarzt nötig",
+          "begriffe": [
+            "2c",
+            "kein notarzt",
+            "ohne notarzt",
+            "kein na",
+            "nicht kritisch",
+            "kein kritisch"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Notarzt"
+          },
+          "erklaerung": "Notarzt nur bei kritischem Patienten, kritischem (x)ABCDE-Problem oder Meningismus."
+        }
+      ]
+    },
+    {
+      "phase": "rueckfragen",
+      "titel": "Patientin und Tochter",
+      "text": "Frau Huber und ihre Tochter beantworten deine Fragen.",
+      "frage": "Was willst du wissen?",
+      "antworten": [
+        {
+          "begriffe": [
+            "wasserlassen",
+            "urin",
+            "blase",
+            "brennen",
+            "toilette",
+            "harn",
+            "pinkeln"
+          ],
+          "antwort": "Frau Huber: „Seit zwei Tagen brennt es beim Wasserlassen, und ich muss ständig.“"
+        },
+        {
+          "begriffe": [
+            "seit wann",
+            "wann",
+            "angefangen",
+            "gestern"
+          ],
+          "antwort": "Tochter: „Gestern war sie schon schlapp, heute Mittag kam der Schüttelfrost.“"
+        },
+        {
+          "begriffe": [
+            "husten",
+            "auswurf",
+            "atemnot",
+            "luft",
+            "brustschmerz"
+          ],
+          "antwort": "„Nein, Husten habe ich keinen, Luft bekomme ich gut.“"
+        },
+        {
+          "begriffe": [
+            "durchfall",
+            "bauch",
+            "erbrechen"
+          ],
+          "antwort": "„Der Bauch ist in Ordnung, kein Durchfall.“"
+        },
+        {
+          "begriffe": [
+            "vorerkrankung",
+            "krankheit",
+            "erkrankung",
+            "medikament",
+            "tabletten"
+          ],
+          "antwort": "Tochter: „Nur Bluthochdruck, dafür nimmt sie Ramipril.“"
+        },
+        {
+          "begriffe": [
+            "diabetes",
+            "zucker",
+            "zuckerkrank"
+          ],
+          "antwort": "„Zucker habe ich nicht.“"
+        },
+        {
+          "begriffe": [
+            "dialyse",
+            "niere",
+            "herz",
+            "herzschwaeche",
+            "herzschwäche",
+            "herzinsuffizienz",
+            "wasser in den beinen"
+          ],
+          "antwort": "Tochter: „Nein, Niere und Herz sind in Ordnung, Dialyse hat sie nie gebraucht.“"
+        },
+        {
+          "begriffe": [
+            "krankenhaus",
+            "klinik",
+            "operation",
+            "op",
+            "katheter",
+            "port"
+          ],
+          "antwort": "„Im Krankenhaus war ich seit Jahren nicht, keine Operation, keinen Katheter.“"
+        },
+        {
+          "begriffe": [
+            "immun",
+            "kortison",
+            "cortison",
+            "chemo",
+            "rheuma"
+          ],
+          "antwort": "„Nein, so etwas nehme ich nicht.“"
+        },
+        {
+          "begriffe": [
+            "allergie",
+            "allergien",
+            "vertragen"
+          ],
+          "antwort": "„Keine Allergien.“"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "kontraind",
+          "art": "pflicht",
+          "text": "Kontraindikationen gegen eine Infusion erfragen (z. B. Dialysepflicht, dekompensierte Herzinsuffizienz)",
+          "begriffe": [
+            "dialyse",
+            "niere",
+            "herzinsuffizienz",
+            "herzschwaeche",
+            "herzschwäche",
+            "herz"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Kontraindikationen zur Infusionstherapie beachten – liegen sie vor, gilt das ABCDE-Problem als kritisch → Notarzt."
+        },
+        {
+          "id": "fokus",
+          "art": "plus",
+          "text": "Infektionsquelle erfragen – hier Harnwegsinfekt (Brennen beim Wasserlassen)",
+          "begriffe": [
+            "wasserlassen",
+            "urin",
+            "blase",
+            "harn",
+            "brennen"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Checkliste „Hinweise auf Infektion“"
+          },
+          "erklaerung": "Harnwegsinfekt: Brennen beim Wasserlassen, auffälliger Geruch, Verfärbung des Urins."
+        },
+        {
+          "id": "diabetes",
+          "art": "plus",
+          "text": "Diabetes erfragen – BZ > 140 mg/dl zählt nur ohne Diabetes als Infektionshinweis",
+          "begriffe": [
+            "diabetes",
+            "zucker"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Checkliste „Hinweise auf Infektion“"
+          },
+          "erklaerung": "Allgemeiner Hinweis: Blutzucker > 140 mg/dl ohne Diabetes."
+        }
+      ]
+    },
+    {
+      "phase": "massnahmen",
+      "titel": "Versorgung",
+      "text": "Frau Huber ist einverstanden, mitzufahren.",
+      "frage": "Welche Maßnahmen ergreifst du – mit welcher Menge?",
+      "erwartet": [
+        {
+          "id": "aufklaerung",
+          "art": "pflicht",
+          "text": "Patientenaufklärung über IV-Zugang und Infusion",
+          "begriffe": [
+            "aufklaerung",
+            "aufklärung",
+            "aufklaeren",
+            "aufklären",
+            "einwilligung",
+            "einverstanden",
+            "klaere",
+            "kläre",
+            "aufgeklaert",
+            "aufgeklärt"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Jeder 2c-Ast beginnt mit der Patientenaufklärung über IV-Zugang / Infusion."
+        },
+        {
+          "id": "basismonitoring",
+          "art": "pflicht",
+          "text": "Basismonitoring vor Behandlungsbeginn: EKG, SpO2, Blutdruck",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Monitoring"
+          },
+          "erklaerung": "Bei 2c-Maßnahmen: Basismonitoring (EKG, SpO2, Blutdruck) vor Behandlungsbeginn. Alle drei müssen genannt sein.",
+          "begriffsgruppen": [
+            [
+              "ekg",
+              "monitor"
+            ],
+            [
+              "spo2",
+              "saettigung",
+              "sättigung",
+              "pulsoxy"
+            ],
+            [
+              "rr",
+              "blutdruck"
+            ]
+          ]
+        },
+        {
+          "id": "iv",
+          "art": "pflicht",
+          "text": "IV-Zugang (max. 2 Versuche)",
+          "begriffe": [
+            "zugang",
+            "iv",
+            "venenzugang",
+            "viggo",
+            "braunuele",
+            "braunüle",
+            "pvk"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "2c: IV-Zugang, Einleitung der Infusionstherapie."
+        },
+        {
+          "id": "infusion",
+          "art": "pflicht",
+          "text": "Einleitung der Infusionstherapie: 500 ml Vollelektrolytlösung rasch",
+          "begriffe": [
+            "500",
+            "vollelektrolyt",
+            "elektrolyt",
+            "infusion",
+            "jonosteril",
+            "sterofundin"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "2c: Einleitung Infusionstherapie mit 500 ml Vollelektrolytlösung."
+        },
+        {
+          "id": "voranmeldung",
+          "art": "pflicht",
+          "text": "Voranmeldung „V. a. Sepsis“",
+          "begriffe": [
+            "voranmeld",
+            "anmelden",
+            "anmeldung",
+            "ivena",
+            "ankuendig",
+            "ankündig",
+            "melde",
+            "sepsisverdacht",
+            "angemeldet"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Voranmeldung „V. a. Sepsis“ – führt in der Klinik zur sofortigen ärztlichen Evaluation als „roter“ Patient."
+        },
+        {
+          "id": "f-volumen",
+          "art": "fehler",
+          "text": "Mehr als 500 ml bzw. forcierte Volumengabe",
+          "begriffe": [
+            "1000",
+            "1 liter",
+            "ein liter",
+            "zwei flaschen",
+            "2 flaschen",
+            "druckinfusion",
+            "druckbeutel",
+            "weitere 500",
+            "nochmal 500"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Keine forcierte Volumengabe: rasche Gabe von 500 ml, danach langsame Infusion zum Offenhalten.",
+          "nachfrage": "Hast du mehr als 500 ml gegeben oder unter Druck infundiert?"
+        },
+        {
+          "id": "f-o2",
+          "art": "fehler",
+          "text": "Sauerstoff ohne Indikation (SpO2 95 %)",
+          "begriffe": [
+            "sauerstoff",
+            "o2",
+            "nasenbrille",
+            "maske"
+          ],
+          "quelle": {
+            "eintrag": "sauerstoff",
+            "abschnitt": "2c-Delegation (Algorithmus Moderate Hypoxämie)"
+          },
+          "erklaerung": "Bei SpO2 95 % ist Sauerstoff weder nach 2c (moderate Hypoxämie: SpO2 < 94 %) noch nach § 2a (kritische Hypoxie) vorgesehen.",
+          "nachfrage": "Hast du Sauerstoff gegeben?"
+        },
+        {
+          "id": "f-io",
+          "art": "fehler",
+          "text": "i.o.-Zugang nach misslungenem i.v.-Zugang im 2c-Weg",
+          "begriffe": [
+            "io",
+            "intraossaer",
+            "intraossär",
+            "ezio",
+            "bohr"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Hinweise"
+          },
+          "erklaerung": "IV-Zugang: max. 2 Versuche – kein IO-Zugang.",
+          "nachfrage": "Hast du im Rahmen der 2c-Delegation einen i.o.-Zugang gelegt?"
+        }
+      ]
+    },
+    {
+      "phase": "verlauf",
+      "titel": "Unterwegs",
+      "text": "Die 500 ml sind durchgelaufen. RR 112/70 mmHg, HF 104/min, Frau Huber ist weiter wach und orientiert.",
+      "frage": "Wie geht es mit der Infusion und dem Transport weiter?",
+      "erwartet": [
+        {
+          "id": "offenhalten",
+          "art": "pflicht",
+          "text": "Nach den 500 ml nur noch langsame Infusion zum Offenhalten (Richtwert 1 Tropfen/s)",
+          "begriffe": [
+            "offenhalten",
+            "offen halten",
+            "langsam",
+            "tropfen",
+            "kvo"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Rasche Gabe von 500 ml, danach langsame Infusion zum Offenhalten."
+        },
+        {
+          "id": "zielklinik",
+          "art": "pflicht",
+          "text": "Transport in eine geeignete Behandlungseinrichtung (Sepsis-Diagnostik und -Therapie)",
+          "begriffe": [
+            "transport",
+            "klinik",
+            "krankenhaus",
+            "notaufnahme",
+            "zna"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Transport in geeignete Behandlungseinrichtung."
+        },
+        {
+          "id": "news-doku",
+          "art": "plus",
+          "text": "NEWS-2-Elemente vollständig dokumentieren / erneut erheben",
+          "begriffe": [
+            "news",
+            "dokument",
+            "erneut",
+            "kontrolle",
+            "reevaluation"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "NEWS2-Elemente vollständig dokumentieren."
+        }
+      ],
+      "aufloesung": "Ihr erreicht die Notaufnahme; das Team erwartet euch bereits."
+    },
+    {
+      "phase": "uebergabe",
+      "titel": "Notaufnahme",
+      "text": "Die diensthabende Ärztin nimmt Frau Huber in Empfang.",
+      "frage": "Übergib die Patientin.",
+      "hinweisBewertung": "Für ein Übergabeschema ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – bewertet werden nur die Inhalte.",
+      "erwartet": [
+        {
+          "id": "ue-news",
+          "art": "pflicht",
+          "text": "NEWS-2 8 Punkte mit den Ausgangswerten",
+          "begriffe": [
+            "news",
+            "8"
+          ],
+          "quelle": {
+            "eintrag": "2c-sepsis",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "NEWS2-Elemente vollständig dokumentieren."
+        },
+        {
+          "id": "ue-fokus",
+          "art": "pflicht",
+          "text": "V. a. Sepsis bei vermutetem Harnwegsinfekt, Fieber 39,2 °C, Schüttelfrost",
+          "begriffe": [
+            "sepsis",
+            "harnweg",
+            "wasserlassen",
+            "urin",
+            "fieber",
+            "39"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Klinisches Zustandsbild zu allen im Algorithmus abgefragten Aspekten."
+        },
+        {
+          "id": "ue-infusion",
+          "art": "pflicht",
+          "text": "500 ml Vollelektrolytlösung, danach Offenhalten",
+          "begriffe": [
+            "500",
+            "vollelektrolyt",
+            "elektrolyt",
+            "infusion"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Maßnahme, Medikament mit Dosis, Überwachung."
+        },
+        {
+          "id": "ue-verlauf",
+          "art": "plus",
+          "text": "Verlauf: RR 104/62 → 112/70, HF 112 → 104",
+          "begriffe": [
+            "112",
+            "104",
+            "verlauf",
+            "besser"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Zustandsveränderung nach Behandlung."
+        }
+      ]
+    }
+  ],
+  "lernpunkte": [
+    {
+      "text": "Vereinfachter NEWS-2 ≥ 5 plus Hinweis auf Infektion = V. a. Sepsis – erst ab 16 Jahren, nicht bei Schwangeren. Ein einzelner roter Wert allein zählt hier nicht.",
+      "eintrag": "2c-sepsis"
+    },
+    {
+      "text": "Meningismus immer prüfen: Er führt zum Notarzt, egal wie der Rest aussieht.",
+      "eintrag": "2c-sepsis"
+    },
+    {
+      "text": "500 ml Vollelektrolytlösung rasch, danach nur noch Offenhalten – keine forcierte Volumengabe.",
+      "eintrag": "2c-sepsis"
+    },
+    {
+      "text": "Kontraindikationen gegen Volumen (Dialyse, dekompensierte Herzinsuffizienz) erfragen – dann gilt der Patient als kritisch.",
+      "eintrag": "2c-sepsis"
+    },
+    {
+      "text": "Voranmeldung „V. a. Sepsis“ macht den Patienten in der Klinik „rot“.",
+      "eintrag": "2c-sepsis"
+    }
+  ],
+  "einordnung": "Rechtsgrundlage: 2c-Delegation „V. a. Sepsis“ (kein kritisches ABCDE-Problem, kein Meningismus). Sauerstoff ist bei SpO2 95 % in den hinterlegten ÄLRD-Vorgaben nicht vorgesehen; Antibiotika und weitere Diagnostik sind Sache der Klinik.",
+  "quellenTitel": {
+    "2c-sepsis": "V. a. Sepsis: Delegation von IV-Zugang und Infusion",
+    "delegation-2c": "2c-Delegation – Grundsätze",
+    "elektrolytloesung": "Balancierte Elektrolytlösung (Acetat/Malat)",
+    "sauerstoff": "Sauerstoff",
+    "sepsis": "Sepsis (Verdacht)",
+    "xabcde": "Ersteinschätzung und initiale Beurteilung xABCDE"
+  },
+  "pruefung": {
+    "freigabe": "Claude, 30.11.2026 – mehrstufig geprüft (docs/PRUEFPROZESS.md)",
+    "stufen": [
+      "1 Grundlage: nur Wissen-RD-Einträge mit ÄLRD-Quelle; jede bewertete Erwartung mit Eintrag und Abschnitt",
+      "2 Automatische Quellenprüfung (daten/pruefe_fall.py): Einträge, Abschnitte und Stände vorhanden",
+      "3 Abgleich mit den ÄLRD-Originaldokumenten: Dosierungen, Grenzwerte, Abläufe",
+      "4 Gegenprüfung als Prüfer: NEWS-2 nachgerechnet: AF 22 → 2, SpO2 95 % → 1, Raumluft → 0, RR 104 → 1, HF 112 → 2, wach → 0, 39,2 °C → 2 = 8. Infektionshinweise eindeutig; nicht kritisch, kein Meningismus, keine Kontraindikation gegen Volumen; SpO2 95 % → Sauerstoff weder 2c noch § 2a.",
+      "5 Spieltest: Musterlösung erreicht 100 %, typische Fehler werden erkannt (daten/spieltests/)"
+    ],
+    "originale": [
+      "ÄLRD Bayern: Delegationsalgorithmen 2c, Stand 01.11.2025 (aelrd-bayern.de)",
+      "ÄLRD Bayern: Medizinische Erläuterungen zu den 2c-Algorithmen, gültig ab 01.11.2025 (aelrd-bayern.de)",
+      "ÄLRD Bayern: Medikamente nach § 4 Abs. 2 Nr. 2c NotSanG, Version 2.0, gültig ab 01.11.2025 (aelrd-bayern.de)",
+      "ÄLRD Bayern: Medikamente zur Anwendung nach § 2a NotSanG, Version 1.5, Stand 22.10.2025, gültig bis 31.10.2027 (aelrd-bayern.de)"
+    ],
+    "korrekturen": [
+      "keine"
+    ]
+  }
+}

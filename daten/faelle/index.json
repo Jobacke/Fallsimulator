@@ -1,8 +1,12 @@
 {
-  "hinweis": "Liste aller Falldateien in diesem Ordner. Neuer Fall: Datei anlegen, hier eintragen, in sw.js unter SHELL ergänzen.",
+  "hinweis": "Liste aller Falldateien. Neuer Fall: Datei anlegen, Prüfprozess (docs/PRUEFPROZESS.md) durchlaufen, hier eintragen, in sw.js unter SHELL ergänzen.",
   "faelle": [
     "hypo-001.json",
     "trauma-001.json",
-    "ana-001.json"
+    "ana-001.json",
+    "sepsis-001.json",
+    "opiat-001.json",
+    "krampf-001.json",
+    "sht-001.json"
   ]
 }

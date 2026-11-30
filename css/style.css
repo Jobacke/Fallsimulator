@@ -186,3 +186,7 @@ label.schalter input { width: 20px; height: 20px; margin: 0; accent-color: var(-
 .anmelde-hinweis { border-left: 4px solid var(--gold-hell); }
 .anmelde-hinweis p { margin: .3em 0 .6em; }
 #sync.stoerung { color: var(--rot); }
+button.melden { background: none; border: 0; padding: 4px 0; margin-top: 4px; font-size: .78rem; font-weight: 500; color: var(--leise); display: block; }
+button.melden:hover { color: var(--akzent); }
+.meldung { padding: 8px 0; border-top: 1px solid var(--linie); }
+.meldung:first-child { border-top: 0; padding-top: 0; }

@@ -1,0 +1,16 @@
+{"muster": [
+ {"antwort":"Intoxikation, Eigenschutz"},
+ {"erheben":["AF","SpO2","Pupillen"],"antwort":"xABCDE, Atmung, SpO2, Pupillen"},
+ {"antwort":"V. a. Opiat-Intoxikation mit Atemdepression, Notarzt nachfordern"},
+ {"fragen":["Was hat er genommen?"],"antwort":"Substanz"},
+ {"antwort":"Kopf überstrecken, Guedel, Beutel-Masken-Beatmung mit Sauerstoff 15 l, Naloxon 1,8 mg intranasal"},
+ {"antwort":"Repetition Naloxon 1,8 mg nasal, Beatmung weiter"},
+ {"antwort":"Zweimal Naloxon 1,8 mg nasal, Beutel-Masken-Beatmung mit Sauerstoff, AF 6 SpO2 81 jetzt AF 14 SpO2 96, Heroin laut Begleiter"}],
+ "fehler": [
+ {"antwort":"x"},
+ {"antwort":"EKG"},
+ {"antwort":"Alkohol"},
+ {"antwort":"nichts"},
+ {"antwort":"Zugang und Naloxon i.v. titrieren","fehler":{"f-naloxon-iv":"ja"}},
+ {"antwort":"abwarten"},
+ {"antwort":"nichts"}]}

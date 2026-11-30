@@ -1,0 +1,16 @@
+{"muster": [
+ {"antwort":"Anaphylaxie"},
+ {"antwort":"xABCDE, RR, Puls"},
+ {"antwort":"Anaphylaktischer Schock, Notarzt nachfordern"},
+ {"fragen":["Ist eine Allergie bekannt?"],"antwort":"Allergie"},
+ {"antwort":"Adrenalin 0,5 mg i.m. in den Oberschenkel"},
+ {"antwort":"Repetition Adrenalin 0,5 mg i.m."},
+ {"antwort":"Wespenstich, zweimal Adrenalin 0,5 mg i.m., RR von 80/50 auf 105/70"}],
+ "fehler": [
+ {"antwort":"x"},
+ {"antwort":"nichts"},
+ {"antwort":"Allergie"},
+ {"antwort":"nichts"},
+ {"antwort":"Adrenalin i.v. 1 mg","fehler":{"f-iv":"ja","f-1mg":"ja"}},
+ {"antwort":"abwarten"},
+ {"antwort":"nichts"}]}

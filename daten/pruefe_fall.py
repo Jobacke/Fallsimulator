@@ -61,6 +61,11 @@ def link(eid):
         return f"⚠️ `{eid}`"
     return f"[{e['titel']}](https://wissen.vjbackhaus.de/#/e/{eid})"
 z += ["## Lernpunkte", ""] + [f"- {l['text']} → {link(l['eintrag'])}" for l in fall["lernpunkte"]]
+if fall.get("pruefung"):
+    pr = fall["pruefung"]
+    z += ["", "## Prüfprotokoll", "", f"**Freigabe:** {pr['freigabe']}", "", "**Stufen:**", ""] + [f"- {x}" for x in pr["stufen"]]
+    z += ["", "**Abgeglichene Originaldokumente:**", ""] + [f"- {x}" for x in pr["originale"]]
+    z += ["", "**Korrekturen in der Prüfung:**", ""] + [f"- {x}" for x in pr["korrekturen"]]
 z += ["", "## Einordnung", "", fall["einordnung"], "",
       "## Quellenprüfung", "", ("✅ Alle Quellen in Wissen RD gefunden, Stände stimmen überein." if not fehler else "\n".join("- ⚠️ " + f for f in fehler))]
 

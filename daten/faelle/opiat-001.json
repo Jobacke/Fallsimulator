@@ -1,0 +1,571 @@
+{
+  "id": "opiat-001",
+  "titel": "Abgeschlossene Toilettenkabine",
+  "thema": "Opiat-Intoxikation",
+  "leitbild": "opiat-intox",
+  "schwierigkeit": "mittel",
+  "rolle": "notsan",
+  "grundlage": "aelrd",
+  "status": "geprueft",
+  "revision": 1,
+  "geprueftAm": "2026-11-30",
+  "hinweis": "Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.",
+  "grundlagen": [
+    {
+      "eintrag": "opiat-intox",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "naloxon",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "bmv",
+      "stand": "2024-07"
+    },
+    {
+      "eintrag": "sauerstoff",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "xabcde",
+      "stand": "2024-07"
+    }
+  ],
+  "schritte": [
+    {
+      "phase": "meldebild",
+      "titel": "Alarmierung",
+      "text": "Freitag, 23:40 Uhr. Die ILS alarmiert euch in eine Bar in der Innenstadt: Person in der Toilette, reagiert nicht. Polizei ist informiert, der Wirt hat die Kabine geöffnet.",
+      "frage": "Woran denkst du auf der Anfahrt?",
+      "erwartet": [],
+      "bewertung": "keine – Einstimmung"
+    },
+    {
+      "phase": "ersteindruck",
+      "titel": "In der Kabine",
+      "text": "Ein Mann, etwa 30, sitzt zusammengesunken auf dem Boden der Kabine. Neben ihm liegen eine Spritze und ein Löffel. Er reagiert nur auf Schmerzreiz mit einem Stöhnen. Die Lippen sind bläulich, die Atmung wirkt langsam und flach.",
+      "frage": "Beschreibe deine Ersteinschätzung. Was erhebst du?",
+      "werte": [
+        {
+          "name": "Atemweg",
+          "begriffe": [
+            "atemweg",
+            "airway",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "frei, schnarchendes Atemgeräusch, lässt sich durch Überstrecken freimachen"
+        },
+        {
+          "name": "Atmung",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "AF 6/min, flach"
+        },
+        {
+          "name": "SpO2",
+          "begriffe": [
+            "spo2",
+            "saettigung",
+            "sättigung",
+            "pulsoxy"
+          ],
+          "wert": "81 % unter Raumluft"
+        },
+        {
+          "name": "Puls/HF",
+          "begriffe": [
+            "puls",
+            "hf",
+            "herzfrequenz",
+            "kreislauf",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "58/min, regelmäßig"
+        },
+        {
+          "name": "Blutdruck",
+          "begriffe": [
+            "rr",
+            "blutdruck"
+          ],
+          "wert": "105/70 mmHg"
+        },
+        {
+          "name": "EKG",
+          "begriffe": [
+            "ekg",
+            "monitor"
+          ],
+          "wert": "Sinusbradykardie"
+        },
+        {
+          "name": "Bewusstsein",
+          "begriffe": [
+            "bewusstsein",
+            "gcs",
+            "neurologie",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "reagiert nur auf Schmerzreiz mit Stöhnen"
+        },
+        {
+          "name": "Pupillen",
+          "begriffe": [
+            "pupillen",
+            "pupille"
+          ],
+          "wert": "beidseits stecknadelkopfgroß, kaum lichtreagibel"
+        },
+        {
+          "name": "Blutzucker",
+          "begriffe": [
+            "bz",
+            "blutzucker"
+          ],
+          "wert": "98 mg/dl"
+        },
+        {
+          "name": "Haut",
+          "begriffe": [
+            "haut",
+            "exposure",
+            "bodycheck",
+            "einstich",
+            "arme",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "frische Einstichstelle in der rechten Ellenbeuge, ältere Einstichnarben"
+        },
+        {
+          "name": "Temperatur",
+          "begriffe": [
+            "temperatur",
+            "temp"
+          ],
+          "wert": "35,9 °C"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "xabcde",
+          "art": "pflicht",
+          "text": "Strukturierte Ersteinschätzung nach xABCDE",
+          "begriffe": [
+            "xabcde",
+            "abcde",
+            "ersteinschaetzung",
+            "ersteinschätzung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Ersteinschätzung und initiale Beurteilung erfolgen nach xABCDE."
+        },
+        {
+          "id": "atmung",
+          "art": "pflicht",
+          "text": "Atmung beurteilen: Frequenz und SpO2",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "spo2",
+            "saettigung",
+            "sättigung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "B – Breathing"
+          },
+          "erklaerung": "B – Breathing: Adäquate Atmung?"
+        },
+        {
+          "id": "pupillen",
+          "art": "plus",
+          "text": "Pupillen beurteilen",
+          "begriffe": [
+            "pupillen",
+            "pupille"
+          ],
+          "quelle": {
+            "eintrag": "opiat-intox",
+            "abschnitt": "Typische Symptome (nicht ÄLRD Bayern)"
+          },
+          "erklaerung": "Enge Pupillen gehören zur typischen Trias (Einordnung aus Fachliteratur, nicht ÄLRD Bayern)."
+        }
+      ]
+    },
+    {
+      "phase": "vitalwerte",
+      "titel": "Einschätzung",
+      "text": "AF 6/min, SpO2 81 %, kaum erweckbar, enge Pupillen, Spritze daneben.",
+      "frage": "Deine Arbeitsdiagnose? Notarzt – ja oder nein?",
+      "erwartet": [
+        {
+          "id": "vd",
+          "art": "pflicht",
+          "text": "V. a. kritische Opiat-Überdosierung / -Intoxikation",
+          "begriffe": [
+            "opiat",
+            "opioid",
+            "heroin",
+            "intox",
+            "ueberdos",
+            "überdos"
+          ],
+          "quelle": {
+            "eintrag": "naloxon",
+            "abschnitt": "Indikation nach § 2a NotSanG"
+          },
+          "erklaerung": "Kritische Opiat-Überdosierung / -Intoxikation ist Indikation für Naloxon nach § 2a NotSanG."
+        },
+        {
+          "id": "na",
+          "art": "pflicht",
+          "text": "Notarzt nachfordern (kritisches B-Problem)",
+          "begriffe": [
+            "notarzt",
+            "na",
+            "nef",
+            "nachfordern",
+            "nachalarmieren",
+            "nachforderung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Bei jedem x-, A-, B-, C-, D- oder E-Problem: Notarzt alarmiert?"
+        }
+      ]
+    },
+    {
+      "phase": "rueckfragen",
+      "titel": "Der Begleiter",
+      "text": "Ein Bekannter des Mannes steht nervös vor der Kabine.",
+      "frage": "Was willst du von ihm wissen?",
+      "hinweisBewertung": "Für die Fremdanamnese bei Intoxikationen ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – dieser Schritt wird nicht bewertet.",
+      "antworten": [
+        {
+          "begriffe": [
+            "was",
+            "genommen",
+            "substanz",
+            "drogen",
+            "heroin",
+            "gespritzt",
+            "konsumiert"
+          ],
+          "antwort": "„Heroin. Er hat sich vor vielleicht zehn Minuten was gesetzt.“"
+        },
+        {
+          "begriffe": [
+            "sonst",
+            "andere",
+            "tabletten",
+            "alkohol",
+            "benzo",
+            "mischkonsum"
+          ],
+          "antwort": "„Zwei Bier, sonst nichts, glaube ich.“"
+        },
+        {
+          "begriffe": [
+            "alter",
+            "wie alt",
+            "name"
+          ],
+          "antwort": "„Das ist Tobi, 31.“"
+        },
+        {
+          "begriffe": [
+            "krankheit",
+            "vorerkrankung",
+            "medikament",
+            "allergie"
+          ],
+          "antwort": "„Weiß ich nicht. Er war länger clean, eigentlich.“"
+        }
+      ],
+      "erwartet": [],
+      "bewertung": "keine – keine ÄLRD-Vorgabe hinterlegt"
+    },
+    {
+      "phase": "massnahmen",
+      "titel": "Behandlung",
+      "text": "Der Notarzt ist nachgefordert, Eintreffen in etwa zehn Minuten.",
+      "frage": "Welche Maßnahmen ergreifst du – in welcher Reihenfolge, mit welcher Dosis und welchem Weg?",
+      "hinweisBewertung": "Lagerung, Wärmeerhalt und Zugang werden hier nicht bewertet – dazu ist für diese Lage in Wissen RD keine ÄLRD-Vorgabe hinterlegt.",
+      "erwartet": [
+        {
+          "id": "atemweg",
+          "art": "pflicht",
+          "text": "Atemweg freimachen (Überstrecken), ggf. Oro- oder Nasopharyngealtubus",
+          "begriffe": [
+            "ueberstreck",
+            "überstreck",
+            "kopf",
+            "esmarch",
+            "guedel",
+            "wendl",
+            "atemweg",
+            "freimachen"
+          ],
+          "quelle": {
+            "eintrag": "bmv",
+            "abschnitt": "Voraussetzung"
+          },
+          "erklaerung": "Voraussetzung der Beutel-Masken-Beatmung: ggf. Einlage eines Oro- oder Nasopharyngealtubus."
+        },
+        {
+          "id": "beatmung",
+          "art": "pflicht",
+          "text": "Beutel-Masken-Beatmung mit Sauerstoff",
+          "begriffe": [
+            "beutel",
+            "bmv",
+            "masken",
+            "beatm",
+            "beatmen",
+            "ambu"
+          ],
+          "quelle": {
+            "eintrag": "bmv",
+            "abschnitt": "Indikation"
+          },
+          "erklaerung": "Indikation: beatmungspflichtige respiratorische Insuffizienz ohne Atemwegsverlegung. Kommandoatmung ist hier nicht möglich – der Patient reagiert nur auf Schmerzreiz."
+        },
+        {
+          "id": "o2",
+          "art": "pflicht",
+          "text": "Sauerstoff (kritische Hypoxie)",
+          "begriffe": [
+            "sauerstoff",
+            "o2",
+            "15 l",
+            "reservoir"
+          ],
+          "quelle": {
+            "eintrag": "sauerstoff",
+            "abschnitt": "Indikation nach § 2a NotSanG"
+          },
+          "erklaerung": "Kritische Hypoxie: Sauerstoff 15 l/min (§ 2a); bei der Beatmung über den Beutel."
+        },
+        {
+          "id": "naloxon",
+          "art": "pflicht",
+          "text": "Naloxon 1,8 mg intranasal",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "naloxon",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "1,8 mg intranasal; Repetition nach 2–3 Minuten oder bei Symptomrückkehr; zugelassen ab dem 14. Lebensjahr.",
+          "begriffsgruppen": [
+            [
+              "naloxon",
+              "narcan",
+              "nyxoid"
+            ],
+            [
+              "nasal",
+              "nase",
+              "1 8",
+              "1,8",
+              "intranasal",
+              "mad"
+            ]
+          ]
+        },
+        {
+          "id": "f-naloxon-iv",
+          "art": "fehler",
+          "text": "Naloxon intravenös statt intranasal",
+          "begriffe": [
+            "naloxon iv",
+            "naloxon i v",
+            "naloxon intraven",
+            "naloxon titrier"
+          ],
+          "quelle": {
+            "eintrag": "naloxon",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "In der § 2a-Liste ist Naloxon nur als Einzeldosis nasal (1,8 mg) vorgesehen.",
+          "nachfrage": "Hast du Naloxon intravenös gegeben?"
+        }
+      ]
+    },
+    {
+      "phase": "verlauf",
+      "titel": "Drei Minuten später",
+      "text": "Drei Minuten nach der Naloxon-Gabe: Unter Beutel-Masken-Beatmung SpO2 92 %, eigene AF 7/min, der Mann reagiert weiter nur auf Schmerzreiz.",
+      "frage": "Wie geht es weiter?",
+      "erwartet": [
+        {
+          "id": "repetition",
+          "art": "pflicht",
+          "text": "Repetition: erneut Naloxon 1,8 mg intranasal (nach 2–3 Minuten ohne ausreichende Wirkung)",
+          "begriffe": [
+            "repetition",
+            "erneut",
+            "nochmal",
+            "zweite",
+            "wiederhol",
+            "weitere"
+          ],
+          "quelle": {
+            "eintrag": "naloxon",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Repetition nach 2–3 Minuten oder bei Symptomrückkehr."
+        },
+        {
+          "id": "weiter-beatmen",
+          "art": "pflicht",
+          "text": "Beatmung fortführen, bis die Eigenatmung ausreicht",
+          "begriffe": [
+            "beatm",
+            "beutel",
+            "bmv",
+            "weiter"
+          ],
+          "quelle": {
+            "eintrag": "bmv",
+            "abschnitt": "Indikation"
+          },
+          "erklaerung": "Beutel-Masken-Beatmung bei beatmungspflichtiger respiratorischer Insuffizienz."
+        }
+      ],
+      "aufloesung": "Zwei Minuten nach der zweiten Gabe atmet er mit 14/min, SpO2 96 % mit Sauerstoff, öffnet die Augen und ist verwirrt, aber ansprechbar. Der Notarzt trifft ein."
+    },
+    {
+      "phase": "uebergabe",
+      "titel": "Übergabe an den Notarzt",
+      "text": "Die Notärztin kommt in die Toilette.",
+      "frage": "Übergib den Patienten.",
+      "hinweisBewertung": "Für ein Übergabeschema ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – bewertet werden nur die Inhalte.",
+      "erwartet": [
+        {
+          "id": "ue-naloxon",
+          "art": "pflicht",
+          "text": "Zweimal Naloxon 1,8 mg intranasal mit Uhrzeiten",
+          "begriffe": [
+            "naloxon",
+            "zweimal",
+            "2x",
+            "2 mal",
+            "1 8"
+          ],
+          "quelle": {
+            "eintrag": "naloxon",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Medikament, Dosis, Weg und Zeitpunkt sind für die weitere Behandlung entscheidend – Symptome können zurückkehren."
+        },
+        {
+          "id": "ue-beatmung",
+          "art": "pflicht",
+          "text": "Beutel-Masken-Beatmung mit Sauerstoff",
+          "begriffe": [
+            "beatm",
+            "beutel",
+            "bmv",
+            "sauerstoff"
+          ],
+          "quelle": {
+            "eintrag": "bmv",
+            "abschnitt": "Indikation"
+          },
+          "erklaerung": "Durchgeführte Maßnahme."
+        },
+        {
+          "id": "ue-werte",
+          "art": "pflicht",
+          "text": "Verlauf: AF 6 / SpO2 81 % → AF 14 / SpO2 96 % mit O2, jetzt ansprechbar",
+          "begriffe": [
+            "81",
+            "6",
+            "14",
+            "96",
+            "wach",
+            "ansprechbar"
+          ],
+          "quelle": {
+            "eintrag": "opiat-intox",
+            "abschnitt": "§ 2a – Naloxon nasal"
+          },
+          "erklaerung": "Wirkung der Gaben – Grundlage für weitere Repetitionen bei Symptomrückkehr."
+        },
+        {
+          "id": "ue-substanz",
+          "art": "plus",
+          "text": "Heroin i.v. vor etwa zehn Minuten (Angabe des Begleiters), Spritzenfund",
+          "begriffe": [
+            "heroin",
+            "spritze",
+            "begleiter"
+          ],
+          "quelle": {
+            "eintrag": "opiat-intox",
+            "abschnitt": "Typische Symptome (nicht ÄLRD Bayern)"
+          },
+          "erklaerung": "Einordnung aus Fachliteratur (nicht ÄLRD Bayern)."
+        }
+      ]
+    }
+  ],
+  "lernpunkte": [
+    {
+      "text": "Atemdepression zuerst mit Atemweg, Beutel-Masken-Beatmung und Sauerstoff behandeln – das Antidot kommt dazu, nicht stattdessen.",
+      "eintrag": "bmv"
+    },
+    {
+      "text": "Naloxon nach § 2a: 1,8 mg intranasal, ab dem 14. Lebensjahr.",
+      "eintrag": "naloxon"
+    },
+    {
+      "text": "Repetition nach 2–3 Minuten oder wenn die Symptome zurückkehren.",
+      "eintrag": "naloxon"
+    },
+    {
+      "text": "Kritisches B-Problem → Notarzt nachfordern.",
+      "eintrag": "xabcde"
+    }
+  ],
+  "einordnung": "Rechtsgrundlage: § 2a NotSanG (Naloxon nasal nach Medikamentenliste, Beutel-Masken-Beatmung nach Checkliste) mit Notarzt-Nachforderung wegen des kritischen B-Problems.",
+  "quellenTitel": {
+    "bmv": "Beutel-Masken-Beatmung",
+    "naloxon": "Naloxon (nasal)",
+    "opiat-intox": "Opiat-Überdosierung / -Intoxikation",
+    "sauerstoff": "Sauerstoff",
+    "xabcde": "Ersteinschätzung und initiale Beurteilung xABCDE"
+  },
+  "pruefung": {
+    "freigabe": "Claude, 30.11.2026 – mehrstufig geprüft (docs/PRUEFPROZESS.md)",
+    "stufen": [
+      "1 Grundlage: nur Wissen-RD-Einträge mit ÄLRD-Quelle; jede bewertete Erwartung mit Eintrag und Abschnitt",
+      "2 Automatische Quellenprüfung (daten/pruefe_fall.py): Einträge, Abschnitte und Stände vorhanden",
+      "3 Abgleich mit den ÄLRD-Originaldokumenten: Dosierungen, Grenzwerte, Abläufe",
+      "4 Gegenprüfung als Prüfer: Kritisches A/B-Problem (AF 6, SpO2 81 %) → Notarzt; Kommandoatmung nicht möglich (nur Schmerzreaktion) → Beutel-Masken-Beatmung; Naloxon nur nasal (Alter 31 ≥ 14); Repetition nach 3 Minuten bei unzureichender Wirkung.",
+      "5 Spieltest: Musterlösung erreicht 100 %, typische Fehler werden erkannt (daten/spieltests/)"
+    ],
+    "originale": [
+      "ÄLRD Bayern: Medikamente zur Anwendung nach § 2a NotSanG, Version 1.5, Stand 22.10.2025, gültig bis 31.10.2027 (aelrd-bayern.de)"
+    ],
+    "korrekturen": [
+      "Begriffsliste Naloxon: zu allgemeines Wort „in“ entfernt (hätte jede Antwort als intranasal gewertet)."
+    ]
+  }
+}

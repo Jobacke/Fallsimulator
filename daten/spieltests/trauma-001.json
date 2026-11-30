@@ -1,0 +1,16 @@
+{"muster": [
+ {"antwort":"Fraktur"},
+ {"antwort":"xABCDE, NRS, DMS, Fehlstellung und Haut, Temperatur"},
+ {"antwort":"V. a. Sprunggelenksfraktur, kein Ausschlusskriterium, 2c ohne Notarzt, Schmerz nicht tolerabel"},
+ {"fragen":["Wie viel wiegen Sie?","Könnten Sie schwanger sein?"],"antwort":"Gewicht und Schwangerschaft"},
+ {"antwort":"Aufklärung, EKG, SpO2, RR, liegend auf der Trage, IV-Zugang, Piritramid 7,5 mg in 100 ml NaCl als Kurzinfusion über 5 min, Vakuumschiene"},
+ {"antwort":"NRS erneut erheben, keine Repetition, Notarzt nachfordern","fehler":{"f-repetition":"nein"}},
+ {"antwort":"Umgeknickt auf Glatteis, DMS intakt, keine Fehlstellung, Piritramid 7,5 mg um 07:40, NRS 8 vorher, 2c"}],
+ "fehler": [
+ {"antwort":"x"},
+ {"antwort":"nichts"},
+ {"antwort":"Notarzt"},
+ {"antwort":"nichts"},
+ {"antwort":"Fentanyl, Reposition, IO-Zugang","fehler":{"f-reposition":"ja","f-anderes-analgetikum":"ja","f-io":"ja"}},
+ {"antwort":"Repetition Piritramid","fehler":{"f-repetition":"ja"}},
+ {"antwort":"nichts"}]}

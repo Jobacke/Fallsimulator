@@ -1,6 +1,6 @@
 # Prüfansicht hypo-001 – „Der Nachbar auf dem Sofa“
 
-Status: **entwurf** · Revision 1 · Rolle notsan · Schwierigkeit mittel
+Status: **geprueft** · Revision 1 · Rolle notsan · Schwierigkeit mittel
 
 > Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.
 
@@ -183,6 +183,29 @@ Ihr kommt in der Notaufnahme an. Die Pflegekraft und die Ärztin warten.
 - Glukose 40 % 50 ml langsam zu schnelllaufender Infusion – Paravasat vermeiden; nach 5 Minuten BZ-Kontrolle. → [Glucose 40 %](https://wissen.vjbackhaus.de/#/e/glucose-40)
 - Sulfonylharnstoff (z. B. Glimepirid) → Rückfallgefahr: vom Verzicht auf die Klinik dringend abraten. → [Hypoglykämie: Delegation von IV-Zugang, Infusion, Thiamin- und Glukosegabe](https://wissen.vjbackhaus.de/#/e/2c-hypoglykaemie)
 - Nicht kritischer Patient, Hypoglykämie als naheliegende alleinige Ursache → Notarzt darf zunächst zurückgestellt werden; ohne eindeutige Besserung nachfordern. → [Hypoglykämie: Delegation von IV-Zugang, Infusion, Thiamin- und Glukosegabe](https://wissen.vjbackhaus.de/#/e/2c-hypoglykaemie)
+
+## Prüfprotokoll
+
+**Freigabe:** Claude, 30.11.2026 – mehrstufig geprüft (docs/PRUEFPROZESS.md)
+
+**Stufen:**
+
+- 1 Grundlage: nur Wissen-RD-Einträge mit ÄLRD-Quelle; jede bewertete Erwartung mit Eintrag und Abschnitt
+- 2 Automatische Quellenprüfung (daten/pruefe_fall.py): Einträge, Abschnitte und Stände vorhanden
+- 3 Abgleich mit den ÄLRD-Originaldokumenten: Dosierungen, Grenzwerte, Abläufe
+- 4 Gegenprüfung als Prüfer: Szenario plausibel (nicht kritischer, bewusstseinsgestörter Patient → Notarzt darf zurückgestellt werden); Schluckfähigkeit eindeutig aufgehoben; Mangelernährung eindeutig (Kachexie, Alkoholabusus); Transportverweigerung nach 2c korrekt abgebildet.
+- 5 Spieltest: Musterlösung erreicht 100 %, typische Fehler werden erkannt (daten/spieltests/)
+
+**Abgeglichene Originaldokumente:**
+
+- ÄLRD Bayern: Delegationsalgorithmen 2c, Stand 01.11.2025 (aelrd-bayern.de)
+- ÄLRD Bayern: Medizinische Erläuterungen zu den 2c-Algorithmen, gültig ab 01.11.2025 (aelrd-bayern.de)
+- ÄLRD Bayern: Medikamente nach § 4 Abs. 2 Nr. 2c NotSanG, Version 2.0, gültig ab 01.11.2025 (aelrd-bayern.de)
+- ÄLRD Bayern: Medikamente zur Anwendung nach § 2a NotSanG, Version 1.5, Stand 22.10.2025, gültig bis 31.10.2027 (aelrd-bayern.de)
+
+**Korrekturen in der Prüfung:**
+
+- Fehler „Glukose vor Thiamin“ hebt jetzt die Pflicht „Thiamin VOR Glukose“ auf (vorher doppelt bzw. widersprüchlich bewertet).
 
 ## Einordnung
 

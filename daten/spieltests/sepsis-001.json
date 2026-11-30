@@ -1,0 +1,16 @@
+{"muster": [
+ {"antwort":"Infekt, Sepsis"},
+ {"erheben":["AF","SpO2","RR","Puls"],"antwort":"xABCDE, Temperatur, BZ, Meningismus prüfen"},
+ {"antwort":"NEWS-2 8 Punkte, Fieber und Schüttelfrost als Infektionshinweis, V. a. Sepsis, nicht kritisch, kein Meningismus, 2c ohne Notarzt"},
+ {"fragen":["Brennt es beim Wasserlassen?","Haben Sie Diabetes?","Dialyse oder Herzschwäche?"],"antwort":"Harnwegsinfekt, kein Diabetes, keine Dialyse, keine Herzinsuffizienz"},
+ {"antwort":"Aufklärung, EKG, SpO2, RR, IV-Zugang, 500 ml Vollelektrolytlösung rasch, Voranmeldung V. a. Sepsis"},
+ {"antwort":"Danach nur noch langsam offenhalten, Transport in geeignete Klinik, NEWS erneut dokumentieren"},
+ {"antwort":"NEWS 8, V. a. Urosepsis bei Harnwegsinfekt, Fieber 39,2, 500 ml Vollelektrolyt, RR 104 auf 112"}],
+ "fehler": [
+ {"antwort":"x"},
+ {"antwort":"EKG"},
+ {"antwort":"Notarzt"},
+ {"antwort":"nichts"},
+ {"antwort":"Zugang, 1000 ml Druckinfusion, Sauerstoff 4 l, IO-Zugang","fehler":{"f-volumen":"ja","f-o2":"ja","f-io":"ja"}},
+ {"antwort":"weiter"},
+ {"antwort":"nichts"}]}

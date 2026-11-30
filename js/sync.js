@@ -3,7 +3,7 @@
 // Die App arbeitet weiter mit dem lokalen Speicher (schnell, offline). Dieses Modul spiegelt ihn nach
 // Firestore und führt Änderungen anderer Geräte zusammen:
 //
-//   sim_nutzer/{uid}                 wdh (Wiederholungen je Fall), heute (Fall des Tages), entwuerfe,
+//   sim_nutzer/{uid}                 wdh (Wiederholungen je Fall), heute (Fall des Tages), meldungen,
 //                                    verlaufGeloeschtAm, laeufeGeloeschtAm
 //   sim_nutzer/{uid}/verlauf/{id}    je gespieltem Fall ein Eintrag (wird nur ergänzt)
 //   sim_nutzer/{uid}/laeufe/{fall}   laufender Fall als JSON-Text + geaendert (ms)
@@ -84,10 +84,15 @@ export function erstelleSync(app, { lies, schreibLokal, entferneLokal, beiAender
       if (!gleich(rh, lh)) { schreibLokal("sim-heute", rh); geaendert = true; }
     } else if (lh && !gleich(lh, rh)) setzeFelder({ heute: lh });
 
-    // Einstellung „Entwürfe zulassen“
-    const le = localStorage.getItem("sim-entwuerfe") || "an";
-    if (r.entwuerfe && r.entwuerfe !== le) { localStorage.setItem("sim-entwuerfe", r.entwuerfe); geaendert = true; }
-    else if (!r.entwuerfe) setzeFelder({ entwuerfe: le });
+    // Gemeldete Fehler: Vereinigung, „erledigt“ gewinnt
+    const rm = r.meldungen || [], lm = lies("sim-meldungen", []), km = new Map();
+    for (const m of [...rm, ...lm]) {
+      const alt = km.get(m.id);
+      km.set(m.id, alt ? { ...alt, erledigt: alt.erledigt || m.erledigt } : m);
+    }
+    const mm = [...km.values()].sort((x, y) => x.datum.localeCompare(y.datum));
+    if (!gleich(mm, lm)) { schreibLokal("sim-meldungen", mm); geaendert = true; }
+    if (!gleich(mm, rm)) setzeFelder({ meldungen: mm });
 
     if (geaendert) beiAenderung("daten");
     if (!bereit) { bereit = true; abonniereRest(); }
@@ -172,7 +177,7 @@ export function erstelleSync(app, { lies, schreibLokal, entferneLokal, beiAender
       if (k === "sim-verlauf") { for (const e of v) if (!bekannt.has(verlaufId(e))) hochladenVerlauf(e); }
       else if (k === "sim-wdh") setzeFelder({ wdh: v });
       else if (k === "sim-heute") setzeFelder({ heute: v });
-      else if (k === "sim-entwuerfe") setzeFelder({ entwuerfe: v });
+      else if (k === "sim-meldungen") setzeFelder({ meldungen: v });
       else if (k.startsWith("sim-lauf-")) {
         const id = k.slice(9);
         clearTimeout(zeitgeber[id]);

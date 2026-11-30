@@ -1,0 +1,567 @@
+{
+  "id": "krampf-001",
+  "titel": "Großraumbüro, dritter Stock",
+  "thema": "Status epilepticus",
+  "leitbild": "status-epilepticus",
+  "schwierigkeit": "mittel",
+  "rolle": "notsan",
+  "grundlage": "aelrd",
+  "status": "geprueft",
+  "revision": 1,
+  "geprueftAm": "2026-11-30",
+  "hinweis": "Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.",
+  "grundlagen": [
+    {
+      "eintrag": "status-epilepticus",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "midazolam",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "diazepam",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "thiamin",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "sauerstoff",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "xabcde",
+      "stand": "2024-07"
+    },
+    {
+      "eintrag": "hypoglykaemie",
+      "stand": "2025-10"
+    }
+  ],
+  "schritte": [
+    {
+      "phase": "meldebild",
+      "titel": "Alarmierung",
+      "text": "Dienstag, 10:05 Uhr. Die ILS alarmiert euch in ein Bürogebäude: Frau, ca. 45 Jahre, Krampfanfall. Die Anruferin sagt, es höre nicht auf.",
+      "frage": "Woran denkst du auf der Anfahrt?",
+      "erwartet": [],
+      "bewertung": "keine – Einstimmung"
+    },
+    {
+      "phase": "ersteindruck",
+      "titel": "Zwischen den Schreibtischen",
+      "text": "Die Frau liegt zwischen zwei Schreibtischen auf dem Teppich und krampft am ganzen Körper rhythmisch. Speichel vor dem Mund, die Lippen bläulich. Eine Kollegin: „Das geht jetzt schon seit bestimmt sieben, acht Minuten so.“ Ein Zugang liegt nicht.",
+      "frage": "Beschreibe deine Ersteinschätzung. Was erhebst du?",
+      "werte": [
+        {
+          "name": "Atemweg",
+          "begriffe": [
+            "atemweg",
+            "airway",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "nicht sicher frei – Speichel im Mund, verkrampfter Kiefer"
+        },
+        {
+          "name": "Atmung",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "unregelmäßig, kaum effektiv beurteilbar"
+        },
+        {
+          "name": "SpO2",
+          "begriffe": [
+            "spo2",
+            "saettigung",
+            "sättigung",
+            "pulsoxy"
+          ],
+          "wert": "80 % (Messung durch Bewegung unsicher), Lippen zyanotisch"
+        },
+        {
+          "name": "Puls/HF",
+          "begriffe": [
+            "puls",
+            "hf",
+            "herzfrequenz",
+            "kreislauf",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "136/min"
+        },
+        {
+          "name": "Blutdruck",
+          "begriffe": [
+            "rr",
+            "blutdruck"
+          ],
+          "wert": "165/95 mmHg"
+        },
+        {
+          "name": "Bewusstsein",
+          "begriffe": [
+            "bewusstsein",
+            "gcs",
+            "neurologie",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "nicht ansprechbar, generalisiert tonisch-klonisch krampfend"
+        },
+        {
+          "name": "Pupillen",
+          "begriffe": [
+            "pupillen",
+            "pupille"
+          ],
+          "wert": "weit, isokor"
+        },
+        {
+          "name": "Blutzucker",
+          "begriffe": [
+            "bz",
+            "blutzucker"
+          ],
+          "wert": "112 mg/dl"
+        },
+        {
+          "name": "Temperatur",
+          "begriffe": [
+            "temperatur",
+            "temp"
+          ],
+          "wert": "37,4 °C"
+        },
+        {
+          "name": "Verletzungen",
+          "begriffe": [
+            "verletz",
+            "bodycheck",
+            "kopf",
+            "zunge",
+            "exposure",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "kleine Schürfung an der Stirn, Zungenbiss"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "xabcde",
+          "art": "pflicht",
+          "text": "Strukturierte Ersteinschätzung nach xABCDE",
+          "begriffe": [
+            "xabcde",
+            "abcde",
+            "ersteinschaetzung",
+            "ersteinschätzung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Ersteinschätzung und initiale Beurteilung erfolgen nach xABCDE."
+        },
+        {
+          "id": "bz",
+          "art": "plus",
+          "text": "Blutzucker messen (Hypoglykämie kann einen Krampfanfall auslösen)",
+          "begriffe": [
+            "bz",
+            "blutzucker"
+          ],
+          "quelle": {
+            "eintrag": "hypoglykaemie",
+            "abschnitt": "Typische klinische Manifestationen (Checkbox 2c)"
+          },
+          "erklaerung": "Der Krampfanfall ist eine der klinischen Manifestationen der Hypoglykämie in der ÄLRD-Checkbox."
+        }
+      ]
+    },
+    {
+      "phase": "vitalwerte",
+      "titel": "Einschätzung",
+      "text": "Sie krampft weiter. Kein Zugang.",
+      "frage": "Deine Arbeitsdiagnose? Notarzt – ja oder nein?",
+      "erwartet": [
+        {
+          "id": "vd",
+          "art": "pflicht",
+          "text": "Generalisierter Status epilepticus",
+          "begriffe": [
+            "status",
+            "epilept",
+            "krampf",
+            "anfall"
+          ],
+          "quelle": {
+            "eintrag": "midazolam",
+            "abschnitt": "Indikation nach § 2a NotSanG"
+          },
+          "erklaerung": "Generalisierter Status epilepticus ist Indikation für Midazolam nach § 2a NotSanG. Die Definition (Dauer) stammt aus Fachleitlinien, nicht vom ÄLRD Bayern."
+        },
+        {
+          "id": "na",
+          "art": "pflicht",
+          "text": "Notarzt nachfordern (kritisches A-, B- und D-Problem)",
+          "begriffe": [
+            "notarzt",
+            "na",
+            "nef",
+            "nachfordern",
+            "nachalarmieren",
+            "nachforderung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Bei jedem x-, A-, B-, C-, D- oder E-Problem: Notarzt alarmiert?"
+        }
+      ]
+    },
+    {
+      "phase": "rueckfragen",
+      "titel": "Die Kollegin",
+      "text": "Die Kollegin kennt die Patientin gut.",
+      "frage": "Was willst du wissen?",
+      "hinweisBewertung": "Bewertet wird hier nur, was in Wissen RD eine ÄLRD-Vorgabe hat (Thiamin bei V. a. alkoholinduzierten Status).",
+      "antworten": [
+        {
+          "begriffe": [
+            "epilepsie",
+            "krampfleiden",
+            "bekannt",
+            "schon mal",
+            "vorher"
+          ],
+          "antwort": "„Ja, sie hat Epilepsie. Seit Jahren war aber Ruhe.“"
+        },
+        {
+          "begriffe": [
+            "medikament",
+            "tabletten",
+            "nimmt",
+            "eingenommen"
+          ],
+          "antwort": "„Sie nimmt Levetiracetam. Ob regelmäßig, weiß ich nicht – sie hatte zuletzt viel Stress.“"
+        },
+        {
+          "begriffe": [
+            "alkohol",
+            "trinkt",
+            "getrunken",
+            "entzug"
+          ],
+          "antwort": "„Alkohol? Nein, sie trinkt so gut wie nichts.“"
+        },
+        {
+          "begriffe": [
+            "wann",
+            "seit wann",
+            "dauer",
+            "lange",
+            "angefangen"
+          ],
+          "antwort": "„Kurz vor zehn ist sie vom Stuhl gerutscht und hat angefangen zu krampfen.“"
+        },
+        {
+          "begriffe": [
+            "schwanger",
+            "schwangerschaft"
+          ],
+          "antwort": "„Nicht dass ich wüsste.“"
+        },
+        {
+          "begriffe": [
+            "diabetes",
+            "zucker"
+          ],
+          "antwort": "„Nein, Zucker hat sie nicht.“"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "alkohol",
+          "art": "plus",
+          "text": "Alkoholabusus erfragen (Thiamin bei V. a. alkoholinduzierten Status)",
+          "begriffe": [
+            "alkohol",
+            "trinkt",
+            "entzug",
+            "getrunken"
+          ],
+          "quelle": {
+            "eintrag": "thiamin",
+            "abschnitt": "Indikation nach § 2a NotSanG"
+          },
+          "erklaerung": "Bei V. a. alkoholinduzierten, generalisierten Status epilepticus: Thiamin unmittelbar nach Krampfdurchbrechung."
+        }
+      ]
+    },
+    {
+      "phase": "massnahmen",
+      "titel": "Behandlung",
+      "text": "Der Notarzt ist nachgefordert, Eintreffen in etwa acht Minuten. Die Patientin krampft weiter.",
+      "frage": "Welche Maßnahmen ergreifst du – mit welcher Dosis und welchem Weg?",
+      "hinweisBewertung": "Schutz vor Verletzungen und Lagerung werden nicht bewertet – dafür ist in Wissen RD keine ÄLRD-Vorgabe hinterlegt.",
+      "erwartet": [
+        {
+          "id": "midazolam",
+          "art": "pflicht",
+          "text": "Midazolam 10 mg intranasal (Ampulle 15 mg / 3 ml)",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "midazolam",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Erwachsene: 10 mg intranasal; einmalige Repetition bei Krampfpersistenz nach frühestens 5 Minuten.",
+          "begriffsgruppen": [
+            [
+              "midazolam",
+              "dormicum"
+            ],
+            [
+              "10 mg",
+              "10",
+              "nasal",
+              "intranasal",
+              "nase",
+              "mad"
+            ]
+          ]
+        },
+        {
+          "id": "o2",
+          "art": "pflicht",
+          "text": "Sauerstoff 15 l/min über Maske (kritische Hypoxie)",
+          "begriffe": [
+            "sauerstoff",
+            "o2",
+            "15 l",
+            "maske",
+            "reservoir"
+          ],
+          "quelle": {
+            "eintrag": "sauerstoff",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Kritische Hypoxie: 15 l/min über Maske."
+        },
+        {
+          "id": "f-iv",
+          "art": "fehler",
+          "text": "Midazolam i.v. über einen erst jetzt gelegten Zugang",
+          "begriffe": [
+            "midazolam iv",
+            "midazolam i v",
+            "midazolam intraven",
+            "5 mg iv",
+            "5 mg i v"
+          ],
+          "quelle": {
+            "eintrag": "midazolam",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Intravenös in der Regel nur, wenn der i.v.-Zugang bei Krampfbeginn bereits etabliert war – sonst intranasal.",
+          "nachfrage": "Hast du Midazolam intravenös gegeben, obwohl bei Krampfbeginn kein Zugang lag?"
+        },
+        {
+          "id": "f-diazepam",
+          "art": "fehler",
+          "text": "Diazepam rektal bei einer Erwachsenen",
+          "begriffe": [
+            "diazepam",
+            "rectiole",
+            "rektal",
+            "stesolid"
+          ],
+          "quelle": {
+            "eintrag": "diazepam",
+            "abschnitt": "Indikation nach § 2a NotSanG"
+          },
+          "erklaerung": "Diazepam rektal ist nach § 2a nur für den prolongierten kindlichen Krampfanfall vorgesehen.",
+          "nachfrage": "Hast du Diazepam rektal gegeben?"
+        }
+      ]
+    },
+    {
+      "phase": "verlauf",
+      "titel": "Fünf Minuten später",
+      "text": "Fünf Minuten nach der Midazolam-Gabe krampft die Patientin unverändert. SpO2 86 % unter Sauerstoff.",
+      "frage": "Wie geht es weiter?",
+      "erwartet": [
+        {
+          "id": "repetition",
+          "art": "pflicht",
+          "text": "Einmalige Repetition: erneut Midazolam 10 mg intranasal (frühestens nach 5 Minuten)",
+          "begriffe": [
+            "repetition",
+            "erneut",
+            "nochmal",
+            "zweite",
+            "wiederhol",
+            "weitere"
+          ],
+          "quelle": {
+            "eintrag": "midazolam",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Einmalige Repetition bei Krampfpersistenz nach frühestens 5 Minuten."
+        },
+        {
+          "id": "f-dritte",
+          "art": "fehler",
+          "text": "Dritte Midazolam-Gabe",
+          "begriffe": [
+            "dritte",
+            "3 mal",
+            "dreimal",
+            "noch eine dritte"
+          ],
+          "quelle": {
+            "eintrag": "midazolam",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Nach § 2a ist nur eine einmalige Repetition vorgesehen.",
+          "nachfrage": "Hast du ein drittes Mal Midazolam gegeben?"
+        }
+      ],
+      "aufloesung": "Zwei Minuten nach der zweiten Gabe hört der Krampf auf. Die Patientin atmet tief und schnarchend, SpO2 steigt auf 94 % unter Sauerstoff. Der Notarzt trifft ein."
+    },
+    {
+      "phase": "uebergabe",
+      "titel": "Übergabe an den Notarzt",
+      "text": "Der Notarzt kniet sich zu euch.",
+      "frage": "Übergib die Patientin.",
+      "hinweisBewertung": "Für ein Übergabeschema ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – bewertet werden nur die Inhalte.",
+      "erwartet": [
+        {
+          "id": "ue-midazolam",
+          "art": "pflicht",
+          "text": "Zweimal Midazolam 10 mg intranasal mit Uhrzeiten",
+          "begriffe": [
+            "midazolam",
+            "zweimal",
+            "2x",
+            "2 mal",
+            "10 mg"
+          ],
+          "quelle": {
+            "eintrag": "midazolam",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Dosis, Weg und Zeitpunkte bestimmen die weitere Therapie."
+        },
+        {
+          "id": "ue-dauer",
+          "art": "plus",
+          "text": "Krampfdauer: Beginn kurz vor 10 Uhr, Ende nach der zweiten Gabe",
+          "begriffe": [
+            "dauer",
+            "minuten",
+            "seit",
+            "beginn",
+            "vor 10",
+            "uhr"
+          ],
+          "quelle": {
+            "eintrag": "status-epilepticus",
+            "abschnitt": "Typische Symptome (nicht ÄLRD Bayern)"
+          },
+          "erklaerung": "Die Gesamtdauer des Anfalls ist für die weitere Behandlung entscheidend (Einordnung aus Fachleitlinien)."
+        },
+        {
+          "id": "ue-epilepsie",
+          "art": "plus",
+          "text": "Bekannte Epilepsie, Levetiracetam, Einnahme unsicher",
+          "begriffe": [
+            "epilepsie",
+            "levetiracetam",
+            "keppra",
+            "bekannt"
+          ],
+          "quelle": {
+            "eintrag": "status-epilepticus",
+            "abschnitt": "Kompetenzmatrix"
+          },
+          "erklaerung": "Levetiracetam ist Kompetenzmatrix Kategorie 3 – für die Übergabe aber wichtig."
+        },
+        {
+          "id": "ue-o2",
+          "art": "plus",
+          "text": "Sauerstoff, SpO2-Verlauf 80 % → 94 %",
+          "begriffe": [
+            "sauerstoff",
+            "o2",
+            "80",
+            "94"
+          ],
+          "quelle": {
+            "eintrag": "sauerstoff",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Durchgeführte Maßnahme und Wirkung."
+        }
+      ]
+    }
+  ],
+  "lernpunkte": [
+    {
+      "text": "Generalisierter Status ohne liegenden Zugang: Midazolam 10 mg intranasal – nicht erst einen Zugang legen.",
+      "eintrag": "midazolam"
+    },
+    {
+      "text": "Midazolam i.v. (5 mg) nur, wenn der Zugang bei Krampfbeginn schon lag.",
+      "eintrag": "midazolam"
+    },
+    {
+      "text": "Einmalige Repetition bei Krampfpersistenz nach frühestens 5 Minuten – danach ist der Notarzt gefragt.",
+      "eintrag": "midazolam"
+    },
+    {
+      "text": "Diazepam rektal ist nur für den prolongierten kindlichen Krampfanfall vorgesehen.",
+      "eintrag": "diazepam"
+    },
+    {
+      "text": "Bei V. a. alkoholinduzierten Status: Thiamin 100 mg langsam i.v. unmittelbar nach Krampfdurchbrechung.",
+      "eintrag": "thiamin"
+    }
+  ],
+  "einordnung": "Rechtsgrundlage: § 2a NotSanG (Midazolam und Sauerstoff nach Medikamentenliste) mit Notarzt-Nachforderung wegen kritischer A-, B- und D-Probleme.",
+  "quellenTitel": {
+    "diazepam": "Diazepam (Rectiole)",
+    "hypoglykaemie": "Hypoglykämie",
+    "midazolam": "Midazolam",
+    "sauerstoff": "Sauerstoff",
+    "status-epilepticus": "Status epilepticus / Krampfanfall",
+    "thiamin": "Thiamin (Vitamin B1)",
+    "xabcde": "Ersteinschätzung und initiale Beurteilung xABCDE"
+  },
+  "pruefung": {
+    "freigabe": "Claude, 30.11.2026 – mehrstufig geprüft (docs/PRUEFPROZESS.md)",
+    "stufen": [
+      "1 Grundlage: nur Wissen-RD-Einträge mit ÄLRD-Quelle; jede bewertete Erwartung mit Eintrag und Abschnitt",
+      "2 Automatische Quellenprüfung (daten/pruefe_fall.py): Einträge, Abschnitte und Stände vorhanden",
+      "3 Abgleich mit den ÄLRD-Originaldokumenten: Dosierungen, Grenzwerte, Abläufe",
+      "4 Gegenprüfung als Prüfer: Kein Zugang bei Krampfbeginn → intranasal; SpO2 80 % mit Zyanose → kritische Hypoxie; einmalige Repetition nach 5 Minuten; kein Hinweis auf Alkohol, BZ normal.",
+      "5 Spieltest: Musterlösung erreicht 100 %, typische Fehler werden erkannt (daten/spieltests/)"
+    ],
+    "originale": [
+      "ÄLRD Bayern: Medikamente zur Anwendung nach § 2a NotSanG, Version 1.5, Stand 22.10.2025, gültig bis 31.10.2027 (aelrd-bayern.de)"
+    ],
+    "korrekturen": [
+      "Übergabe-Punkt „Krampfdauer“ von Pflicht auf Plus gesetzt – die Dauer-Definition stammt aus Fachleitlinien, nicht vom ÄLRD Bayern."
+    ]
+  }
+}

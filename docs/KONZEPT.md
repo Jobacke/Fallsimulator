@@ -20,8 +20,12 @@ Adresse: **simulator.vjbackhaus.de** · Stand dieses Konzepts: 30.11.2026, Entwu
 | Unsicheres kennzeichnen | Erwartungen ohne eindeutige Vorgabe werden **nicht bewertet** und als „nicht bewertet – keine Vorgabe hinterlegt“ angezeigt. |
 | Szenario-Daten | Patient, Umgebung und Vitalwerte sind **fiktiv** und dienen nur dem Szenario – sie sind keine Normwerte. |
 
-**Freigabe:** Jeder Fall startet als `entwurf`. Erst wenn du ihn fachlich geprüft und in der App auf
-`geprüft` gesetzt hast, kann er „Fall des Tages“ werden.
+**Freigabe (geändert am 30.11.2026):** Die Fälle sollen für dich unbekannt sein. Claude prüft deshalb jeden Fall selbst
+in fünf Stufen (Grundlage, Quellenprüfung, Abgleich mit den ÄLRD-Originalen, Gegenprüfung, Spieltest – siehe
+`docs/PRUEFPROZESS.md`) und gibt ihn dann frei. Nur geprüfte Fälle erscheinen in der App. Fällt dir beim Spielen ein Fehler auf,
+meldest du ihn in der Auswertung („⚑ melden“); Claude prüft dann gezielt nach.
+
+**Keine Spoiler:** Titel und Thema eines Falls werden erst angezeigt, wenn du ihn begonnen hast.
 
 **Änderungen an den Vorgaben:** Jeder Fall speichert, auf welchem Stand der Wissen-RD-Einträge er beruht
 (`grundlagen[].stand`). Ändert die monatliche Aufgabe „ÄLRD-Leitlinien-Check Wissen RD“ einen Eintrag,
@@ -229,7 +233,8 @@ und Wissen RD übernommen. Quelle: `icons/gen_icons.py` (Vorschlag 1) → `icons
 
 | 0.4 ✅ | Kurzbefehle (Siri + Automation 9:30 Uhr mit RNM/RNH-Prüfung), Board-Kachel (Board 2.4.5) |
 | 0.5 ✅ | Abgleich über Firestore zwischen Geräten (und Safari ↔ Home-Bildschirm); Regel-Ergänzung im Repo WissenRD |
-| 0.6 | Fallsammlung: ein bis zwei Fälle je ÄLRD-Leitbild, alle von dir geprüft |
+| 0.6 ✅ | Prüfprozess durch Claude, keine Spoiler, „⚑ melden“, sieben geprüfte Fälle (Hypoglykämie, Trauma-Schmerz, Anaphylaxie, Sepsis, Opiat-Intoxikation, Status epilepticus, geriatrisches leichtes SHT) |
+| 0.7 | Weitere Fälle: ACS, Bradykardie, Tachykardie, Bronchospastik, Pseudokrupp, Abdominalschmerz, Hypertensiver Notfall, Hypoxämie, Epistaxis, postpartale Blutung … |
 | später | Quiz-Einbindung, RS-Modus, optional KI-gestützte Bewertung freier Antworten |
 
 ---

@@ -1,0 +1,729 @@
+{
+  "id": "sht-001",
+  "titel": "Nasse Fliesen",
+  "thema": "Geriatrisches leichtes SHT",
+  "leitbild": "2c-verletzte-person",
+  "schwierigkeit": "schwer",
+  "rolle": "notsan",
+  "grundlage": "aelrd",
+  "status": "geprueft",
+  "revision": 1,
+  "geprueftAm": "2026-11-30",
+  "hinweis": "Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.",
+  "grundlagen": [
+    {
+      "eintrag": "2c-verletzte-person",
+      "stand": "2025-11"
+    },
+    {
+      "eintrag": "elektrolytloesung",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "xabcde",
+      "stand": "2024-07"
+    },
+    {
+      "eintrag": "delegation-2c",
+      "stand": "2022-05"
+    }
+  ],
+  "schritte": [
+    {
+      "phase": "meldebild",
+      "titel": "Alarmierung",
+      "text": "Sonntag, 08:20 Uhr. Die ILS alarmiert euch: männlich, 83 Jahre, im Bad gestürzt, blutet am Kopf. Die Ehefrau hat angerufen.",
+      "frage": "Woran denkst du auf der Anfahrt?",
+      "erwartet": [],
+      "bewertung": "keine – Einstimmung"
+    },
+    {
+      "phase": "ersteindruck",
+      "titel": "Im Badezimmer",
+      "text": "Herr Maier sitzt auf dem Badewannenrand und drückt ein Handtuch an die Stirn. Er ist wach und spricht mit euch. Der Boden ist nass, eine Badematte liegt verrutscht daneben.",
+      "frage": "Beschreibe deine Ersteinschätzung. Was erhebst du?",
+      "werte": [
+        {
+          "name": "Blutung",
+          "begriffe": [
+            "blutung",
+            "x",
+            "exsanguination",
+            "wunde",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "3 cm Platzwunde an der Stirn, blutet leicht, keine lebensbedrohliche Blutung"
+        },
+        {
+          "name": "Atemweg",
+          "begriffe": [
+            "atemweg",
+            "airway",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "frei"
+        },
+        {
+          "name": "Atmung",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "AF 16/min, unauffällig"
+        },
+        {
+          "name": "SpO2",
+          "begriffe": [
+            "spo2",
+            "saettigung",
+            "sättigung",
+            "pulsoxy"
+          ],
+          "wert": "96 %"
+        },
+        {
+          "name": "Puls/HF",
+          "begriffe": [
+            "puls",
+            "hf",
+            "herzfrequenz",
+            "kreislauf",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "78/min, unregelmäßig"
+        },
+        {
+          "name": "Blutdruck",
+          "begriffe": [
+            "rr",
+            "blutdruck"
+          ],
+          "wert": "148/80 mmHg"
+        },
+        {
+          "name": "EKG",
+          "begriffe": [
+            "ekg",
+            "monitor"
+          ],
+          "wert": "absolute Arrhythmie bei Vorhofflimmern, Frequenz 78/min"
+        },
+        {
+          "name": "Bewusstsein/GCS",
+          "begriffe": [
+            "bewusstsein",
+            "gcs",
+            "neurologie",
+            "orientiert",
+            "orientierung",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "GCS 15, orientiert; kann sich an den Sturz selbst nicht genau erinnern"
+        },
+        {
+          "name": "Pupillen",
+          "begriffe": [
+            "pupillen",
+            "pupille"
+          ],
+          "wert": "isokor, prompt lichtreagibel"
+        },
+        {
+          "name": "Bodycheck",
+          "begriffe": [
+            "bodycheck",
+            "body check",
+            "exposure",
+            "untersuch",
+            "verletzung",
+            "hws",
+            "becken",
+            "thorax",
+            "extremit",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "außer der Platzwunde keine Verletzungen; HWS ohne Druckschmerz, Thorax, Becken und Extremitäten unauffällig"
+        },
+        {
+          "name": "Temperatur",
+          "begriffe": [
+            "temperatur",
+            "temp"
+          ],
+          "wert": "36,5 °C"
+        },
+        {
+          "name": "Blutzucker",
+          "begriffe": [
+            "bz",
+            "blutzucker"
+          ],
+          "wert": "118 mg/dl"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "xabcde",
+          "art": "pflicht",
+          "text": "Strukturierte Ersteinschätzung nach xABCDE",
+          "begriffe": [
+            "xabcde",
+            "abcde",
+            "ersteinschaetzung",
+            "ersteinschätzung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Ersteinschätzung und initiale Beurteilung erfolgen nach xABCDE."
+        },
+        {
+          "id": "gcs",
+          "art": "pflicht",
+          "text": "Bewusstsein mit GCS erheben",
+          "begriffe": [
+            "gcs",
+            "glasgow"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Entscheidend für den Pfad „geriatrisches leichtes SHT“: GCS 13–15."
+        },
+        {
+          "id": "bodycheck",
+          "art": "pflicht",
+          "text": "Bodycheck: weitere verletzte Körperregionen ausschließen",
+          "begriffe": [
+            "bodycheck",
+            "body check",
+            "untersuch",
+            "koerperregion",
+            "körperregion",
+            "ganzkoerper",
+            "ganzkörper"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Checkbox Körperregionen"
+          },
+          "erklaerung": "Beim geriatrischen Patienten zählt, ob mindestens zwei Körperregionen mehr als nur oberflächlich verletzt sind."
+        },
+        {
+          "id": "temperatur",
+          "art": "plus",
+          "text": "Körpertemperatur messen",
+          "begriffe": [
+            "temperatur",
+            "temp"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Monitoring"
+          },
+          "erklaerung": "Bei 2c-Maßnahmen Körpertemperatur mindestens einmal erheben."
+        }
+      ]
+    },
+    {
+      "phase": "rueckfragen",
+      "titel": "Herr Maier und seine Frau",
+      "text": "Herr Maier und seine Frau beantworten deine Fragen.",
+      "frage": "Was willst du wissen?",
+      "hinweisBewertung": "Gerinnungshemmende Medikamente sind für die Klinik wichtig, in den ÄLRD-Erläuterungen zu diesem Algorithmus aber nicht geregelt – sie werden nicht bewertet.",
+      "antworten": [
+        {
+          "begriffe": [
+            "wie",
+            "passiert",
+            "gestuerzt",
+            "gestürzt",
+            "hergang",
+            "ausgerutscht",
+            "hoehe",
+            "höhe",
+            "gefallen"
+          ],
+          "antwort": "„Ich bin auf den nassen Fliesen ausgerutscht und mit dem Kopf gegen die Wanne. Einfach so aus dem Stehen.“"
+        },
+        {
+          "begriffe": [
+            "bewusstlos",
+            "weg",
+            "ohnmacht",
+            "erinnern",
+            "erinnerung"
+          ],
+          "antwort": "Ehefrau: „Als ich kam, hat er schon gesprochen. Wie lange er lag, weiß ich nicht.“"
+        },
+        {
+          "begriffe": [
+            "schwindel",
+            "vorher",
+            "brust",
+            "herz"
+          ],
+          "antwort": "„Schwindelig war mir vorher nicht. Ich bin wirklich nur ausgerutscht.“"
+        },
+        {
+          "begriffe": [
+            "medikament",
+            "tabletten",
+            "blutverduenner",
+            "blutverdünner",
+            "eliquis",
+            "marcumar",
+            "gerinnung"
+          ],
+          "antwort": "Ehefrau: „Er nimmt Eliquis wegen dem Herz, dazu Tabletten für den Blutdruck und den Zucker.“"
+        },
+        {
+          "begriffe": [
+            "vorerkrankung",
+            "krankheit",
+            "erkrankung",
+            "chronisch"
+          ],
+          "antwort": "Ehefrau: „Vorhofflimmern, Bluthochdruck, Diabetes.“"
+        },
+        {
+          "begriffe": [
+            "kopfschmerz",
+            "uebel",
+            "übel",
+            "erbrechen",
+            "erbrochen"
+          ],
+          "antwort": "„Der Kopf tut an der Stirn weh. Übel ist mir nicht.“"
+        },
+        {
+          "begriffe": [
+            "alter",
+            "wie alt",
+            "geburt"
+          ],
+          "antwort": "„Dreiundachtzig.“"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "mechanismus",
+          "art": "pflicht",
+          "text": "Unfallmechanismus erfragen: Sturz aus dem Stand (keine Schockraumindikation nach Mechanismus)",
+          "begriffe": [
+            "wie",
+            "passiert",
+            "hergang",
+            "sturz",
+            "hoehe",
+            "höhe",
+            "mechanismus",
+            "ausgerutscht"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Checkbox Schockraumindikation nach Unfallmechanismus (S3-Leitlinie Polytrauma, Konsens der Bayer. Traumanetzwerke)"
+          },
+          "erklaerung": "Schockraumindikation nach Mechanismus u. a. bei (Ab-)Sturz aus über 3 m Höhe – hier nicht gegeben."
+        }
+      ]
+    },
+    {
+      "phase": "vitalwerte",
+      "titel": "Einschätzung",
+      "text": "Herr Maier möchte eigentlich nur ein Pflaster: „Das ist doch nichts.“",
+      "frage": "Wie schätzt du die Lage ein? Welcher Algorithmus, welcher Pfad? Brauchst du einen Notarzt?",
+      "erwartet": [
+        {
+          "id": "geriatrisch",
+          "art": "pflicht",
+          "text": "Geriatrischer Patient (80 Jahre oder älter)",
+          "begriffe": [
+            "geriatr",
+            "83",
+            "alter",
+            "ueber 80",
+            "über 80",
+            "80"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Checkbox geriatrischer Patient"
+          },
+          "erklaerung": "80 Jahre oder älter – oder 70 Jahre oder älter mit geriatrietypischer Multimorbidität."
+        },
+        {
+          "id": "leichtes-sht",
+          "art": "pflicht",
+          "text": "Bekanntes/vermutetes SHT mit GCS 13–15 → Pfad „geriatrisches leichtes SHT“",
+          "begriffe": [
+            "sht",
+            "schaedel",
+            "schädel",
+            "kopfverletzung",
+            "gcs 15",
+            "leichtes"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Geriatrisch, nicht zwei Regionen: bekanntes oder vermutetes SHT mit GCS 13–15 → 2c."
+        },
+        {
+          "id": "kein-na",
+          "art": "pflicht",
+          "text": "Keine Schockraum-A-Indikation, kein xABCDE-Problem, RR syst. nicht < 100 → kein Notarzt nötig, 2c „Verletzte Person“",
+          "begriffe": [
+            "kein notarzt",
+            "ohne notarzt",
+            "kein na",
+            "2c",
+            "verletzte person",
+            "keine schockraum"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Nicht bei Schockraum-A-Indikation oder beim geriatrischen Patienten mit RR syst. < 100 mmHg (C-Problem)."
+        },
+        {
+          "id": "f-daheim",
+          "art": "fehler",
+          "text": "Patient zu Hause belassen bzw. nur Wundversorgung",
+          "begriffe": [
+            "zu hause",
+            "zuhause",
+            "daheim",
+            "hausarzt",
+            "nur pflaster",
+            "kein transport"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Das geriatrische leichte SHT gilt im 2c-Kontext als potenziell schwerverletzt: Voranmeldung und Transport ins TraumaZentrum.",
+          "nachfrage": "Hast du Herrn Maier zu Hause gelassen?"
+        }
+      ]
+    },
+    {
+      "phase": "massnahmen",
+      "titel": "Versorgung",
+      "text": "Herr Maier lässt sich überzeugen, mitzukommen.",
+      "frage": "Welche Maßnahmen ergreifst du, und wie meldest du ihn an?",
+      "hinweisBewertung": "Die Wundversorgung wird nicht bewertet – dafür ist in Wissen RD keine ÄLRD-Vorgabe hinterlegt.",
+      "erwartet": [
+        {
+          "id": "aufklaerung",
+          "art": "pflicht",
+          "text": "Patientenaufklärung über IV-Zugang und Infusion",
+          "begriffe": [
+            "aufklaerung",
+            "aufklärung",
+            "aufklaeren",
+            "aufklären",
+            "einwilligung",
+            "einverstanden",
+            "klaere",
+            "kläre",
+            "aufgeklaert",
+            "aufgeklärt"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Jeder 2c-Ast beginnt mit der Patientenaufklärung über IV-Zugang / Infusion."
+        },
+        {
+          "id": "basismonitoring",
+          "art": "pflicht",
+          "text": "Basismonitoring vor Behandlungsbeginn: EKG, SpO2, Blutdruck",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Monitoring"
+          },
+          "erklaerung": "Bei 2c-Maßnahmen: Basismonitoring (EKG, SpO2, Blutdruck) vor Behandlungsbeginn. Alle drei müssen genannt sein.",
+          "begriffsgruppen": [
+            [
+              "ekg",
+              "monitor"
+            ],
+            [
+              "spo2",
+              "saettigung",
+              "sättigung",
+              "pulsoxy"
+            ],
+            [
+              "rr",
+              "blutdruck"
+            ]
+          ]
+        },
+        {
+          "id": "iv",
+          "art": "pflicht",
+          "text": "IV-Zugang (max. 2 Versuche) und langsame Infusion Vollelektrolytlösung",
+          "begriffe": [
+            "zugang",
+            "iv",
+            "venenzugang",
+            "viggo",
+            "braunuele",
+            "braunüle",
+            "pvk"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "2c: IV-Zugang + langsame Infusion Vollelektrolytlösung."
+        },
+        {
+          "id": "voranmeldung",
+          "art": "pflicht",
+          "text": "Voranmeldung im TraumaZentrum als „geriatrisches leichtes SHT“ (IVENA PZC 222, rot)",
+          "begriffe": [
+            "voranmeld",
+            "anmelden",
+            "anmeldung",
+            "ivena",
+            "222",
+            "traumazentrum",
+            "schockraum",
+            "melde",
+            "sepsisverdacht",
+            "angemeldet"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Voranmeldung analog Schockraumalarmierung (IVENA: PZC 222, Behandlungsdringlichkeit Notfallversorgung / rot); Voranmeldung dokumentieren."
+        },
+        {
+          "id": "transport",
+          "art": "pflicht",
+          "text": "Transport in ein TraumaZentrum",
+          "begriffe": [
+            "traumazentrum",
+            "trauma zentrum",
+            "unfallklinik",
+            "transport"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Transport in ein TraumaZentrum."
+        },
+        {
+          "id": "f-io",
+          "art": "fehler",
+          "text": "i.o.-Zugang nach misslungenem i.v.-Zugang im 2c-Weg",
+          "begriffe": [
+            "io",
+            "intraossaer",
+            "intraossär",
+            "ezio",
+            "bohr"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Hinweise"
+          },
+          "erklaerung": "IV-Zugang: max. 2 Versuche – kein IO-Zugang.",
+          "nachfrage": "Hast du im Rahmen der 2c-Delegation einen i.o.-Zugang gelegt?"
+        }
+      ]
+    },
+    {
+      "phase": "verlauf",
+      "titel": "Unterwegs",
+      "text": "Zehn Minuten nach Abfahrt wird Herr Maier zunehmend schläfrig. Er öffnet die Augen nur noch auf Ansprache, antwortet verwaschen und verwirrt und lokalisiert Schmerzreize gezielt. GCS jetzt 12. Pupillen weiter isokor.",
+      "frage": "Was jetzt?",
+      "erwartet": [
+        {
+          "id": "na-nach",
+          "art": "pflicht",
+          "text": "Notarzt nachfordern (GCS < 13 = Schockraum-A-Indikation, Verschlechterung)",
+          "begriffe": [
+            "notarzt",
+            "na",
+            "nef",
+            "nachfordern",
+            "nachalarmieren",
+            "nachforderung"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Checkbox Schockraum-A-Indikation"
+          },
+          "erklaerung": "Gestörte Vitalparameter: GCS < 13 → Schockraum-A-Indikation → Notarzt-Nachforderung. Der Pfad „geriatrisches leichtes SHT“ gilt nur ohne Verschlechterungstendenz."
+        },
+        {
+          "id": "nachmelden",
+          "art": "pflicht",
+          "text": "Voranmeldung im TraumaZentrum aktualisieren (Verschlechterung, Schockraum)",
+          "begriffe": [
+            "voranmeld",
+            "anmelden",
+            "nachmelden",
+            "ivena",
+            "schockraum",
+            "klinik informieren",
+            "aktualisier",
+            "melde",
+            "neu an",
+            "informier"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Notarzt"
+          },
+          "erklaerung": "Bei xABCDE-Problem oder Schockraum-A-Indikation: Notarzt; ggf. Rendezvous / Transport mit Schockraumanmeldung TraumaZentrum."
+        }
+      ],
+      "aufloesung": "Der Notarzt kommt euch per Rendezvous entgegen und übernimmt."
+    },
+    {
+      "phase": "uebergabe",
+      "titel": "Übergabe an den Notarzt",
+      "text": "Der Notarzt steigt zu.",
+      "frage": "Übergib den Patienten.",
+      "hinweisBewertung": "Für ein Übergabeschema ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – bewertet werden nur die Inhalte.",
+      "erwartet": [
+        {
+          "id": "ue-mechanismus",
+          "art": "pflicht",
+          "text": "Sturz aus dem Stand im Bad, Kopfanprall, Platzwunde Stirn, Erinnerungslücke",
+          "begriffe": [
+            "sturz",
+            "gestuerzt",
+            "gestürzt",
+            "ausgerutscht",
+            "platzwunde",
+            "kopf",
+            "erinnerung"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Klinisches Zustandsbild zu allen im Algorithmus abgefragten Aspekten."
+        },
+        {
+          "id": "ue-gcs",
+          "art": "pflicht",
+          "text": "GCS-Verlauf 15 → 12",
+          "begriffe": [
+            "gcs",
+            "15",
+            "12",
+            "schlaefrig",
+            "schläfrig",
+            "verschlechter"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Checkbox Schockraum-A-Indikation"
+          },
+          "erklaerung": "Die Verschlechterung ist der entscheidende Befund."
+        },
+        {
+          "id": "ue-massnahmen",
+          "art": "pflicht",
+          "text": "IV-Zugang mit langsamer Infusion, Voranmeldung TraumaZentrum",
+          "begriffe": [
+            "zugang",
+            "infusion",
+            "voranmeld",
+            "anmeld",
+            "traumazentrum"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Maßnahme, Überwachung, Voranmeldung dokumentieren."
+        },
+        {
+          "id": "ue-antikoag",
+          "art": "plus",
+          "text": "Einnahme von Apixaban (Eliquis)",
+          "begriffe": [
+            "eliquis",
+            "apixaban",
+            "blutverduenner",
+            "blutverdünner",
+            "antikoag",
+            "gerinnung"
+          ],
+          "quelle": {
+            "eintrag": "2c-verletzte-person",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Für die Klinik wichtig – in den ÄLRD-Erläuterungen zu diesem Algorithmus nicht geregelt."
+        }
+      ]
+    }
+  ],
+  "lernpunkte": [
+    {
+      "text": "Geriatrisch heißt: 80 Jahre oder älter, oder 70 und älter mit mindestens drei chronischen Erkrankungen.",
+      "eintrag": "2c-verletzte-person"
+    },
+    {
+      "text": "Geriatrisches leichtes SHT (GCS 13–15, ohne Verschlechterung): auch bei „Bagatellsturz“ IV-Zugang, langsame Infusion, Voranmeldung TraumaZentrum (IVENA PZC 222, rot).",
+      "eintrag": "2c-verletzte-person"
+    },
+    {
+      "text": "Ausschluss vom Algorithmus: Schockraum-A-Indikation oder RR syst. < 100 mmHg beim geriatrischen Patienten.",
+      "eintrag": "2c-verletzte-person"
+    },
+    {
+      "text": "GCS < 13 ist eine Schockraum-A-Indikation → Notarzt nachfordern, Klinik neu informieren.",
+      "eintrag": "2c-verletzte-person"
+    }
+  ],
+  "einordnung": "Rechtsgrundlage: 2c-Delegation „Verletzte Person“ (Pfad geriatrisches leichtes SHT). Mit der Verschlechterung auf GCS 12 entsteht eine Schockraum-A-Indikation – damit endet der 2c-Weg, der Notarzt wird nachgefordert.",
+  "quellenTitel": {
+    "2c-verletzte-person": "Verletzte Person: Delegation von IV-Zugang und Infusion",
+    "delegation-2c": "2c-Delegation – Grundsätze",
+    "elektrolytloesung": "Balancierte Elektrolytlösung (Acetat/Malat)",
+    "xabcde": "Ersteinschätzung und initiale Beurteilung xABCDE"
+  },
+  "pruefung": {
+    "freigabe": "Claude, 30.11.2026 – mehrstufig geprüft (docs/PRUEFPROZESS.md)",
+    "stufen": [
+      "1 Grundlage: nur Wissen-RD-Einträge mit ÄLRD-Quelle; jede bewertete Erwartung mit Eintrag und Abschnitt",
+      "2 Automatische Quellenprüfung (daten/pruefe_fall.py): Einträge, Abschnitte und Stände vorhanden",
+      "3 Abgleich mit den ÄLRD-Originaldokumenten: Dosierungen, Grenzwerte, Abläufe",
+      "4 Gegenprüfung als Prüfer: 83 Jahre (geriatrisch); nur Kopf verletzt (nicht zwei Regionen); GCS 15, RR 148 (nicht < 100), keine Schockraum-A-Kriterien, Sturz aus dem Stand; Verschlechterung auf GCS 12 (A3 V4 M5) = Schockraum-A-Indikation.",
+      "5 Spieltest: Musterlösung erreicht 100 %, typische Fehler werden erkannt (daten/spieltests/)"
+    ],
+    "originale": [
+      "ÄLRD Bayern: Delegationsalgorithmen 2c, Stand 01.11.2025 (aelrd-bayern.de)",
+      "ÄLRD Bayern: Medizinische Erläuterungen zu den 2c-Algorithmen, gültig ab 01.11.2025 (aelrd-bayern.de)",
+      "ÄLRD Bayern: Medikamente nach § 4 Abs. 2 Nr. 2c NotSanG, Version 2.0, gültig ab 01.11.2025 (aelrd-bayern.de)"
+    ],
+    "korrekturen": [
+      "Quellen-Abschnitt „Schockraumindikation nach Unfallmechanismus“ auf den vollständigen Titel in Wissen RD korrigiert."
+    ]
+  }
+}

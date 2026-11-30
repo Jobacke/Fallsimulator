@@ -1,0 +1,16 @@
+{"muster": [
+ {"antwort":"Krampfanfall, Status"},
+ {"erheben":["BZ"],"antwort":"xABCDE, BZ"},
+ {"antwort":"Generalisierter Status epilepticus, Notarzt nachfordern"},
+ {"fragen":["Trinkt sie Alkohol?"],"antwort":"Alkohol"},
+ {"antwort":"Midazolam 10 mg intranasal, Sauerstoff 15 l über Maske"},
+ {"antwort":"Repetition Midazolam 10 mg nasal"},
+ {"antwort":"Zweimal Midazolam 10 mg nasal, Krampfdauer seit kurz vor 10 Uhr, bekannte Epilepsie, Sauerstoff, SpO2 80 auf 94"}],
+ "fehler": [
+ {"antwort":"x"},
+ {"antwort":"EKG"},
+ {"antwort":"Synkope"},
+ {"antwort":"nichts"},
+ {"antwort":"Zugang legen, Midazolam i.v. 5 mg, Diazepam Rectiole","fehler":{"f-iv":"ja","f-diazepam":"ja"}},
+ {"antwort":"dritte Dosis Midazolam","fehler":{"f-dritte":"ja"}},
+ {"antwort":"nichts"}]}

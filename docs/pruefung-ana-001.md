@@ -1,6 +1,6 @@
 # Prüfansicht ana-001 – „Wespe auf der Gartenparty“
 
-Status: **entwurf** · Revision 1 · Rolle notsan · Schwierigkeit mittel
+Status: **geprueft** · Revision 1 · Rolle notsan · Schwierigkeit mittel
 
 > Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist. Für die Anaphylaxie ist dort als ÄLRD-Vorgabe nur Adrenalin i.m. hinterlegt – vieles andere wird deshalb bewusst nicht bewertet.
 
@@ -126,6 +126,26 @@ Der Notarzt kniet sich neben den Patienten.
 - Ausbleibende Wirkung nach 5 Minuten → Repetition 0,5 mg i.m. → [Epinephrin (Adrenalin)](https://wissen.vjbackhaus.de/#/e/epinephrin)
 - Kritisches C-Problem → Notarzt nachfordern; Adrenalin trotzdem sofort selbst geben (§ 2a). → [Ersteinschätzung und initiale Beurteilung xABCDE](https://wissen.vjbackhaus.de/#/e/xabcde)
 - Dimetinden und Prednisolon: in den ÄLRD-Dokumenten keine Dosierungsempfehlung (Kompetenzmatrix Kategorie 2). → [Anaphylaktischer Schock](https://wissen.vjbackhaus.de/#/e/anaphylaxie)
+
+## Prüfprotokoll
+
+**Freigabe:** Claude, 30.11.2026 – mehrstufig geprüft (docs/PRUEFPROZESS.md)
+
+**Stufen:**
+
+- 1 Grundlage: nur Wissen-RD-Einträge mit ÄLRD-Quelle; jede bewertete Erwartung mit Eintrag und Abschnitt
+- 2 Automatische Quellenprüfung (daten/pruefe_fall.py): Einträge, Abschnitte und Stände vorhanden
+- 3 Abgleich mit den ÄLRD-Originaldokumenten: Dosierungen, Grenzwerte, Abläufe
+- 4 Gegenprüfung als Prüfer: Kritisches C-Problem (RR 80/50) → Notarzt; Adrenalin 0,5 mg i.m. mit Repetition nach 5 Minuten; nicht durch ÄLRD gedeckte Maßnahmen ausdrücklich unbewertet.
+- 5 Spieltest: Musterlösung erreicht 100 %, typische Fehler werden erkannt (daten/spieltests/)
+
+**Abgeglichene Originaldokumente:**
+
+- ÄLRD Bayern: Medikamente zur Anwendung nach § 2a NotSanG, Version 1.5, Stand 22.10.2025, gültig bis 31.10.2027 (aelrd-bayern.de)
+
+**Korrekturen in der Prüfung:**
+
+- keine
 
 ## Einordnung
 
