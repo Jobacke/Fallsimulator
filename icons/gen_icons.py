@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Erzeugt die Icon-Vorschläge im Stil der App-Familie (Anthrazit-Metallic, Silber, Neon-Material).
-Aufruf: python3 icons/gen_icons.py  → icons/vorschlag-a.svg, -b.svg, -c.svg
+"""Icon-Vorschläge im Stil der App-Familie (Schichtbuch, ZNA-Navi, Wissen RD, Board):
+Anthrazit-Metallic mit Flocken und Glanz, Chrom/Silber, Neon-Rubin-Puls als Familienzeichen,
+ein kleiner Akzent (Gold wie Schichtbuch/Wissen RD, Blau wie ZNA-Navi).
+
+Aufruf: python3 icons/gen_icons.py  → icons/vorschlag-1.svg … -3.svg
 """
-import pathlib
+import math, pathlib
 
 HIER = pathlib.Path(__file__).parent
 
-BASIS = """<linearGradient id="paint" x1="0" y1="0" x2="1" y2="1">
+# Gemeinsame Definitionen – Werte übernommen aus Schichtbuch- und ZNA-Navi-Icon
+DEFS = """<linearGradient id="paint" x1="0" y1="0" x2="1" y2="1">
   <stop offset="0" stop-color="#4a4f56"/><stop offset="0.38" stop-color="#2a2d31"/><stop offset="0.62" stop-color="#1b1d20"/><stop offset="1" stop-color="#33373c"/></linearGradient>
 <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
   <stop offset="0.30" stop-color="#fff" stop-opacity="0"/><stop offset="0.46" stop-color="#fff" stop-opacity="0.16"/><stop offset="0.52" stop-color="#fff" stop-opacity="0.04"/><stop offset="0.62" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -19,80 +23,97 @@ BASIS = """<linearGradient id="paint" x1="0" y1="0" x2="1" y2="1">
   <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 3 -1.55"/>
   <feComposite in2="SourceGraphic" operator="in"/></filter>
 <filter id="drop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.55"/></filter>
-<filter id="neon" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>"""
+<filter id="neon" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="gb" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b1"/><feGaussianBlur in="SourceGraphic" stdDeviation="24" result="b2"/>
+  <feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="rubyGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff3a64" stop-opacity="0.34"/><stop offset="1" stop-color="#ff3a64" stop-opacity="0"/></radialGradient>
+<linearGradient id="ruby" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ff9aae"/><stop offset="0.30" stop-color="#ff2f5f"/><stop offset="0.52" stop-color="#a8002c"/>
+  <stop offset="0.72" stop-color="#ff4a70"/><stop offset="1" stop-color="#6b0620"/></linearGradient>
+<linearGradient id="rubyU" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="700">
+  <stop offset="0" stop-color="#ff9aae"/><stop offset="0.30" stop-color="#ff2f5f"/><stop offset="0.52" stop-color="#a8002c"/>
+  <stop offset="0.72" stop-color="#ff4a70"/><stop offset="1" stop-color="#6b0620"/></linearGradient>
+<radialGradient id="sun" cx="0.38" cy="0.32" r="0.7"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.45" stop-color="#ffcf3d"/><stop offset="1" stop-color="#b87800"/></radialGradient>
+<linearGradient id="goldL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="0.5" stop-color="#ffcf3d"/><stop offset="1" stop-color="#b87800"/></linearGradient>
+<radialGradient id="knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e8f6ff"/><stop offset=".35" stop-color="#5fc0ff"/><stop offset="1" stop-color="#0b4f9e"/></radialGradient>"""
 
-# Neon-Materialien: (hell, kräftig, dunkel, glanz, kern)
-MATERIAL = {
-    "saphir":   ("#9fd2ff", "#1f8bff", "#0040a8", "#5cb0ff", "#e3f2ff"),
-    "bernstein": ("#ffd79a", "#ff9a1f", "#a85200", "#ffb44a", "#fff1dc"),
-    "smaragd":  ("#a6ffd6", "#19e08c", "#00804a", "#4cf0a8", "#e0fff1"),
-}
-
-def neon_defs(m):
-    h, k, d, g, _ = MATERIAL[m]
-    return f"""<linearGradient id="neonG" x1="0" y1="0" x2="0" y2="1">
-  <stop offset="0" stop-color="{h}"/><stop offset="0.3" stop-color="{k}"/><stop offset="0.52" stop-color="{d}"/><stop offset="0.72" stop-color="{g}"/><stop offset="1" stop-color="{d}"/></linearGradient>
-<linearGradient id="neonU" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="820">
-  <stop offset="0" stop-color="{h}"/><stop offset="0.3" stop-color="{k}"/><stop offset="0.52" stop-color="{d}"/><stop offset="0.72" stop-color="{g}"/><stop offset="1" stop-color="{d}"/></linearGradient>
-<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-  <stop offset="0" stop-color="{k}" stop-opacity="0.32"/><stop offset="1" stop-color="{k}" stop-opacity="0"/></radialGradient>"""
-
-def neonstrich(pfad, m, breite=36):
-    """Dreischichtiger Neonstrich wie bei Wissen RD: Glühen, Material, heller Kern."""
-    _, k, _, _, kern = MATERIAL[m]
-    return (f'<path d="{pfad}" fill="none" stroke="{k}" stroke-width="{breite+14}" stroke-linecap="round" stroke-linejoin="round" filter="url(#neon)" opacity="0.9"/>'
-            f'<path d="{pfad}" fill="none" stroke="url(#neonU)" stroke-width="{breite}" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<path d="{pfad}" fill="none" stroke="{kern}" stroke-width="{max(8, breite//3.6):.0f}" stroke-linecap="round" stroke-linejoin="round"/>')
-
-def svg(titel, m, motiv, glow_cy=512):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="{titel}">
-<defs>{BASIS}
-{neon_defs(m)}</defs>
-<rect width="1024" height="1024" fill="url(#paint)"/>
+HINTERGRUND = """<rect width="1024" height="1024" fill="url(#paint)"/>
 <rect width="1024" height="1024" fill="#fff" filter="url(#flake)" opacity="0.10"/>
 <rect width="1024" height="1024" fill="url(#sheen)"/>
-<circle cx="512" cy="{glow_cy}" r="420" fill="url(#glow)"/>
-{motiv}
-</svg>
-"""
+<circle cx="512" cy="512" r="420" fill="url(#rubyGlow)"/>"""
 
-# A – Blaulicht (Neon-Saphir): Silbersockel, leuchtende Kuppel, Lichtstrahlen
-_, kA, _, _, kernA = MATERIAL["saphir"]
-A = f"""<g filter="url(#drop)">
-  <path d="M300 690 H724 L748 770 H276 Z" fill="#000" fill-opacity="0.30" stroke="url(#silver)" stroke-width="28" stroke-linejoin="round"/>
-  <path d="M352 690 V560 A160 160 0 0 1 672 560 V690" fill="#000" fill-opacity="0.25" stroke="url(#silver)" stroke-width="28" stroke-linejoin="round"/>
+
+def puls(d, w=40):
+    """Neon-Rubin-Puls in drei Schichten wie Schichtbuch/Wissen RD/Board."""
+    return (f'<path d="{d}" fill="none" stroke="#ff2a5c" stroke-width="{w + 14}" stroke-linecap="round" stroke-linejoin="round" filter="url(#neon)" opacity="0.9"/>\n'
+            f'<path d="{d}" fill="none" stroke="url(#rubyU)" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+            f'<path d="{d}" fill="none" stroke="#ffe3ea" stroke-width="{round(w * 0.3)}" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def svg(titel, motiv):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="{titel}">\n'
+            f'<defs>\n{DEFS}\n</defs>\n{HINTERGRUND}\n{motiv}\n</svg>\n')
+
+
+# 1 – Einsatzprotokoll: Chrom-Klemmbrett (wie das Buch bei Wissen RD), Gold-Klemme, Puls quer darüber
+V1 = f"""<g filter="url(#drop)">
+  <rect x="262" y="236" width="500" height="580" rx="64" fill="#000" fill-opacity="0.30" stroke="url(#silver)" stroke-width="30"/>
+  <path d="M340 360 H560 M340 424 H500" stroke="#c9ced4" stroke-width="22" stroke-linecap="round"/>
+  <path d="M340 712 H540" stroke="#c9ced4" stroke-width="22" stroke-linecap="round" opacity="0.75"/>
 </g>
-<path d="M392 680 V566 A120 120 0 0 1 632 566 V680 Z" fill="url(#neonG)" opacity="0.95"/>
-<path d="M392 680 V566 A120 120 0 0 1 632 566 V680 Z" fill="{kA}" filter="url(#neon)" opacity="0.7"/>
-<path d="M452 520 Q470 486 512 476" fill="none" stroke="{kernA}" stroke-width="22" stroke-linecap="round" opacity="0.9"/>
-{neonstrich("M512 250 V330", "saphir", 34)}
-{neonstrich("M300 330 L352 390", "saphir", 34)}
-{neonstrich("M724 330 L672 390", "saphir", 34)}
-{neonstrich("M200 520 H262", "saphir", 34)}
-{neonstrich("M762 520 H824", "saphir", 34)}"""
-
-# B – Einsatzprotokoll (Neon-Bernstein): Silber-Klemmbrett, Haken + Fragezeichen
-B = f"""<g filter="url(#drop)">
-  <rect x="290" y="250" width="444" height="560" rx="46" fill="#000" fill-opacity="0.30" stroke="url(#silver)" stroke-width="30"/>
-  <rect x="420" y="214" width="184" height="84" rx="26" fill="#2a2d31" stroke="url(#silverD)" stroke-width="22"/>
-  <path d="M360 400 H520 M360 470 H500" stroke="url(#silverD)" stroke-width="20" stroke-linecap="round"/>
+<g filter="url(#drop)">
+  <rect x="404" y="196" width="216" height="92" rx="30" fill="url(#goldL)"/>
+  <rect x="470" y="222" width="84" height="22" rx="11" fill="#7a5200" opacity="0.55"/>
 </g>
-{neonstrich("M362 620 L430 688 L560 540", "bernstein", 38)}
-{neonstrich("M600 410 Q600 360 646 360 Q690 360 690 404 Q690 440 650 456 Q636 462 636 490", "bernstein", 30)}
-<circle cx="636" cy="548" r="20" fill="{MATERIAL['bernstein'][4]}"/>"""
+{puls("M232 572 H384 L428 480 L484 668 L540 412 L584 572 H792")}"""
 
-# C – Fall des Tages (Neon-Smaragd): Silber-Kalenderblatt mit Ringen, Fragezeichen
-C = f"""<g filter="url(#drop)">
-  <rect x="250" y="270" width="524" height="520" rx="54" fill="#000" fill-opacity="0.30" stroke="url(#silver)" stroke-width="30"/>
-  <path d="M265 400 H759" stroke="url(#silverD)" stroke-width="22"/>
-  <path d="M380 220 V320 M644 220 V320" stroke="url(#silver)" stroke-width="40" stroke-linecap="round"/>
+# 2 – Tagesring in sieben Schritten: Ring wie Schichtbuch/ZNA-Navi, aber in 7 Segmenten
+#     (Meldebild … Übergabe); vier leuchten, der blaue Knopf (ZNA-Navi) markiert den aktuellen Schritt
+def ring_segmente():
+    r, cx, cy, n, luecke = 300, 512, 512, 7, 7.0   # Lücke in Grad
+    teile = []
+    for i in range(n):
+        a0 = -90 + i * 360 / n + luecke / 2
+        a1 = -90 + (i + 1) * 360 / n - luecke / 2
+        p0 = (cx + r * math.cos(math.radians(a0)), cy + r * math.sin(math.radians(a0)))
+        p1 = (cx + r * math.cos(math.radians(a1)), cy + r * math.sin(math.radians(a1)))
+        d = f"M{p0[0]:.1f} {p0[1]:.1f} A{r} {r} 0 0 1 {p1[0]:.1f} {p1[1]:.1f}"
+        if i < 4:
+            teile.append(f'<path d="{d}" fill="none" stroke="url(#ruby)" stroke-width="46" stroke-linecap="round"/>'
+                         f'<path d="{d}" fill="none" stroke="#fff" stroke-opacity="0.28" stroke-width="6" stroke-linecap="round" transform="translate(0 -10)"/>')
+        else:
+            teile.append(f'<path d="{d}" fill="none" stroke="#000" stroke-opacity="0.45" stroke-width="46" stroke-linecap="round"/>'
+                         f'<path d="{d}" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="30" stroke-linecap="round"/>')
+    # Knopf am Anfang des 5. Segments
+    a = math.radians(-90 + 4 * 360 / n)
+    knopf = (cx + r * math.cos(a), cy + r * math.sin(a))
+    return "\n".join(teile), knopf
+
+_seg, _k = ring_segmente()
+V2 = f"""<g filter="url(#drop)">
+{_seg}
 </g>
-{neonstrich("M428 530 Q428 456 512 456 Q596 456 596 526 Q596 578 540 600 Q512 612 512 650", "smaragd", 40)}
-<circle cx="512" cy="724" r="28" fill="{MATERIAL['smaragd'][4]}"/>
-<circle cx="512" cy="724" r="40" fill="{MATERIAL['smaragd'][1]}" filter="url(#neon)" opacity="0.7"/>"""
+{puls("M300 524 H400 L448 412 L508 636 L568 344 L616 524 H724")}
+<circle cx="{_k[0]:.1f}" cy="{_k[1]:.1f}" r="34" fill="url(#knob)" filter="url(#gb)"/>"""
 
-for name, titel, m, motiv, cy in [("a", "Fallsimulator – Blaulicht", "saphir", A, 560),
-                                  ("b", "Fallsimulator – Einsatzprotokoll", "bernstein", B, 520),
-                                  ("c", "Fallsimulator – Fall des Tages", "smaragd", C, 560)]:
-    (HIER / f"vorschlag-{name}.svg").write_text(svg(titel, m, motiv, cy), encoding="utf-8")
-    print("→", HIER / f"vorschlag-{name}.svg")
+# 3 – Blaulicht: Chrom-Rundumkennleuchte, Puls über der Glaskuppel, blaue Lichtstrahlen (ZNA-Navi-Blau)
+V3 = f"""<g filter="url(#drop)">
+  <path d="M226 716 H798 L826 800 H198 Z" fill="#000" fill-opacity="0.30" stroke="url(#silver)" stroke-width="30" stroke-linejoin="round"/>
+  <path d="M296 716 V540 A216 216 0 0 1 728 540 V716" fill="#000" fill-opacity="0.32" stroke="url(#silver)" stroke-width="30" stroke-linejoin="round"/>
+  <path d="M362 470 Q388 404 456 380" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="18" stroke-linecap="round"/>
+</g>
+{puls("M244 596 H384 L428 508 L484 684 L540 440 L584 596 H780", 38)}
+<g filter="url(#gb)" stroke="#5fc0ff" stroke-width="18" stroke-linecap="round">
+  <path d="M512 150 V214"/><path d="M290 228 L330 274"/><path d="M734 228 L694 274"/>
+</g>
+<g stroke="#e8f6ff" stroke-width="6" stroke-linecap="round">
+  <path d="M512 150 V214"/><path d="M290 228 L330 274"/><path d="M734 228 L694 274"/>
+</g>
+<circle cx="512" cy="300" r="30" fill="url(#knob)" filter="url(#gb)"/>"""
+
+for nr, titel, motiv in [(1, "Fallsimulator – Einsatzprotokoll", V1),
+                         (2, "Fallsimulator – Sieben Schritte", V2),
+                         (3, "Fallsimulator – Blaulicht", V3)]:
+    (HIER / f"vorschlag-{nr}.svg").write_text(svg(titel, motiv), encoding="utf-8")
+    print("→", HIER / f"vorschlag-{nr}.svg")

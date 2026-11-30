@@ -196,8 +196,9 @@ Wiederholungsstufe, nächster Termin.
 
 ## 12. Icon
 
-Anthrazit-Metallic-Basis wie die App-Familie (Verlauf `#4a4f56 → #1b1d20`, Glanzlicht, Silber),
-eigenes Material und Motiv – Vorschläge kommen in Stufe 0.1.
+**„Einsatzprotokoll“** (entschieden 30.11.2026): Chrom-Klemmbrett mit goldener Klemme, Neon-Rubin-Puls quer darüber –
+das Gegenstück zum Buch von Wissen RD. Hintergrund, Silber, Rubin-Puls und Gold aus den Icons von Schichtbuch, ZNA-Navi
+und Wissen RD übernommen. Quelle: `icons/gen_icons.py` (Vorschlag 1) → `icons/icon.svg` + PNG 512/192/180.
 
 ---
 

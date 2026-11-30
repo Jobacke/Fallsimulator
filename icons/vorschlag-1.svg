@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Fallsimulator – Einsatzprotokoll">
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#4a4f56"/><stop offset="0.38" stop-color="#2a2d31"/><stop offset="0.62" stop-color="#1b1d20"/><stop offset="1" stop-color="#33373c"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0.30" stop-color="#fff" stop-opacity="0"/><stop offset="0.46" stop-color="#fff" stop-opacity="0.16"/><stop offset="0.52" stop-color="#fff" stop-opacity="0.04"/><stop offset="0.62" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#d9dde2"/><stop offset="0.55" stop-color="#aab1b9"/><stop offset="1" stop-color="#eef1f4"/></linearGradient>
+<linearGradient id="silverD" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#f4f6f8"/><stop offset="0.5" stop-color="#9aa1a9"/><stop offset="1" stop-color="#e6e9ec"/></linearGradient>
+<filter id="flake" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7"/>
+  <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 3 -1.55"/>
+  <feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="drop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.55"/></filter>
+<filter id="neon" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="gb" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b1"/><feGaussianBlur in="SourceGraphic" stdDeviation="24" result="b2"/>
+  <feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="rubyGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff3a64" stop-opacity="0.34"/><stop offset="1" stop-color="#ff3a64" stop-opacity="0"/></radialGradient>
+<linearGradient id="ruby" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ff9aae"/><stop offset="0.30" stop-color="#ff2f5f"/><stop offset="0.52" stop-color="#a8002c"/>
+  <stop offset="0.72" stop-color="#ff4a70"/><stop offset="1" stop-color="#6b0620"/></linearGradient>
+<linearGradient id="rubyU" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="0" y2="700">
+  <stop offset="0" stop-color="#ff9aae"/><stop offset="0.30" stop-color="#ff2f5f"/><stop offset="0.52" stop-color="#a8002c"/>
+  <stop offset="0.72" stop-color="#ff4a70"/><stop offset="1" stop-color="#6b0620"/></linearGradient>
+<radialGradient id="sun" cx="0.38" cy="0.32" r="0.7"><stop offset="0" stop-color="#fff6c8"/><stop offset="0.45" stop-color="#ffcf3d"/><stop offset="1" stop-color="#b87800"/></radialGradient>
+<linearGradient id="goldL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="0.5" stop-color="#ffcf3d"/><stop offset="1" stop-color="#b87800"/></linearGradient>
+<radialGradient id="knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e8f6ff"/><stop offset=".35" stop-color="#5fc0ff"/><stop offset="1" stop-color="#0b4f9e"/></radialGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#paint)"/>
+<rect width="1024" height="1024" fill="#fff" filter="url(#flake)" opacity="0.10"/>
+<rect width="1024" height="1024" fill="url(#sheen)"/>
+<circle cx="512" cy="512" r="420" fill="url(#rubyGlow)"/>
+<g filter="url(#drop)">
+  <rect x="262" y="236" width="500" height="580" rx="64" fill="#000" fill-opacity="0.30" stroke="url(#silver)" stroke-width="30"/>
+  <path d="M340 360 H560 M340 424 H500" stroke="#c9ced4" stroke-width="22" stroke-linecap="round"/>
+  <path d="M340 712 H540" stroke="#c9ced4" stroke-width="22" stroke-linecap="round" opacity="0.75"/>
+</g>
+<g filter="url(#drop)">
+  <rect x="404" y="196" width="216" height="92" rx="30" fill="url(#goldL)"/>
+  <rect x="470" y="222" width="84" height="22" rx="11" fill="#7a5200" opacity="0.55"/>
+</g>
+<path d="M232 572 H384 L428 480 L484 668 L540 412 L584 572 H792" fill="none" stroke="#ff2a5c" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" filter="url(#neon)" opacity="0.9"/>
+<path d="M232 572 H384 L428 480 L484 668 L540 412 L584 572 H792" fill="none" stroke="url(#rubyU)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232 572 H384 L428 480 L484 668 L540 412 L584 572 H792" fill="none" stroke="#ffe3ea" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
