@@ -1,0 +1,493 @@
+{
+  "id": "krupp-001",
+  "titel": "Nachts um halb drei",
+  "thema": "Pseudokrupp (Kind)",
+  "leitbild": "pseudokrupp",
+  "schwierigkeit": "mittel",
+  "rolle": "notsan",
+  "grundlage": "aelrd",
+  "status": "geprueft",
+  "revision": 1,
+  "geprueftAm": "2026-11-30",
+  "hinweis": "Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.",
+  "grundlagen": [
+    {
+      "eintrag": "pseudokrupp",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "epinephrin",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "prednison",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "salbutamol",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "xabcde",
+      "stand": "2024-07"
+    }
+  ],
+  "schritte": [
+    {
+      "phase": "meldebild",
+      "titel": "Alarmierung",
+      "text": "Dienstag, 02:30 Uhr. Die ILS alarmiert euch: Kleinkind, 2 Jahre, Atemnot, „bellt wie ein Seehund“. Die Mutter ist am Telefon sehr aufgeregt.",
+      "frage": "Woran denkst du auf der Anfahrt?",
+      "erwartet": [],
+      "bewertung": "keine – Einstimmung"
+    },
+    {
+      "phase": "ersteindruck",
+      "titel": "Im Kinderzimmer",
+      "text": "Ein zweijähriger Junge sitzt auf dem Schoß seiner Mutter. Er hustet bellend und atmet beim Einatmen hörbar pfeifend – auch in Ruhe. Am Hals und unter dem Rippenbogen sieht man Einziehungen. Er ist unruhig und weint heiser.",
+      "frage": "Beschreibe deine Ersteinschätzung. Was erhebst du?",
+      "werte": [
+        {
+          "name": "Atemweg",
+          "begriffe": [
+            "atemweg",
+            "airway",
+            "stridor",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "inspiratorischer Stridor in Ruhe, Atemweg nicht verlegt"
+        },
+        {
+          "name": "Atmung",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "einzieh",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "AF 40/min, juguläre und subkostale Einziehungen"
+        },
+        {
+          "name": "SpO2",
+          "begriffe": [
+            "spo2",
+            "saettigung",
+            "sättigung",
+            "pulsoxy"
+          ],
+          "wert": "92 %"
+        },
+        {
+          "name": "Puls/HF",
+          "begriffe": [
+            "puls",
+            "hf",
+            "herzfrequenz",
+            "kreislauf",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "150/min"
+        },
+        {
+          "name": "Bewusstsein",
+          "begriffe": [
+            "bewusstsein",
+            "gcs",
+            "neurologie",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "wach, unruhig, weint"
+        },
+        {
+          "name": "Haut",
+          "begriffe": [
+            "haut",
+            "exposure",
+            "bodycheck",
+            "zyanose",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "rosig, keine Zyanose"
+        },
+        {
+          "name": "Temperatur",
+          "begriffe": [
+            "temperatur",
+            "temp",
+            "fieber"
+          ],
+          "wert": "38,1 °C"
+        },
+        {
+          "name": "Gewicht",
+          "begriffe": [
+            "gewicht",
+            "kg",
+            "wiegt"
+          ],
+          "wert": "ca. 12 kg (laut Mutter)"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "xabcde",
+          "art": "pflicht",
+          "text": "Strukturierte Ersteinschätzung nach xABCDE",
+          "begriffe": [
+            "xabcde",
+            "abcde",
+            "ersteinschaetzung",
+            "ersteinschätzung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Ersteinschätzung und initiale Beurteilung erfolgen nach xABCDE."
+        },
+        {
+          "id": "atemweg",
+          "art": "pflicht",
+          "text": "Atemweg beurteilen: inspiratorischer Stridor in Ruhe, Einziehungen",
+          "begriffe": [
+            "stridor",
+            "atemweg",
+            "einzieh"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "A – Airway"
+          },
+          "erklaerung": "A – Airway: Atemwege?"
+        }
+      ]
+    },
+    {
+      "phase": "vitalwerte",
+      "titel": "Einschätzung",
+      "text": "Stridor in Ruhe, Einziehungen, SpO2 92 %.",
+      "frage": "Deine Arbeitsdiagnose? Notarzt – ja oder nein?",
+      "erwartet": [
+        {
+          "id": "vd",
+          "art": "pflicht",
+          "text": "Kritische akute stenosierende Laryngotracheitis (Pseudokrupp)",
+          "begriffe": [
+            "pseudokrupp",
+            "krupp",
+            "laryngotracheitis",
+            "croup"
+          ],
+          "quelle": {
+            "eintrag": "epinephrin",
+            "abschnitt": "Indikation nach § 2a NotSanG"
+          },
+          "erklaerung": "Kritische akute stenosierende Laryngotracheitis (Pseudokrupp) ist Indikation für Epinephrin zur Inhalation und (bei Kindern) Prednison rektal nach § 2a."
+        },
+        {
+          "id": "na",
+          "art": "pflicht",
+          "text": "Notarzt nachfordern (kritisches A-Problem beim Kind)",
+          "begriffe": [
+            "notarzt",
+            "na",
+            "nef",
+            "nachfordern",
+            "nachalarmieren",
+            "nachforderung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Bei jedem x-, A-, B-, C-, D- oder E-Problem: Notarzt alarmiert?"
+        }
+      ]
+    },
+    {
+      "phase": "rueckfragen",
+      "titel": "Nachfragen",
+      "text": "Die Mutter beruhigt sich etwas und erzählt.",
+      "frage": "Was willst du von ihr wissen?",
+      "antworten": [
+        {
+          "begriffe": [
+            "seit wann",
+            "wann",
+            "angefangen",
+            "abend"
+          ],
+          "antwort": "„Abends war er nur ein bisschen erkältet. Vor einer halben Stunde ist er mit diesem Husten aufgewacht.“"
+        },
+        {
+          "begriffe": [
+            "verschluckt",
+            "spielzeug",
+            "fremdkoerper",
+            "fremdkörper",
+            "nuss",
+            "essen"
+          ],
+          "antwort": "„Nein, er hat geschlafen. Verschluckt hat er nichts.“"
+        },
+        {
+          "begriffe": [
+            "vorerkrankung",
+            "krank",
+            "medikament",
+            "allergie"
+          ],
+          "antwort": "„Er ist sonst gesund, nimmt nichts, keine Allergien.“"
+        },
+        {
+          "begriffe": [
+            "schon mal",
+            "frueher",
+            "früher",
+            "kennt"
+          ],
+          "antwort": "„Das hatte er noch nie.“"
+        },
+        {
+          "begriffe": [
+            "gewicht",
+            "wiegt",
+            "kg"
+          ],
+          "antwort": "„Zwölf Kilo ungefähr.“"
+        }
+      ],
+      "erwartet": [],
+      "hinweisBewertung": "Für die Anamnese bei Pseudokrupp ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – dieser Schritt wird nicht bewertet.",
+      "bewertung": "keine – keine ÄLRD-Vorgabe hinterlegt"
+    },
+    {
+      "phase": "massnahmen",
+      "titel": "Behandlung",
+      "text": "Der Notarzt ist nachgefordert. Der Junge bleibt auf dem Schoß der Mutter.",
+      "frage": "Welche Maßnahmen ergreifst du – mit welcher Dosis und welchem Weg?",
+      "hinweisBewertung": "Beruhigung, Lagerung auf dem Schoß der Mutter und Sauerstoff (SpO2 92 %, keine kritische Hypoxie) werden nicht bewertet – dafür ist in Wissen RD für diese Lage keine ÄLRD-Vorgabe hinterlegt. Kinderdosierungen immer mit der DIVI-Kindernotfallkarte abgleichen.",
+      "erwartet": [
+        {
+          "id": "adrenalin",
+          "art": "pflicht",
+          "text": "Epinephrin 5 mg (5 ml) zur Inhalation",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "epinephrin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Inhalation (Pseudokrupp / Schwellung obere Atemwege): Erwachsene und Kinder 5 mg (5 ml) zur Inhalation; Kinder siehe DIVI-Kindernotfallkarte.",
+          "begriffsgruppen": [
+            [
+              "adrenalin",
+              "epinephrin",
+              "suprarenin",
+              "infectokrupp"
+            ],
+            [
+              "5 mg",
+              "5 ml",
+              "inhal",
+              "vernebl"
+            ]
+          ]
+        },
+        {
+          "id": "prednison",
+          "art": "pflicht",
+          "text": "Prednison 100 mg rektal",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "prednison",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Nur Kinder: 100 mg rektal, alters- und gewichtsunabhängig.",
+          "begriffsgruppen": [
+            [
+              "prednison",
+              "rectodelt",
+              "zaepfchen",
+              "zäpfchen",
+              "suppositor"
+            ],
+            [
+              "100",
+              "rektal",
+              "zaepfchen",
+              "zäpfchen"
+            ]
+          ]
+        },
+        {
+          "id": "f-salbutamol",
+          "art": "fehler",
+          "text": "Salbutamol bei Pseudokrupp",
+          "begriffe": [
+            "salbutamol",
+            "sultanol"
+          ],
+          "quelle": {
+            "eintrag": "salbutamol",
+            "abschnitt": "Indikation nach § 2a NotSanG"
+          },
+          "erklaerung": "Salbutamol ist nach § 2a für die kritische Bronchospastik vorgesehen – beim Pseudokrupp ist es Epinephrin zur Inhalation.",
+          "nachfrage": "Hast du Salbutamol inhalieren lassen?"
+        }
+      ]
+    },
+    {
+      "phase": "verlauf",
+      "titel": "Zehn Minuten später",
+      "text": "Zehn Minuten nach der Inhalation: Stridor nur noch, wenn er sich aufregt, Einziehungen kaum noch sichtbar, SpO2 96 %. Er ist müde und kuschelt sich an die Mutter.",
+      "frage": "Wann würdest du erneut inhalieren lassen?",
+      "erwartet": [
+        {
+          "id": "repetition",
+          "art": "pflicht",
+          "text": "Repetition nur bei Symptompersistenz (und kardiovaskulärer Verträglichkeit) – jetzt nicht nötig",
+          "begriffe": [
+            "persist",
+            "wieder",
+            "erneut",
+            "verschlecht",
+            "schlechter",
+            "bei bedarf",
+            "nur wenn",
+            "zunimmt",
+            "nicht noetig",
+            "nicht nötig"
+          ],
+          "quelle": {
+            "eintrag": "epinephrin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Repetition bei Symptompersistenz und (kardiovaskulärer) Verträglichkeit."
+        },
+        {
+          "id": "transport",
+          "art": "plus",
+          "text": "Transport in eine geeignete Kinderklinik mit Elternteil",
+          "begriffe": [
+            "transport",
+            "kinderklinik",
+            "klinik",
+            "krankenhaus"
+          ],
+          "quelle": {
+            "eintrag": "pseudokrupp",
+            "abschnitt": "Typische Symptome (nicht ÄLRD Bayern)"
+          },
+          "erklaerung": "Zielklinik ist in Wissen RD nicht als ÄLRD-Vorgabe hinterlegt."
+        }
+      ],
+      "aufloesung": "Der Notarzt trifft ein und begleitet euch mit Mutter und Kind in die Kinderklinik."
+    },
+    {
+      "phase": "uebergabe",
+      "titel": "Übergabe an den Notarzt",
+      "text": "Die Notärztin hockt sich zu Mutter und Kind.",
+      "frage": "Übergib den Patienten.",
+      "hinweisBewertung": "Für ein Übergabeschema ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – bewertet werden nur die Inhalte.",
+      "erwartet": [
+        {
+          "id": "ue-medikamente",
+          "art": "pflicht",
+          "text": "Epinephrin 5 mg inhaliert und Prednison 100 mg rektal, mit Uhrzeiten",
+          "begriffe": [
+            "adrenalin",
+            "epinephrin",
+            "prednison",
+            "rectodelt"
+          ],
+          "quelle": {
+            "eintrag": "pseudokrupp",
+            "abschnitt": "§ 2a – Epinephrin zur Inhalation"
+          },
+          "erklaerung": "Medikamente, Dosen und Zeitpunkte."
+        },
+        {
+          "id": "ue-verlauf",
+          "art": "pflicht",
+          "text": "Verlauf: Stridor in Ruhe, SpO2 92 % → Stridor nur bei Aufregung, SpO2 96 %",
+          "begriffe": [
+            "stridor",
+            "92",
+            "96",
+            "besser",
+            "einzieh"
+          ],
+          "quelle": {
+            "eintrag": "pseudokrupp",
+            "abschnitt": "§ 2a – Epinephrin zur Inhalation"
+          },
+          "erklaerung": "Wirkung der Inhalation – Grundlage für eine mögliche Repetition."
+        },
+        {
+          "id": "ue-alter",
+          "art": "plus",
+          "text": "2 Jahre, ca. 12 kg",
+          "begriffe": [
+            "2 jahre",
+            "zwei jahre",
+            "12 kg",
+            "kilo"
+          ],
+          "quelle": {
+            "eintrag": "prednison",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Alter und Gewicht für weitere Kinderdosierungen (DIVI-Kindernotfallkarte)."
+        }
+      ]
+    }
+  ],
+  "lernpunkte": [
+    {
+      "text": "Kritischer Pseudokrupp: Epinephrin 5 mg (5 ml) zur Inhalation – bei Kindern wie bei Erwachsenen, DIVI-Kindernotfallkarte beachten.",
+      "eintrag": "pseudokrupp"
+    },
+    {
+      "text": "Dazu bei Kindern Prednison 100 mg rektal – alters- und gewichtsunabhängig.",
+      "eintrag": "prednison"
+    },
+    {
+      "text": "Repetition der Inhalation nur bei Symptompersistenz und Verträglichkeit.",
+      "eintrag": "epinephrin"
+    },
+    {
+      "text": "Salbutamol ist für die Bronchospastik – nicht für den Pseudokrupp.",
+      "eintrag": "salbutamol"
+    }
+  ],
+  "einordnung": "Rechtsgrundlage: § 2a NotSanG (Epinephrin zur Inhalation, Prednison rektal nach Medikamentenliste) mit Notarzt-Nachforderung wegen des kritischen A-Problems.",
+  "quellenTitel": {
+    "epinephrin": "Epinephrin (Adrenalin)",
+    "prednison": "Prednison (Suppositorium)",
+    "pseudokrupp": "Pseudokrupp / Schwellung obere Atemwege",
+    "salbutamol": "Salbutamol",
+    "xabcde": "Ersteinschätzung und initiale Beurteilung xABCDE"
+  },
+  "pruefung": {
+    "freigabe": "Claude, 30.11.2026 – mehrstufig geprüft (docs/PRUEFPROZESS.md)",
+    "stufen": [
+      "1 Grundlage: nur Wissen-RD-Einträge mit ÄLRD-Quelle; jede bewertete Erwartung mit Eintrag und Abschnitt",
+      "2 Automatische Quellenprüfung (daten/pruefe_fall.py): Einträge, Abschnitte und Stände vorhanden",
+      "3 Abgleich mit den ÄLRD-Originaldokumenten: Dosierungen, Grenzwerte, Abläufe",
+      "4 Gegenprüfung als Prüfer: Stridor in Ruhe mit Einziehungen → kritisches A-Problem → Notarzt; Epinephrin 5 mg (5 ml) inhalativ auch für Kinder und Prednison 100 mg rektal (nur Kinder, alters-/gewichtsunabhängig) im Original bestätigt; NEWS-2/Sepsis nicht anwendbar (< 16 Jahre); Sauerstoff bei 92 % ausdrücklich unbewertet.",
+      "5 Spieltest: Musterlösung erreicht 100 %, typische Fehler werden erkannt; freie Formulierungen gegengeprüft (daten/spieltests/)"
+    ],
+    "originale": [
+      "ÄLRD Bayern: Medikamente zur Anwendung nach § 2a NotSanG, Version 1.5, Stand 22.10.2025, gültig bis 31.10.2027 (aelrd-bayern.de)"
+    ],
+    "korrekturen": [
+      "Hinweis ergänzt, dass Sauerstoff bei SpO2 92 % nicht bewertet wird."
+    ]
+  }
+}

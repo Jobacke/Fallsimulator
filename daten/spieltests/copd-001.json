@@ -1,0 +1,14 @@
+{"muster": [
+ {"antwort":"Atemnot, COPD"},
+ {"antwort":"xABCDE, SpO2"},
+ {"fragen":["Haben Sie eine Lungenerkrankung wie COPD?","Haben Sie Sauerstoff zu Hause?"],"antwort":"COPD, Heimsauerstoff"},
+ {"antwort":"Moderate Hypoxämie, nicht kritisch, 2c ohne Notarzt, Zielbereich 88 bis 92 wegen Hyperkapnie-Risiko"},
+ {"antwort":"Aufklärung, EKG, SpO2, RR, Sauerstoff 2 l/min über Nasenbrille"},
+ {"antwort":"Im Zielbereich, Flussrate belassen, titrieren nach 5 Minuten, Transport in die Klinik"},
+ {"antwort":"Bekannte COPD ohne Heimsauerstoff, SpO2 86 unter Raumluft, jetzt 90 unter 2 l Nasenbrille, 2c"}],
+ "fehler": [
+ {"antwort":"x"},{"antwort":"nichts"},{"antwort":"nichts"},
+ {"antwort":"Ziel 94 bis 98","fehler":{"f-ziel94":"ja"}},
+ {"antwort":"Sauerstoff 15 l über Maske","fehler":{"f-zuviel":"ja"}},
+ {"antwort":"Sauerstoff erhöhen","fehler":{"f-erhoehen":"ja"}},
+ {"antwort":"nichts"}]}

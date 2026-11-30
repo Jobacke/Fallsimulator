@@ -209,7 +209,7 @@ Wiederholungsstufe, nächster Termin.
 
 | Was | Wo sichtbar | Wie |
 |---|---|---|
-| App-Version `v0.1.0 (Build 1)` | Fußzeile, Einstellungen | `./version-erhoehen.sh "Beschreibung"` – wie bei Wissen RD, bei **jeder** Änderung |
+| App-Version (z. B. `v1.0.1 (Build 10)`) | Fußzeile, Einstellungen | `./version-erhoehen.sh "Beschreibung"` – wie bei Wissen RD, bei **jeder** Änderung |
 | Fall-Revision `Rev. 2` | im Fall und in der Auswertung | automatisch |
 | Kurzbefehl-Version | Kommentar oben im Kurzbefehl | bei jeder Änderung |
 
@@ -233,8 +233,9 @@ und Wissen RD übernommen. Quelle: `icons/gen_icons.py` (Vorschlag 1) → `icons
 
 | 0.4 ✅ | Kurzbefehle (Siri + Automation 9:30 Uhr mit RNM/RNH-Prüfung), Board-Kachel (Board 2.4.5) |
 | 0.5 ✅ | Abgleich über Firestore zwischen Geräten (und Safari ↔ Home-Bildschirm); Regel-Ergänzung im Repo WissenRD |
-| 0.6 ✅ | Prüfprozess durch Claude, keine Spoiler, „⚑ melden“, sieben geprüfte Fälle (Hypoglykämie, Trauma-Schmerz, Anaphylaxie, Sepsis, Opiat-Intoxikation, Status epilepticus, geriatrisches leichtes SHT) |
-| 0.7 | Weitere Fälle: ACS, Bradykardie, Tachykardie, Bronchospastik, Pseudokrupp, Abdominalschmerz, Hypertensiver Notfall, Hypoxämie, Epistaxis, postpartale Blutung … |
+| 0.6 ✅ | Prüfprozess durch Claude, keine Spoiler, „⚑ melden“, sieben geprüfte Fälle |
+| 1.0 ✅ | **Erste reguläre Version (v1.0.1):** zwölf geprüfte Fälle (Themen bleiben bis zum Spielen verborgen), alle Spieltests bestanden |
+| 1.1 | Weitere Fälle nach demselben Prüfprozess; Themen, die sich nicht vollständig gegen das ÄLRD-Original prüfen lassen, bleiben draußen |
 | später | Quiz-Einbindung, RS-Modus, optional KI-gestützte Bewertung freier Antworten |
 
 ---

@@ -1,0 +1,595 @@
+{
+  "id": "asthma-001",
+  "titel": "Vierter Stock, kein Aufzug",
+  "thema": "Kritische Bronchospastik",
+  "leitbild": "bronchospastik",
+  "schwierigkeit": "mittel",
+  "rolle": "notsan",
+  "grundlage": "aelrd",
+  "status": "geprueft",
+  "revision": 1,
+  "geprueftAm": "2026-11-30",
+  "hinweis": "Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.",
+  "grundlagen": [
+    {
+      "eintrag": "bronchospastik",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "salbutamol",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "ipratropiumbromid",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "prednison",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "sauerstoff",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "magnesiumsulfat",
+      "stand": "2025-04"
+    },
+    {
+      "eintrag": "epinephrin",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "xabcde",
+      "stand": "2024-07"
+    },
+    {
+      "eintrag": "hypoxie",
+      "stand": "2025-10"
+    }
+  ],
+  "schritte": [
+    {
+      "phase": "meldebild",
+      "titel": "Alarmierung",
+      "text": "Samstag, 19:50 Uhr. Die ILS alarmiert euch in eine Wohngemeinschaft: weiblich, 24 Jahre, schwere Atemnot. Die Mitbewohnerin ruft an.",
+      "frage": "Woran denkst du auf der Anfahrt?",
+      "erwartet": [],
+      "bewertung": "keine – Einstimmung"
+    },
+    {
+      "phase": "ersteindruck",
+      "titel": "In der WG-Küche",
+      "text": "Die junge Frau sitzt vornübergebeugt am Küchentisch, stützt sich mit den Armen ab und ringt nach Luft. Sie bringt nur einzelne Wörter heraus. Neben ihr liegt ein Dosieraerosol. Man hört das Pfeifen schon von der Tür aus.",
+      "frage": "Beschreibe deine Ersteinschätzung. Was erhebst du?",
+      "werte": [
+        {
+          "name": "Atemweg",
+          "begriffe": [
+            "atemweg",
+            "airway",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "frei"
+        },
+        {
+          "name": "Atmung",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "auskultation",
+            "giemen",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "AF 32/min, Giemen und Brummen beidseits, stark verlängerte Ausatmung, Einsatz der Atemhilfsmuskulatur"
+        },
+        {
+          "name": "SpO2",
+          "begriffe": [
+            "spo2",
+            "saettigung",
+            "sättigung",
+            "pulsoxy"
+          ],
+          "wert": "84 % unter Raumluft"
+        },
+        {
+          "name": "Puls/HF",
+          "begriffe": [
+            "puls",
+            "hf",
+            "herzfrequenz",
+            "kreislauf",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "126/min"
+        },
+        {
+          "name": "Blutdruck",
+          "begriffe": [
+            "rr",
+            "blutdruck"
+          ],
+          "wert": "135/80 mmHg"
+        },
+        {
+          "name": "EKG",
+          "begriffe": [
+            "ekg",
+            "monitor"
+          ],
+          "wert": "Sinustachykardie"
+        },
+        {
+          "name": "Bewusstsein",
+          "begriffe": [
+            "bewusstsein",
+            "gcs",
+            "neurologie",
+            "orientiert",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "wach, ängstlich, orientiert"
+        },
+        {
+          "name": "Haut",
+          "begriffe": [
+            "haut",
+            "exposure",
+            "bodycheck",
+            "zyanose",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "Lippen leicht zyanotisch, schweißig"
+        },
+        {
+          "name": "Temperatur",
+          "begriffe": [
+            "temperatur",
+            "temp"
+          ],
+          "wert": "37,0 °C"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "xabcde",
+          "art": "pflicht",
+          "text": "Strukturierte Ersteinschätzung nach xABCDE",
+          "begriffe": [
+            "xabcde",
+            "abcde",
+            "ersteinschaetzung",
+            "ersteinschätzung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Ersteinschätzung und initiale Beurteilung erfolgen nach xABCDE."
+        },
+        {
+          "id": "atmung",
+          "art": "pflicht",
+          "text": "Atmung beurteilen: Frequenz, Auskultation, SpO2",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "auskult",
+            "abhoer",
+            "abhör",
+            "giemen",
+            "spo2",
+            "saettigung",
+            "sättigung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "B – Breathing"
+          },
+          "erklaerung": "B – Breathing: Adäquate Atmung?"
+        }
+      ]
+    },
+    {
+      "phase": "vitalwerte",
+      "titel": "Einschätzung",
+      "text": "SpO2 84 %, AF 32/min, Sprechdyspnoe, Giemen.",
+      "frage": "Deine Arbeitsdiagnose? Notarzt – ja oder nein?",
+      "erwartet": [
+        {
+          "id": "vd",
+          "art": "pflicht",
+          "text": "Kritische Bronchospastik (Asthmaanfall)",
+          "begriffe": [
+            "bronchospas",
+            "asthma",
+            "spastik",
+            "obstruktion"
+          ],
+          "quelle": {
+            "eintrag": "salbutamol",
+            "abschnitt": "Indikation nach § 2a NotSanG"
+          },
+          "erklaerung": "Kritische Bronchospastik ist Indikation für Salbutamol und Ipratropiumbromid zur Inhalation nach § 2a."
+        },
+        {
+          "id": "na",
+          "art": "pflicht",
+          "text": "Notarzt nachfordern (kritisches B-Problem)",
+          "begriffe": [
+            "notarzt",
+            "na",
+            "nef",
+            "nachfordern",
+            "nachalarmieren",
+            "nachforderung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Bei jedem x-, A-, B-, C-, D- oder E-Problem: Notarzt alarmiert?"
+        }
+      ]
+    },
+    {
+      "phase": "rueckfragen",
+      "titel": "Nachfragen",
+      "text": "Die Mitbewohnerin und die Patientin selbst antworten.",
+      "frage": "Was willst du wissen?",
+      "antworten": [
+        {
+          "begriffe": [
+            "asthma",
+            "bekannt",
+            "vorerkrankung",
+            "krankheit"
+          ],
+          "antwort": "Mitbewohnerin: „Sie hat Asthma seit der Kindheit, so schlimm war es aber noch nie.“"
+        },
+        {
+          "begriffe": [
+            "spray",
+            "aerosol",
+            "genommen",
+            "huebe",
+            "hübe",
+            "medikament"
+          ],
+          "antwort": "„Vier Hübe Salbutamol vom eigenen Spray, hat nichts gebracht.“"
+        },
+        {
+          "begriffe": [
+            "ausloeser",
+            "auslöser",
+            "katze",
+            "infekt",
+            "erkaeltet",
+            "erkältet",
+            "warum"
+          ],
+          "antwort": "Mitbewohnerin: „Wir haben seit gestern eine Katze zur Pflege …“"
+        },
+        {
+          "begriffe": [
+            "allergie",
+            "allergien"
+          ],
+          "antwort": "„Katzenhaare, Hausstaub.“"
+        },
+        {
+          "begriffe": [
+            "schwanger"
+          ],
+          "antwort": "„Nein.“"
+        }
+      ],
+      "erwartet": [],
+      "hinweisBewertung": "Für die Anamnese bei Bronchospastik ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – dieser Schritt wird nicht bewertet.",
+      "bewertung": "keine – keine ÄLRD-Vorgabe hinterlegt"
+    },
+    {
+      "phase": "massnahmen",
+      "titel": "Behandlung",
+      "text": "Der Notarzt ist nachgefordert, Eintreffen in etwa zehn Minuten.",
+      "frage": "Welche Maßnahmen ergreifst du – mit welcher Dosis und welchem Weg?",
+      "hinweisBewertung": "Lagerung (sitzend) und Beruhigung werden nicht bewertet – dafür ist in Wissen RD keine ÄLRD-Vorgabe hinterlegt.",
+      "erwartet": [
+        {
+          "id": "o2",
+          "art": "pflicht",
+          "text": "Sauerstoff (kritische Hypoxie, SpO2 84 %)",
+          "begriffe": [
+            "sauerstoff",
+            "o2",
+            "15 l",
+            "maske"
+          ],
+          "quelle": {
+            "eintrag": "hypoxie",
+            "abschnitt": "§ 2a – kritische Hypoxie"
+          },
+          "erklaerung": "Kritische Hypoxie: Sauerstoff 15 l/min über Maske (§ 2a); SpO2 < 85 % gilt als kritisch."
+        },
+        {
+          "id": "salbutamol",
+          "art": "pflicht",
+          "text": "Salbutamol 2,5 mg (5 ml) zur Inhalation",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "salbutamol",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Erwachsene: 2,5 mg (5 ml) initial zur Inhalation; Repetition bei Symptompersistenz und Verträglichkeit.",
+          "begriffsgruppen": [
+            [
+              "salbutamol",
+              "sultanol"
+            ],
+            [
+              "2 5",
+              "2,5",
+              "5 ml",
+              "inhal",
+              "vernebl"
+            ]
+          ]
+        },
+        {
+          "id": "ipratropium",
+          "art": "pflicht",
+          "text": "Ipratropiumbromid 0,5 mg (2 ml) zur Inhalation",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "ipratropiumbromid",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Erwachsene: 0,5 mg (2,0 ml) zur Inhalation.",
+          "begriffsgruppen": [
+            [
+              "ipratropium",
+              "atrovent"
+            ],
+            [
+              "0 5",
+              "0,5",
+              "2 ml",
+              "inhal",
+              "vernebl",
+              "dazu",
+              "zusammen"
+            ]
+          ]
+        },
+        {
+          "id": "restmenge",
+          "art": "plus",
+          "text": "Restmenge der Verneblungsmaske beachten",
+          "begriffe": [
+            "restmenge",
+            "rest"
+          ],
+          "quelle": {
+            "eintrag": "salbutamol",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Restmenge der verwendeten Verneblungsmaske beachten!"
+        },
+        {
+          "id": "f-prednison",
+          "art": "fehler",
+          "text": "Prednison rektal bei einer Erwachsenen",
+          "begriffe": [
+            "prednison",
+            "rectodelt",
+            "zaepfchen",
+            "zäpfchen",
+            "suppositor"
+          ],
+          "quelle": {
+            "eintrag": "prednison",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Prednison rektal ist nach § 2a nur für Kinder vorgesehen.",
+          "nachfrage": "Hast du Prednison rektal gegeben?"
+        },
+        {
+          "id": "f-magnesium",
+          "art": "fehler",
+          "text": "Magnesium ohne Dosierungsvorgabe",
+          "begriffe": [
+            "magnesium"
+          ],
+          "quelle": {
+            "eintrag": "magnesiumsulfat",
+            "abschnitt": "Dosierung"
+          },
+          "erklaerung": "Magnesiumsulfat steht nicht in der § 2a-Medikamentenliste; die ÄLRD-Dokumente enthalten keine Dosierungsempfehlung (Kompetenzmatrix Kategorie 2).",
+          "nachfrage": "Hast du Magnesium gegeben?"
+        },
+        {
+          "id": "f-adrenalin",
+          "art": "fehler",
+          "text": "Adrenalin bei Bronchospastik",
+          "begriffe": [
+            "adrenalin",
+            "epinephrin",
+            "suprarenin"
+          ],
+          "quelle": {
+            "eintrag": "epinephrin",
+            "abschnitt": "Indikation nach § 2a NotSanG"
+          },
+          "erklaerung": "Adrenalin ist nach § 2a für Kreislaufstillstand, anaphylaktischen Schock und (inhalativ) Pseudokrupp/obere Atemwegsschwellung vorgesehen – nicht für die Bronchospastik.",
+          "nachfrage": "Hast du Adrenalin gegeben?"
+        }
+      ]
+    },
+    {
+      "phase": "verlauf",
+      "titel": "Zehn Minuten später",
+      "text": "Die Inhalation ist durch. SpO2 89 % unter Sauerstoff, weiter deutliches Giemen, AF 28/min, HF 132/min. Sie kann jetzt kurze Sätze sprechen.",
+      "frage": "Wie geht es weiter?",
+      "erwartet": [
+        {
+          "id": "repetition",
+          "art": "pflicht",
+          "text": "Repetition der Inhalation bei Symptompersistenz (Salbutamol)",
+          "begriffe": [
+            "repetition",
+            "erneut",
+            "nochmal",
+            "zweite",
+            "wiederhol",
+            "weitere",
+            "noch eine",
+            "noch einmal",
+            "nochmals",
+            "zweite gabe",
+            "wiederhole"
+          ],
+          "quelle": {
+            "eintrag": "salbutamol",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Repetition bei Symptompersistenz und (kardiovaskulärer) Verträglichkeit."
+        },
+        {
+          "id": "vertraeglichkeit",
+          "art": "plus",
+          "text": "Kardiovaskuläre Verträglichkeit (Herzfrequenz, Rhythmus) beachten",
+          "begriffe": [
+            "vertraeglich",
+            "verträglich",
+            "herzfrequenz",
+            "hf",
+            "puls",
+            "tachykard",
+            "rhythmus"
+          ],
+          "quelle": {
+            "eintrag": "salbutamol",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Repetition nur bei (kardiovaskulärer) Verträglichkeit."
+        }
+      ],
+      "aufloesung": "Nach der zweiten Inhalation steigt die SpO2 auf 93 %, das Giemen wird leiser. Der Notarzt trifft ein."
+    },
+    {
+      "phase": "uebergabe",
+      "titel": "Übergabe an den Notarzt",
+      "text": "Die Notärztin kommt in die Küche.",
+      "frage": "Übergib die Patientin.",
+      "hinweisBewertung": "Für ein Übergabeschema ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – bewertet werden nur die Inhalte.",
+      "erwartet": [
+        {
+          "id": "ue-medikamente",
+          "art": "pflicht",
+          "text": "Salbutamol 2,5 mg + Ipratropium 0,5 mg inhaliert, Salbutamol wiederholt",
+          "begriffe": [
+            "salbutamol",
+            "ipratropium",
+            "atrovent",
+            "inhal"
+          ],
+          "quelle": {
+            "eintrag": "salbutamol",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Medikamente, Dosen und Zeitpunkte."
+        },
+        {
+          "id": "ue-verlauf",
+          "art": "pflicht",
+          "text": "Verlauf: SpO2 84 % → 93 %, AF 32 → 28/min",
+          "begriffe": [
+            "84",
+            "93",
+            "89",
+            "32",
+            "28",
+            "besser"
+          ],
+          "quelle": {
+            "eintrag": "hypoxie",
+            "abschnitt": "§ 2a – kritische Hypoxie"
+          },
+          "erklaerung": "Wirkung der Maßnahmen."
+        },
+        {
+          "id": "ue-anamnese",
+          "art": "plus",
+          "text": "Bekanntes Asthma, 4 Hübe Eigenmedikation ohne Wirkung, Auslöser Katze",
+          "begriffe": [
+            "asthma",
+            "huebe",
+            "hübe",
+            "spray",
+            "katze"
+          ],
+          "quelle": {
+            "eintrag": "bronchospastik",
+            "abschnitt": "Typische Symptome (nicht ÄLRD Bayern)"
+          },
+          "erklaerung": "Einordnung aus Fachleitlinien (nicht ÄLRD Bayern)."
+        }
+      ]
+    }
+  ],
+  "lernpunkte": [
+    {
+      "text": "Kritische Bronchospastik, Erwachsene: Salbutamol 2,5 mg (5 ml) und Ipratropiumbromid 0,5 mg (2 ml) zur Inhalation.",
+      "eintrag": "bronchospastik"
+    },
+    {
+      "text": "Repetition bei Symptompersistenz – nur bei kardiovaskulärer Verträglichkeit.",
+      "eintrag": "salbutamol"
+    },
+    {
+      "text": "SpO2 < 85 % ist kritisch: Sauerstoff 15 l/min über Maske nach § 2a, Notarzt.",
+      "eintrag": "hypoxie"
+    },
+    {
+      "text": "Prednison rektal nur bei Kindern; Magnesium ohne ÄLRD-Dosierung.",
+      "eintrag": "bronchospastik"
+    }
+  ],
+  "einordnung": "Rechtsgrundlage: § 2a NotSanG (Salbutamol, Ipratropiumbromid und Sauerstoff nach Medikamentenliste) mit Notarzt-Nachforderung wegen des kritischen B-Problems.",
+  "quellenTitel": {
+    "bronchospastik": "Kritische Bronchospastik (Asthma / COPD)",
+    "epinephrin": "Epinephrin (Adrenalin)",
+    "hypoxie": "Hypoxie / Hypoxämie",
+    "ipratropiumbromid": "Ipratropiumbromid",
+    "magnesiumsulfat": "Magnesiumsulfat",
+    "prednison": "Prednison (Suppositorium)",
+    "salbutamol": "Salbutamol",
+    "sauerstoff": "Sauerstoff",
+    "xabcde": "Ersteinschätzung und initiale Beurteilung xABCDE"
+  },
+  "pruefung": {
+    "freigabe": "Claude, 30.11.2026 – mehrstufig geprüft (docs/PRUEFPROZESS.md)",
+    "stufen": [
+      "1 Grundlage: nur Wissen-RD-Einträge mit ÄLRD-Quelle; jede bewertete Erwartung mit Eintrag und Abschnitt",
+      "2 Automatische Quellenprüfung (daten/pruefe_fall.py): Einträge, Abschnitte und Stände vorhanden",
+      "3 Abgleich mit den ÄLRD-Originaldokumenten: Dosierungen, Grenzwerte, Abläufe",
+      "4 Gegenprüfung als Prüfer: SpO2 84 % < 85 % → kritische Hypoxie (Sauerstoff § 2a) und kritisches B-Problem → Notarzt; Salbutamol 2,5 mg und Ipratropium 0,5 mg (Erwachsene) im Original bestätigt; Repetition nur bei Persistenz und Verträglichkeit; Prednison rektal nur Kinder; Magnesium ohne Dosierung.",
+      "5 Spieltest: Musterlösung erreicht 100 %, typische Fehler werden erkannt; freie Formulierungen gegengeprüft (daten/spieltests/)"
+    ],
+    "originale": [
+      "ÄLRD Bayern: Medikamente zur Anwendung nach § 2a NotSanG, Version 1.5, Stand 22.10.2025, gültig bis 31.10.2027 (aelrd-bayern.de)",
+      "ÄLRD Bayern: Medizinische Erläuterungen zu den 2c-Algorithmen, gültig ab 01.11.2025 (aelrd-bayern.de)"
+    ],
+    "korrekturen": [
+      "Begriffsliste Repetition um „noch eine/noch einmal/nochmals“ ergänzt."
+    ]
+  }
+}

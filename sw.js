@@ -1,12 +1,12 @@
 // Service Worker – Cache-Name enthält die Version, damit jede neue Version sauber übernommen wird.
 // Die Zeile CACHE wird von version-erhoehen.sh automatisch angepasst.
-const CACHE = "fallsimulator-0.6.0-b8";
+const CACHE = "fallsimulator-1.0.1-b10";
 const SHELL = [
   "./", "index.html", "css/style.css", "manifest.webmanifest",
   "js/version.js", "js/app.js", "js/text.js", "js/sync.js", "js/firebase-config.js",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
   "daten/faelle/index.json",
-  "daten/faelle/hypo-001.json", "daten/faelle/trauma-001.json", "daten/faelle/ana-001.json", "daten/faelle/sepsis-001.json", "daten/faelle/opiat-001.json", "daten/faelle/krampf-001.json", "daten/faelle/sht-001.json"
+  "daten/faelle/hypo-001.json", "daten/faelle/trauma-001.json", "daten/faelle/ana-001.json", "daten/faelle/sepsis-001.json", "daten/faelle/opiat-001.json", "daten/faelle/krampf-001.json", "daten/faelle/sht-001.json", "daten/faelle/brady-001.json", "daten/faelle/asthma-001.json", "daten/faelle/krupp-001.json", "daten/faelle/abdomen-001.json", "daten/faelle/copd-001.json"
 ];
 const SDK = ["firebase-app.js", "firebase-auth.js", "firebase-firestore.js"]
   .map(f => "https://www.gstatic.com/firebasejs/10.12.4/" + f);

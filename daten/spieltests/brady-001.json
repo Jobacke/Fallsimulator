@@ -1,0 +1,12 @@
+{"muster": [
+ {"antwort":"Synkope, Rhythmusstörung"},
+ {"antwort":"xABCDE, EKG, Blutdruck"},
+ {"antwort":"Lebensbedrohliche Bradykardie mit Hypotonie, Notarzt nachfordern"},
+ {"fragen":["Welche Medikamente?"],"antwort":"Medikamente"},
+ {"antwort":"IV-Zugang, Atropin 0,5 mg i.v."},
+ {"antwort":"Repetition Atropin 0,5 mg, maximal 3 mg"},
+ {"antwort":"Zweimal Atropin 0,5 mg, insgesamt 1 mg, HF 36 auf 58, RR 80 auf 105, Synkope"}],
+ "fehler": [
+ {"antwort":"x"},{"antwort":"nichts"},{"antwort":"Kreislauf"},{"antwort":"nichts"},
+ {"antwort":"Atropin 1 mg und Adrenalin","fehler":{"f-1mg":"ja","f-adrenalin":"ja"}},
+ {"antwort":"abwarten"},{"antwort":"nichts"}]}

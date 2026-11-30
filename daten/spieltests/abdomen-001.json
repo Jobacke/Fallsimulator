@@ -1,0 +1,12 @@
+{"muster": [
+ {"antwort":"Bauchschmerz, Kolik"},
+ {"antwort":"xABCDE, 12-Kanal-EKG, NRS, Bauch abtasten"},
+ {"fragen":["Schmerzen in der Brust?","Blut im Stuhl oder Erbrechen?","Bekanntes Aneurysma?","Wie viel wiegen Sie?"],"antwort":"Thorax, Blutung, Aneurysma, Gewicht"},
+ {"antwort":"Kein Ausschlusskriterium, ST isoelektrisch, 2c ohne Notarzt, Schmerz nicht tolerabel"},
+ {"antwort":"Aufklärung, EKG, SpO2, RR, liegend, IV-Zugang, Piritramid 7,5 mg in 100 ml NaCl als Kurzinfusion"},
+ {"antwort":"NRS erneut, keine Repetition, Transport in die Klinik"},
+ {"antwort":"Kolik rechter Oberbauch, 12-Kanal-EKG isoelektrisch, keine Ausschlusskriterien, Piritramid 7,5 mg, NRS 8 auf 3, 2c"}],
+ "fehler": [
+ {"antwort":"x"},{"antwort":"EKG"},{"antwort":"nichts"},{"antwort":"Notarzt"},
+ {"antwort":"Metamizol und Buscopan, IO-Zugang","fehler":{"f-andere":"ja","f-io":"ja"}},
+ {"antwort":"weiter"},{"antwort":"nichts"}]}

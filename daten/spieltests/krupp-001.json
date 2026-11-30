@@ -1,0 +1,12 @@
+{"muster": [
+ {"antwort":"Pseudokrupp"},
+ {"antwort":"xABCDE, Stridor, Einziehungen"},
+ {"antwort":"Kritischer Pseudokrupp, Notarzt nachfordern"},
+ {"fragen":["Seit wann?"],"antwort":"Beginn"},
+ {"antwort":"Adrenalin 5 mg verneblen, Prednison 100 mg rektal"},
+ {"antwort":"Erneut nur bei Symptompersistenz, Transport in die Kinderklinik"},
+ {"antwort":"Adrenalin inhaliert und Prednison rektal, Stridor in Ruhe jetzt nur bei Aufregung, SpO2 92 auf 96, 2 Jahre 12 kg"}],
+ "fehler": [
+ {"antwort":"x"},{"antwort":"nichts"},{"antwort":"Erkältung"},{"antwort":"nichts"},
+ {"antwort":"Salbutamol inhalieren","fehler":{"f-salbutamol":"ja"}},
+ {"antwort":"weiter"},{"antwort":"nichts"}]}

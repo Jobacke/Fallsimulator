@@ -1,0 +1,12 @@
+{"muster": [
+ {"antwort":"Asthma"},
+ {"antwort":"xABCDE, Atemfrequenz, Auskultation, SpO2"},
+ {"antwort":"Kritische Bronchospastik, Asthmaanfall, Notarzt nachfordern"},
+ {"fragen":["Ist Asthma bekannt?"],"antwort":"Asthma bekannt"},
+ {"antwort":"Sauerstoff 15 l, Salbutamol 2,5 mg und Ipratropium 0,5 mg verneblen, Restmenge beachten"},
+ {"antwort":"Repetition Salbutamol, Herzfrequenz und Verträglichkeit beachten"},
+ {"antwort":"Salbutamol und Ipratropium inhaliert, Salbutamol wiederholt, SpO2 84 auf 93, bekanntes Asthma, 4 Hübe ohne Wirkung"}],
+ "fehler": [
+ {"antwort":"x"},{"antwort":"nichts"},{"antwort":"Panik"},{"antwort":"nichts"},
+ {"antwort":"Prednison Zäpfchen, Magnesium, Adrenalin","fehler":{"f-prednison":"ja","f-magnesium":"ja","f-adrenalin":"ja"}},
+ {"antwort":"abwarten"},{"antwort":"nichts"}]}

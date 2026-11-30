@@ -1,0 +1,749 @@
+{
+  "id": "abdomen-001",
+  "titel": "Sonntagabend im Reihenhaus",
+  "thema": "Akuter Abdominalschmerz",
+  "leitbild": "2c-abdominalschmerz",
+  "schwierigkeit": "mittel",
+  "rolle": "notsan",
+  "grundlage": "aelrd",
+  "status": "geprueft",
+  "revision": 1,
+  "geprueftAm": "2026-11-30",
+  "hinweis": "Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.",
+  "grundlagen": [
+    {
+      "eintrag": "2c-abdominalschmerz",
+      "stand": "2025-11"
+    },
+    {
+      "eintrag": "abdominalschmerz",
+      "stand": "2025-11"
+    },
+    {
+      "eintrag": "piritramid",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "metamizol",
+      "stand": "2025-04"
+    },
+    {
+      "eintrag": "xabcde",
+      "stand": "2024-07"
+    },
+    {
+      "eintrag": "delegation-2c",
+      "stand": "2022-05"
+    },
+    {
+      "eintrag": "fentanyl",
+      "stand": "2025-10"
+    }
+  ],
+  "schritte": [
+    {
+      "phase": "meldebild",
+      "titel": "Alarmierung",
+      "text": "Sonntag, 21:15 Uhr. Die ILS alarmiert euch: männlich, 52 Jahre, starke Bauchschmerzen.",
+      "frage": "Woran denkst du auf der Anfahrt?",
+      "erwartet": [],
+      "bewertung": "keine – Einstimmung"
+    },
+    {
+      "phase": "ersteindruck",
+      "titel": "Auf dem Sofa",
+      "text": "Herr Schmid liegt gekrümmt auf dem Sofa, hält sich den rechten Oberbauch und stöhnt. Er schwitzt. „Das kommt in Wellen, und es ist furchtbar.“",
+      "frage": "Beschreibe deine Ersteinschätzung. Was erhebst du?",
+      "werte": [
+        {
+          "name": "Atemweg",
+          "begriffe": [
+            "atemweg",
+            "airway",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "frei"
+        },
+        {
+          "name": "Atmung",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "AF 18/min"
+        },
+        {
+          "name": "SpO2",
+          "begriffe": [
+            "spo2",
+            "saettigung",
+            "sättigung",
+            "pulsoxy"
+          ],
+          "wert": "97 %"
+        },
+        {
+          "name": "Puls/HF",
+          "begriffe": [
+            "puls",
+            "hf",
+            "herzfrequenz",
+            "kreislauf",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "98/min, regelmäßig"
+        },
+        {
+          "name": "Blutdruck",
+          "begriffe": [
+            "rr",
+            "blutdruck"
+          ],
+          "wert": "150/90 mmHg"
+        },
+        {
+          "name": "12-Kanal-EKG",
+          "begriffe": [
+            "12 kanal",
+            "12-kanal",
+            "zwoelf",
+            "zwölf",
+            "ekg"
+          ],
+          "wert": "Sinusrhythmus 98/min, ST-Strecke in allen Ableitungen isoelektrisch"
+        },
+        {
+          "name": "Bewusstsein",
+          "begriffe": [
+            "bewusstsein",
+            "gcs",
+            "neurologie",
+            "orientiert",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "wach, orientiert"
+        },
+        {
+          "name": "Schmerz (NRS)",
+          "begriffe": [
+            "nrs",
+            "schmerzskala",
+            "schmerzstaerke",
+            "schmerzstärke",
+            "schmerz"
+          ],
+          "wert": "NRS 8 von 10 – „nicht auszuhalten“"
+        },
+        {
+          "name": "Bauch",
+          "begriffe": [
+            "bauch",
+            "abdomen",
+            "abtasten",
+            "palpation",
+            "abwehrspannung",
+            "peritonismus",
+            "bodycheck",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "weich, Druckschmerz im rechten Oberbauch, keine Abwehrspannung"
+        },
+        {
+          "name": "Temperatur",
+          "begriffe": [
+            "temperatur",
+            "temp",
+            "fieber"
+          ],
+          "wert": "37,4 °C"
+        },
+        {
+          "name": "Blutzucker",
+          "begriffe": [
+            "bz",
+            "blutzucker"
+          ],
+          "wert": "109 mg/dl"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "xabcde",
+          "art": "pflicht",
+          "text": "Strukturierte Ersteinschätzung nach xABCDE",
+          "begriffe": [
+            "xabcde",
+            "abcde",
+            "ersteinschaetzung",
+            "ersteinschätzung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Ersteinschätzung und initiale Beurteilung erfolgen nach xABCDE."
+        },
+        {
+          "id": "12kanal",
+          "art": "pflicht",
+          "text": "12-Kanal-EKG bei Oberbauchschmerz",
+          "begriffe": [
+            "12 kanal",
+            "12-kanal",
+            "zwoelf",
+            "zwölf",
+            "12 ableitungen"
+          ],
+          "quelle": {
+            "eintrag": "2c-abdominalschmerz",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Bei Oberbauchschmerz 12-Kanal-EKG: Nur wenn die ST-Strecke in allen Ableitungen isoelektrisch ist, darf die Delegation angewendet werden."
+        },
+        {
+          "id": "nrs",
+          "art": "pflicht",
+          "text": "Schmerzstärke mit NRS erheben",
+          "begriffe": [
+            "nrs",
+            "schmerzskala",
+            "schmerzstaerke",
+            "schmerzstärke"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "Schmerzniveau vor und nach Analgesie mit NRS erheben und dokumentieren."
+        },
+        {
+          "id": "bauch",
+          "art": "plus",
+          "text": "Bauch untersuchen (Abwehrspannung / Peritonismus?)",
+          "begriffe": [
+            "bauch",
+            "abdomen",
+            "abtasten",
+            "palpation",
+            "abwehrspannung",
+            "peritonismus"
+          ],
+          "quelle": {
+            "eintrag": "2c-abdominalschmerz",
+            "abschnitt": "Erläuterungen"
+          },
+          "erklaerung": "Akutes Abdomen / bretthartes Bauch / Peritonismus: dringliche Voranmeldung in einer Klinik mit chirurgischer Sofortbehandlung."
+        }
+      ]
+    },
+    {
+      "phase": "rueckfragen",
+      "titel": "Nachfragen",
+      "text": "Herr Schmid antwortet zwischen den Schmerzwellen.",
+      "frage": "Was musst du vor einer Analgesie wissen?",
+      "antworten": [
+        {
+          "begriffe": [
+            "brust",
+            "thorax",
+            "herz",
+            "druck auf der brust",
+            "ausstrahl"
+          ],
+          "antwort": "„In der Brust nichts, nur hier im Bauch.“"
+        },
+        {
+          "begriffe": [
+            "stuhl",
+            "schwarz",
+            "teer",
+            "blut",
+            "erbrochen",
+            "erbrechen",
+            "kaffeesatz"
+          ],
+          "antwort": "„Mir war übel, ich hab einmal gebrochen, aber ganz normal. Kein Blut, Stuhlgang normal.“"
+        },
+        {
+          "begriffe": [
+            "aneurysma",
+            "aorta",
+            "bauchschlagader"
+          ],
+          "antwort": "„Davon weiß ich nichts.“"
+        },
+        {
+          "begriffe": [
+            "gewicht",
+            "wiegen",
+            "kilo",
+            "kg"
+          ],
+          "antwort": "„Etwa 85 Kilo.“"
+        },
+        {
+          "begriffe": [
+            "seit wann",
+            "wann",
+            "angefangen",
+            "gegessen",
+            "essen"
+          ],
+          "antwort": "„Seit einer Stunde, kurz nach dem Abendessen. Schweinebraten.“"
+        },
+        {
+          "begriffe": [
+            "vorerkrankung",
+            "krankheit",
+            "medikament",
+            "tabletten",
+            "allergie",
+            "operation"
+          ],
+          "antwort": "„Gallensteine hat der Hausarzt mal gesehen. Sonst nichts, keine Medikamente, keine Allergien.“"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "thorax",
+          "art": "pflicht",
+          "text": "Thoraxschmerz ausschließen",
+          "begriffe": [
+            "brust",
+            "thorax",
+            "herz"
+          ],
+          "quelle": {
+            "eintrag": "2c-abdominalschmerz",
+            "abschnitt": "Checkbox Ausschlusskriterien"
+          },
+          "erklaerung": "(Zusätzlicher) Thoraxschmerz ist Ausschlusskriterium."
+        },
+        {
+          "id": "blutung",
+          "art": "pflicht",
+          "text": "Hinweise auf GI-Blutung erfragen (Teerstuhl, blutiges/kaffeesatzartiges Erbrechen)",
+          "begriffe": [
+            "stuhl",
+            "teer",
+            "blut",
+            "kaffeesatz",
+            "erbroch",
+            "erbrechen"
+          ],
+          "quelle": {
+            "eintrag": "2c-abdominalschmerz",
+            "abschnitt": "Checkbox Ausschlusskriterien"
+          },
+          "erklaerung": "Blutiger Stuhl / Teerstuhl oder blutiges / kaffeesatzartiges Erbrechen ist Ausschlusskriterium."
+        },
+        {
+          "id": "aneurysma",
+          "art": "pflicht",
+          "text": "Bekanntes Aortenaneurysma erfragen",
+          "begriffe": [
+            "aneurysma",
+            "aorta",
+            "bauchschlagader"
+          ],
+          "quelle": {
+            "eintrag": "2c-abdominalschmerz",
+            "abschnitt": "Checkbox Ausschlusskriterien"
+          },
+          "erklaerung": "Bekanntes Aortenaneurysma ist Ausschlusskriterium."
+        },
+        {
+          "id": "gewicht",
+          "art": "plus",
+          "text": "Körpergewicht > 50 kg",
+          "begriffe": [
+            "gewicht",
+            "wiegen",
+            "kilo",
+            "kg"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "Piritramid nur bei Erwachsenen/Adoleszenten > 50 kg KG."
+        }
+      ]
+    },
+    {
+      "phase": "vitalwerte",
+      "titel": "Einschätzung",
+      "text": "Herr Schmid bittet dringend um etwas gegen die Schmerzen.",
+      "frage": "Welcher Weg ist möglich? Brauchst du einen Notarzt?",
+      "erwartet": [
+        {
+          "id": "kein-ausschluss",
+          "art": "pflicht",
+          "text": "Kein kritisches xABCDE-Problem, kein Ausschlusskriterium, ST-Strecke isoelektrisch → 2c Abdominalschmerz, kein Notarzt nötig",
+          "begriffe": [
+            "2c",
+            "kein notarzt",
+            "ohne notarzt",
+            "kein na",
+            "kein ausschluss",
+            "keine ausschluss",
+            "isoelektrisch"
+          ],
+          "quelle": {
+            "eintrag": "2c-abdominalschmerz",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Notarzt nur bei kritischem Patienten, kritischem (x)ABCDE-Problem oder Ausschlusskriterium."
+        },
+        {
+          "id": "nicht-tolerabel",
+          "art": "pflicht",
+          "text": "Schmerz nicht tolerabel (NRS 8) → Analgesie nach 2c",
+          "begriffe": [
+            "nicht tolerabel",
+            "nicht auszuhalten",
+            "analgesie",
+            "schmerzmittel",
+            "piritramid",
+            "dipidolor",
+            "schmerztherapie"
+          ],
+          "quelle": {
+            "eintrag": "2c-abdominalschmerz",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Für den Patienten tolerabler Schmerz? Nein → Ausschlusskriterien prüfen → Aufklärung → IV-Zugang + Piritramid."
+        }
+      ]
+    },
+    {
+      "phase": "massnahmen",
+      "titel": "Versorgung",
+      "text": "Herr Schmid ist einverstanden.",
+      "frage": "Welche Maßnahmen ergreifst du – mit welcher Dosis?",
+      "erwartet": [
+        {
+          "id": "aufklaerung",
+          "art": "pflicht",
+          "text": "Patientenaufklärung über IV-Zugang und Medikament",
+          "begriffe": [
+            "aufklaerung",
+            "aufklärung",
+            "aufklaeren",
+            "aufklären",
+            "einwilligung",
+            "einverstanden",
+            "klaere",
+            "kläre",
+            "aufgeklaert",
+            "aufgeklärt"
+          ],
+          "quelle": {
+            "eintrag": "2c-abdominalschmerz",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Patientenaufklärung über IV-Zugang / Medikamente."
+        },
+        {
+          "id": "basismonitoring",
+          "art": "pflicht",
+          "text": "Basismonitoring vor Behandlungsbeginn: EKG, SpO2, Blutdruck",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Monitoring"
+          },
+          "erklaerung": "Bei 2c-Maßnahmen: Basismonitoring (EKG, SpO2, Blutdruck) vor Behandlungsbeginn. Alle drei müssen genannt sein.",
+          "begriffsgruppen": [
+            [
+              "ekg",
+              "monitor"
+            ],
+            [
+              "spo2",
+              "saettigung",
+              "sättigung",
+              "pulsoxy"
+            ],
+            [
+              "rr",
+              "blutdruck"
+            ]
+          ]
+        },
+        {
+          "id": "iv",
+          "art": "pflicht",
+          "text": "IV-Zugang (max. 2 Versuche)",
+          "begriffe": [
+            "zugang",
+            "iv",
+            "venenzugang",
+            "viggo",
+            "braunuele",
+            "braunüle",
+            "pvk"
+          ],
+          "quelle": {
+            "eintrag": "2c-abdominalschmerz",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "2c: IV-Zugang + Piritramid."
+        },
+        {
+          "id": "piritramid",
+          "art": "pflicht",
+          "text": "Piritramid 7,5 mg in 100 ml NaCl 0,9 % als Kurzinfusion über mindestens 5 Minuten",
+          "begriffe": [
+            "piritramid",
+            "dipidolor"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "7,5 mg intravenös in 100 ml NaCl 0,9 % als Kurzinfusion über mindestens 5 Minuten; keine Repetitionsgabe."
+        },
+        {
+          "id": "liegend",
+          "art": "plus",
+          "text": "Gabe möglichst im Liegen",
+          "begriffe": [
+            "liegend",
+            "liegen",
+            "hinlegen",
+            "trage"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "Gabe möglichst in stabiler liegender Position unter vollständigem Basismonitoring."
+        },
+        {
+          "id": "f-andere",
+          "art": "fehler",
+          "text": "Anderes Analgetikum/Spasmolytikum im 2c-Weg",
+          "begriffe": [
+            "metamizol",
+            "novalgin",
+            "buscopan",
+            "butylscopolamin",
+            "fentanyl",
+            "morphin",
+            "paracetamol",
+            "ibuprofen"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Medikamente"
+          },
+          "erklaerung": "Medikamentengabe in Delegation ist an Präparat und Dosis der Algorithmen gebunden; Metamizol und Butylscopolamin haben zudem keine ÄLRD-Dosierungsempfehlung.",
+          "nachfrage": "Hast du ein anderes Medikament als Piritramid gegeben?"
+        },
+        {
+          "id": "f-io",
+          "art": "fehler",
+          "text": "i.o.-Zugang nach misslungenem i.v.-Zugang im 2c-Weg",
+          "begriffe": [
+            "io",
+            "intraossaer",
+            "intraossär",
+            "ezio",
+            "bohr"
+          ],
+          "quelle": {
+            "eintrag": "2c-abdominalschmerz",
+            "abschnitt": "Hinweise"
+          },
+          "erklaerung": "IV-Zugang: max. 2 Versuche – kein IO-Zugang.",
+          "nachfrage": "Hast du im Rahmen der 2c-Delegation einen i.o.-Zugang gelegt?"
+        }
+      ]
+    },
+    {
+      "phase": "verlauf",
+      "titel": "Zehn Minuten später",
+      "text": "Die Kurzinfusion ist durchgelaufen. Herr Schmid liegt ruhiger: „Jetzt ist es auszuhalten.“ NRS 3. Vitalwerte stabil.",
+      "frage": "Wie geht es weiter?",
+      "erwartet": [
+        {
+          "id": "nrs-nach",
+          "art": "pflicht",
+          "text": "Schmerz nach der Analgesie erneut mit NRS erheben",
+          "begriffe": [
+            "nrs",
+            "schmerzskala",
+            "schmerzstaerke",
+            "schmerzstärke",
+            "erneut",
+            "nachfragen"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "Schmerzniveau vor und nach Analgesie mit NRS erheben und dokumentieren."
+        },
+        {
+          "id": "transport",
+          "art": "pflicht",
+          "text": "Tolerabler Schmerz → Transport in eine geeignete Behandlungseinrichtung",
+          "begriffe": [
+            "transport",
+            "klinik",
+            "krankenhaus",
+            "notaufnahme"
+          ],
+          "quelle": {
+            "eintrag": "2c-abdominalschmerz",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Danach tolerabler Schmerz? Ja → Transport in geeignete Behandlungseinrichtung."
+        },
+        {
+          "id": "keine-rep",
+          "art": "plus",
+          "text": "Keine Repetition von Piritramid in der 2c-Delegation",
+          "begriffe": [
+            "keine repetition",
+            "keine zweite",
+            "keine weitere",
+            "nicht nochmal",
+            "nicht erneut"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "In der 2c-Delegation keine Repetitionsgabe."
+        }
+      ],
+      "aufloesung": "Ihr bringt Herrn Schmid in die nächste Notaufnahme."
+    },
+    {
+      "phase": "uebergabe",
+      "titel": "Notaufnahme",
+      "text": "Der Pfleger der Notaufnahme nimmt euch in Empfang.",
+      "frage": "Übergib den Patienten.",
+      "hinweisBewertung": "Für ein Übergabeschema ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – bewertet werden nur die Inhalte. Grundlage ist die Mindestdokumentation bei 2c-Maßnahmen.",
+      "erwartet": [
+        {
+          "id": "ue-befund",
+          "art": "pflicht",
+          "text": "Kolikartiger Schmerz rechter Oberbauch, 12-Kanal-EKG ohne ST-Veränderung, keine Ausschlusskriterien",
+          "begriffe": [
+            "oberbauch",
+            "kolik",
+            "12 kanal",
+            "ekg",
+            "isoelektrisch",
+            "ausschluss"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Klinisches Zustandsbild zu allen im Algorithmus abgefragten Aspekten."
+        },
+        {
+          "id": "ue-piritramid",
+          "art": "pflicht",
+          "text": "Piritramid 7,5 mg als Kurzinfusion (mit Uhrzeit)",
+          "begriffe": [
+            "piritramid",
+            "dipidolor",
+            "7 5"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Maßnahme, Medikament mit Dosis, Überwachung."
+        },
+        {
+          "id": "ue-nrs",
+          "art": "pflicht",
+          "text": "Schmerzverlauf NRS 8 → 3",
+          "begriffe": [
+            "nrs",
+            "8",
+            "3"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "NRS vor und nach Analgesie dokumentieren."
+        },
+        {
+          "id": "ue-2c",
+          "art": "plus",
+          "text": "Als 2c-Behandlung gekennzeichnet",
+          "begriffe": [
+            "2c",
+            "delegation"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Kennzeichnung als „2c-Behandlung“."
+        }
+      ]
+    }
+  ],
+  "lernpunkte": [
+    {
+      "text": "Oberbauchschmerz: 12-Kanal-EKG vor der Analgesie – nur bei isoelektrischer ST-Strecke in allen Ableitungen ist die Delegation erlaubt.",
+      "eintrag": "2c-abdominalschmerz"
+    },
+    {
+      "text": "Ausschlusskriterien: GI-Blutung, bekanntes Aortenaneurysma, Schwangerschaft, zusätzlicher Thoraxschmerz, ST-Veränderungen.",
+      "eintrag": "2c-abdominalschmerz"
+    },
+    {
+      "text": "Bretthartes Abdomen / Peritonismus: dringlich in eine Klinik mit chirurgischer Sofortbehandlung voranmelden.",
+      "eintrag": "2c-abdominalschmerz"
+    },
+    {
+      "text": "Piritramid 7,5 mg Kurzinfusion, keine Repetition; Metamizol und Butylscopolamin sind nicht delegiert.",
+      "eintrag": "piritramid"
+    }
+  ],
+  "einordnung": "Rechtsgrundlage: 2c-Delegation „Akuter Abdominalschmerz“ (kein kritisches xABCDE-Problem, kein Ausschlusskriterium, ST-Strecke isoelektrisch).",
+  "quellenTitel": {
+    "2c-abdominalschmerz": "Akuter Abdominalschmerz: Delegation von IV-Zugang, Infusion, IV-Analgesie BtM",
+    "abdominalschmerz": "Akuter Abdominalschmerz",
+    "delegation-2c": "2c-Delegation – Grundsätze",
+    "fentanyl": "Fentanyl",
+    "metamizol": "Metamizol",
+    "piritramid": "Piritramid",
+    "xabcde": "Ersteinschätzung und initiale Beurteilung xABCDE"
+  },
+  "pruefung": {
+    "freigabe": "Claude, 30.11.2026 – mehrstufig geprüft (docs/PRUEFPROZESS.md)",
+    "stufen": [
+      "1 Grundlage: nur Wissen-RD-Einträge mit ÄLRD-Quelle; jede bewertete Erwartung mit Eintrag und Abschnitt",
+      "2 Automatische Quellenprüfung (daten/pruefe_fall.py): Einträge, Abschnitte und Stände vorhanden",
+      "3 Abgleich mit den ÄLRD-Originaldokumenten: Dosierungen, Grenzwerte, Abläufe",
+      "4 Gegenprüfung als Prüfer: Mann, 85 kg; Oberbauchschmerz → 12-Kanal-EKG, ST isoelektrisch; keine Ausschlusskriterien (kein Thoraxschmerz, keine GI-Blutung, kein Aneurysma); kein Peritonismus, vital stabil; NRS 8 → Piritramid, danach NRS 3 tolerabel → Transport.",
+      "5 Spieltest: Musterlösung erreicht 100 %, typische Fehler werden erkannt; freie Formulierungen gegengeprüft (daten/spieltests/)"
+    ],
+    "originale": [
+      "ÄLRD Bayern: Delegationsalgorithmen 2c, Stand 01.11.2025 (aelrd-bayern.de)",
+      "ÄLRD Bayern: Medizinische Erläuterungen zu den 2c-Algorithmen, gültig ab 01.11.2025 (aelrd-bayern.de)",
+      "ÄLRD Bayern: Medikamente nach § 4 Abs. 2 Nr. 2c NotSanG, Version 2.0, gültig ab 01.11.2025 (aelrd-bayern.de)"
+    ],
+    "korrekturen": [
+      "Schulter-Ausstrahlung aus der Patientenantwort entfernt (hätte Thorax-/ACS-Frage unnötig mehrdeutig gemacht)."
+    ]
+  }
+}

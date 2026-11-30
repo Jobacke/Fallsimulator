@@ -1,5 +1,11 @@
 # Änderungsprotokoll Fallsimulator
 
+## v1.0.1 (Build 10) – 2026-11-30
+- Erste reguläre Version: zwölf geprüfte Fälle, alle Spieltests bestanden, Abgleich über Firestore, Siri-Kurzbefehle, Fehler melden
+
+## v1.0.0 (Build 9) – 2026-11-30
+- Fallsammlung nach dem gleichen Prüfschema auf zwölf geprüfte Fälle erweitert (Themen bleiben bis zum Spielen verborgen); Begriffslisten für freie Formulierungen erweitert
+
 ## v0.6.0 (Build 8) – 2026-11-30
 - Fälle prüft jetzt Claude selbst in fünf Stufen (docs/PRUEFPROZESS.md), nur geprüfte Fälle in der App; keine Spoiler – Titel und Thema erst nach Spielbeginn; „🎲 Zufälliger neuer Fall“; Fehler melden in jeder Auswertung (⚑, mit Abgleich und Kopieren für Claude); vier neue Fälle – zusammen sieben geprüfte Fälle (Themen bleiben bis zum Spielen verborgen)
 

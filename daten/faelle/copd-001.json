@@ -1,0 +1,623 @@
+{
+  "id": "copd-001",
+  "titel": "Frau Berger und die Treppe",
+  "thema": "Moderate Hypoxämie (COPD)",
+  "leitbild": "2c-hypoxaemie",
+  "schwierigkeit": "mittel",
+  "rolle": "notsan",
+  "grundlage": "aelrd",
+  "status": "geprueft",
+  "revision": 1,
+  "geprueftAm": "2026-11-30",
+  "hinweis": "Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.",
+  "grundlagen": [
+    {
+      "eintrag": "2c-hypoxaemie",
+      "stand": "2025-11"
+    },
+    {
+      "eintrag": "hypoxie",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "sauerstoff",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "xabcde",
+      "stand": "2024-07"
+    },
+    {
+      "eintrag": "delegation-2c",
+      "stand": "2022-05"
+    },
+    {
+      "eintrag": "2c-sepsis",
+      "stand": "2025-11"
+    }
+  ],
+  "schritte": [
+    {
+      "phase": "meldebild",
+      "titel": "Alarmierung",
+      "text": "Montag, 15:40 Uhr. Die ILS alarmiert euch: weiblich, 71 Jahre, Atemnot. Der Hausarzt hat über die Praxis angerufen.",
+      "frage": "Woran denkst du auf der Anfahrt?",
+      "erwartet": [],
+      "bewertung": "keine – Einstimmung"
+    },
+    {
+      "phase": "ersteindruck",
+      "titel": "Im Flur",
+      "text": "Frau Berger sitzt im Flur auf einem Stuhl, die Einkaufstasche noch neben sich. Sie atmet mit gespitzten Lippen aus und spricht in ganzen, aber kurzen Sätzen: „Die Treppe hat mich heute geschafft.“",
+      "frage": "Beschreibe deine Ersteinschätzung. Was erhebst du?",
+      "werte": [
+        {
+          "name": "Atemweg",
+          "begriffe": [
+            "atemweg",
+            "airway",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "frei"
+        },
+        {
+          "name": "Atmung",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "auskultation",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "AF 20/min, verlängerte Ausatmung, leises Giemen basal, Lippenbremse"
+        },
+        {
+          "name": "SpO2",
+          "begriffe": [
+            "spo2",
+            "saettigung",
+            "sättigung",
+            "pulsoxy"
+          ],
+          "wert": "86 % unter Raumluft"
+        },
+        {
+          "name": "Puls/HF",
+          "begriffe": [
+            "puls",
+            "hf",
+            "herzfrequenz",
+            "kreislauf",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "88/min, regelmäßig"
+        },
+        {
+          "name": "Blutdruck",
+          "begriffe": [
+            "rr",
+            "blutdruck"
+          ],
+          "wert": "140/85 mmHg"
+        },
+        {
+          "name": "EKG",
+          "begriffe": [
+            "ekg",
+            "monitor"
+          ],
+          "wert": "Sinusrhythmus"
+        },
+        {
+          "name": "Bewusstsein",
+          "begriffe": [
+            "bewusstsein",
+            "gcs",
+            "neurologie",
+            "orientiert",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "wach, orientiert"
+        },
+        {
+          "name": "Temperatur",
+          "begriffe": [
+            "temperatur",
+            "temp",
+            "fieber"
+          ],
+          "wert": "36,8 °C"
+        },
+        {
+          "name": "Haut",
+          "begriffe": [
+            "haut",
+            "exposure",
+            "bodycheck",
+            "zyanose",
+            "oedem",
+            "ödem",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "keine Zyanose, keine Beinödeme"
+        },
+        {
+          "name": "Blutzucker",
+          "begriffe": [
+            "bz",
+            "blutzucker"
+          ],
+          "wert": "112 mg/dl"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "xabcde",
+          "art": "pflicht",
+          "text": "Strukturierte Ersteinschätzung nach xABCDE",
+          "begriffe": [
+            "xabcde",
+            "abcde",
+            "ersteinschaetzung",
+            "ersteinschätzung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Ersteinschätzung und initiale Beurteilung erfolgen nach xABCDE."
+        },
+        {
+          "id": "spo2",
+          "art": "pflicht",
+          "text": "Sauerstoffsättigung messen",
+          "begriffe": [
+            "spo2",
+            "saettigung",
+            "sättigung",
+            "pulsoxy"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoxaemie",
+            "abschnitt": "Einstieg"
+          },
+          "erklaerung": "Einstieg in den Algorithmus: Notfallpatient mit SpO2 kleiner 94 %."
+        }
+      ]
+    },
+    {
+      "phase": "rueckfragen",
+      "titel": "Nachfragen",
+      "text": "Frau Berger erzählt.",
+      "frage": "Was willst du wissen?",
+      "antworten": [
+        {
+          "begriffe": [
+            "copd",
+            "lunge",
+            "asthma",
+            "vorerkrankung",
+            "krankheit",
+            "raucher",
+            "geraucht"
+          ],
+          "antwort": "„Ich habe COPD. Vierzig Jahre geraucht, seit fünf Jahren nicht mehr.“"
+        },
+        {
+          "begriffe": [
+            "sauerstoff",
+            "heimsauerstoff",
+            "ltot",
+            "konzentrator",
+            "geraet",
+            "gerät"
+          ],
+          "antwort": "„Sauerstoff zu Hause habe ich nicht, das war bisher nicht nötig.“"
+        },
+        {
+          "begriffe": [
+            "fieber",
+            "husten",
+            "auswurf",
+            "infekt",
+            "erkaeltet",
+            "erkältet"
+          ],
+          "antwort": "„Husten habe ich wie immer, nicht mehr als sonst. Fieber nicht.“"
+        },
+        {
+          "begriffe": [
+            "seit wann",
+            "wann",
+            "angefangen",
+            "heute"
+          ],
+          "antwort": "„Seit heute Mittag. Ich war einkaufen, und die Treppe in den dritten Stock war zu viel.“"
+        },
+        {
+          "begriffe": [
+            "brust",
+            "schmerz",
+            "druck"
+          ],
+          "antwort": "„Schmerzen habe ich keine.“"
+        },
+        {
+          "begriffe": [
+            "spray",
+            "medikament",
+            "inhal"
+          ],
+          "antwort": "„Mein Spray habe ich heute früh genommen, wie jeden Tag.“"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "copd",
+          "art": "pflicht",
+          "text": "Risiko für hyperkapnisches Atemversagen erfragen (bekannte COPD)",
+          "begriffe": [
+            "copd",
+            "lunge",
+            "lungenerkrankung",
+            "bronchiektas",
+            "hyperkap"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoxaemie",
+            "abschnitt": "Checkbox Risiko für hyperkapnisches Atemversagen"
+          },
+          "erklaerung": "Bekannte COPD oder Bronchiektasen, morbide Adipositas, Mukoviszidose, neuromuskuläre Erkrankung/Brustwanddeformität → Ziel-SpO2 88–92 %."
+        },
+        {
+          "id": "ltot",
+          "art": "pflicht",
+          "text": "Langzeit-Sauerstofftherapie (LTOT) erfragen",
+          "begriffe": [
+            "sauerstoff",
+            "heimsauerstoff",
+            "ltot",
+            "konzentrator",
+            "geraet",
+            "gerät"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoxaemie",
+            "abschnitt": "Mit Risiko für hyperkapnisches Atemversagen"
+          },
+          "erklaerung": "Die delegierte Dosis ist 2 l/min + LTOT – die bestehende LTOT-Dosis muss bekannt sein."
+        }
+      ]
+    },
+    {
+      "phase": "vitalwerte",
+      "titel": "Einschätzung",
+      "text": "SpO2 86 % unter Raumluft, bekannte COPD, kein Heimsauerstoff.",
+      "frage": "Wie schätzt du die Lage ein? Welcher Weg, welcher Zielbereich? Brauchst du einen Notarzt?",
+      "erwartet": [
+        {
+          "id": "weg",
+          "art": "pflicht",
+          "text": "Moderate Hypoxämie (SpO2 ≥ 85 %, nicht kritisch) → 2c Sauerstoffgabe, kein Notarzt nötig",
+          "begriffe": [
+            "moderat",
+            "2c",
+            "kein notarzt",
+            "ohne notarzt",
+            "kein na",
+            "nicht kritisch"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoxaemie",
+            "abschnitt": "Notarzt"
+          },
+          "erklaerung": "SpO2 < 85 % gilt als kritische Hypoxämie → Notarzt; hier 86 %, nicht kritisch."
+        },
+        {
+          "id": "ziel",
+          "art": "pflicht",
+          "text": "Zielbereich SpO2 88–92 % (Risiko für hyperkapnisches Atemversagen)",
+          "begriffe": [
+            "88",
+            "92",
+            "88 92",
+            "hyperkap"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoxaemie",
+            "abschnitt": "Mit Risiko für hyperkapnisches Atemversagen"
+          },
+          "erklaerung": "Mit Risiko für hyperkapnisches Atemversagen: Ziel SpO2 88–92 %."
+        },
+        {
+          "id": "f-ziel94",
+          "art": "fehler",
+          "text": "Zielbereich 94–98 % trotz COPD",
+          "begriffe": [
+            "94",
+            "98",
+            "94 98"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoxaemie",
+            "abschnitt": "Mit Risiko für hyperkapnisches Atemversagen"
+          },
+          "erklaerung": "94–98 % gilt nur ohne Risiko für hyperkapnisches Atemversagen.",
+          "nachfrage": "Hast du einen Zielbereich von 94–98 % angesetzt?"
+        }
+      ]
+    },
+    {
+      "phase": "massnahmen",
+      "titel": "Versorgung",
+      "text": "Frau Berger ist einverstanden.",
+      "frage": "Was machst du – mit welcher Flussrate und worüber?",
+      "erwartet": [
+        {
+          "id": "aufklaerung",
+          "art": "pflicht",
+          "text": "Patientenaufklärung über die Sauerstoffgabe",
+          "begriffe": [
+            "aufklaerung",
+            "aufklärung",
+            "aufklaeren",
+            "aufklären",
+            "einwilligung",
+            "einverstanden",
+            "klaere",
+            "kläre",
+            "aufgeklaert",
+            "aufgeklärt"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoxaemie",
+            "abschnitt": "Mit Risiko für hyperkapnisches Atemversagen"
+          },
+          "erklaerung": "Patientenaufklärung über Sauerstoffgabe."
+        },
+        {
+          "id": "basismonitoring",
+          "art": "pflicht",
+          "text": "Basismonitoring vor Behandlungsbeginn: EKG, SpO2, Blutdruck",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Monitoring"
+          },
+          "erklaerung": "Bei 2c-Maßnahmen: Basismonitoring (EKG, SpO2, Blutdruck) vor Behandlungsbeginn. Alle drei müssen genannt sein.",
+          "begriffsgruppen": [
+            [
+              "ekg",
+              "monitor"
+            ],
+            [
+              "spo2",
+              "saettigung",
+              "sättigung",
+              "pulsoxy"
+            ],
+            [
+              "rr",
+              "blutdruck"
+            ]
+          ]
+        },
+        {
+          "id": "o2",
+          "art": "pflicht",
+          "text": "Sauerstoff 2 l/min über Nasenbrille",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "2c-hypoxaemie",
+            "abschnitt": "Mit Risiko für hyperkapnisches Atemversagen"
+          },
+          "erklaerung": "2c: Sauerstoffgabe 2 l/min + LTOT, Ziel SpO2 88–92 % – grundsätzlich über eine Nasenbrille.",
+          "begriffsgruppen": [
+            [
+              "2 l",
+              "2l",
+              "2 liter",
+              "zwei liter"
+            ],
+            [
+              "nasenbrille",
+              "brille",
+              "sauerstoff",
+              "o2"
+            ]
+          ]
+        },
+        {
+          "id": "f-zuviel",
+          "art": "fehler",
+          "text": "Mehr als 2 l/min oder Maske",
+          "begriffe": [
+            "maske",
+            "15 l",
+            "4 l",
+            "6 l",
+            "4l",
+            "6l",
+            "15l",
+            "reservoir"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoxaemie",
+            "abschnitt": "Titrieren"
+          },
+          "erklaerung": "Mit Hyperkapnierisiko maximal 2 l/min + LTOT über Nasenbrille.",
+          "nachfrage": "Hast du mehr als 2 l/min oder eine Maske verwendet?"
+        }
+      ]
+    },
+    {
+      "phase": "verlauf",
+      "titel": "Fünf Minuten später",
+      "text": "Fünf Minuten nach Beginn der Sauerstoffgabe: SpO2 90 %, Frau Berger fühlt sich etwas besser.",
+      "frage": "Wie geht es weiter?",
+      "erwartet": [
+        {
+          "id": "im-ziel",
+          "art": "pflicht",
+          "text": "SpO2 im Zielbereich (mindestens 88 %) → Flussrate belassen, Transport in eine geeignete Behandlungseinrichtung",
+          "begriffe": [
+            "transport",
+            "klinik",
+            "krankenhaus",
+            "belassen",
+            "so lassen",
+            "beibehalten",
+            "zielbereich",
+            "im ziel"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoxaemie",
+            "abschnitt": "Mit Risiko für hyperkapnisches Atemversagen"
+          },
+          "erklaerung": "SpO2 mindestens 88 % → Transport in geeignete Behandlungseinrichtung."
+        },
+        {
+          "id": "titrieren",
+          "art": "plus",
+          "text": "Titrieren in 1-l-Schritten nach 5 Minuten Äquilibrationszeit, max. 2 l/min",
+          "begriffe": [
+            "titrier",
+            "1 l",
+            "5 minuten",
+            "aequilibr",
+            "äquilibr",
+            "anpassen"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoxaemie",
+            "abschnitt": "Titrieren"
+          },
+          "erklaerung": "Bei Verlassen des Zielbereichs literweise anpassen; nach 5 Minuten Äquilibrationszeit die nächste Anpassung."
+        },
+        {
+          "id": "f-erhoehen",
+          "art": "fehler",
+          "text": "Sauerstoff weiter erhöht, obwohl der Zielbereich erreicht ist",
+          "begriffe": [
+            "erhoeh",
+            "erhöh",
+            "mehr sauerstoff",
+            "aufdrehen",
+            "hochdrehen"
+          ],
+          "quelle": {
+            "eintrag": "2c-hypoxaemie",
+            "abschnitt": "Titrieren"
+          },
+          "erklaerung": "Im Zielbereich 88–92 % wird nicht weiter erhöht.",
+          "nachfrage": "Hast du den Sauerstoff weiter erhöht?"
+        }
+      ],
+      "aufloesung": "Ihr bringt Frau Berger in die Klinik; die SpO2 bleibt unter 2 l/min zwischen 89 und 91 %."
+    },
+    {
+      "phase": "uebergabe",
+      "titel": "Notaufnahme",
+      "text": "Die Ärztin der Notaufnahme nimmt Frau Berger auf.",
+      "frage": "Übergib die Patientin.",
+      "hinweisBewertung": "Für ein Übergabeschema ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – bewertet werden nur die Inhalte. Grundlage ist die Mindestdokumentation bei 2c-Maßnahmen.",
+      "erwartet": [
+        {
+          "id": "ue-copd",
+          "art": "pflicht",
+          "text": "Bekannte COPD, kein Heimsauerstoff, Atemnot seit heute",
+          "begriffe": [
+            "copd",
+            "heimsauerstoff",
+            "ltot"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Klinisches Zustandsbild zu allen im Algorithmus abgefragten Aspekten."
+        },
+        {
+          "id": "ue-o2",
+          "art": "pflicht",
+          "text": "SpO2 86 % unter Raumluft → 90 % unter 2 l/min Nasenbrille, Ziel 88–92 %",
+          "begriffe": [
+            "86",
+            "90",
+            "2 l",
+            "nasenbrille"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Maßnahme, Dosis, Zustandsveränderung."
+        },
+        {
+          "id": "ue-2c",
+          "art": "plus",
+          "text": "Als 2c-Behandlung gekennzeichnet",
+          "begriffe": [
+            "2c",
+            "delegation"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Kennzeichnung als „2c-Behandlung“."
+        }
+      ]
+    }
+  ],
+  "lernpunkte": [
+    {
+      "text": "Risiko für hyperkapnisches Atemversagen (COPD, Bronchiektasen, BMI > 40, Mukoviszidose, neuromuskulär): Ziel-SpO2 88–92 %.",
+      "eintrag": "2c-hypoxaemie"
+    },
+    {
+      "text": "2c mit Hyperkapnierisiko: 2 l/min über Nasenbrille plus eine bestehende LTOT-Dosis.",
+      "eintrag": "2c-hypoxaemie"
+    },
+    {
+      "text": "Titrieren literweise, nach jeweils 5 Minuten Äquilibrationszeit; kurze Ausschläge bis 1 Minute ignorieren.",
+      "eintrag": "2c-hypoxaemie"
+    },
+    {
+      "text": "SpO2 < 85 % ist kritisch → Notarzt, § 2a.",
+      "eintrag": "hypoxie"
+    }
+  ],
+  "einordnung": "Rechtsgrundlage: 2c-Delegation „Moderate Hypoxämie“ (Pfad mit Risiko für hyperkapnisches Atemversagen). Ein Sepsis-Verdacht liegt nicht vor: Der vereinfachte NEWS-2 beträgt 3 Punkte (nur SpO2 86 % → 3).",
+  "quellenTitel": {
+    "2c-hypoxaemie": "Moderate Hypoxämie: Delegation von Sauerstoffgabe",
+    "2c-sepsis": "V. a. Sepsis: Delegation von IV-Zugang und Infusion",
+    "delegation-2c": "2c-Delegation – Grundsätze",
+    "hypoxie": "Hypoxie / Hypoxämie",
+    "sauerstoff": "Sauerstoff",
+    "xabcde": "Ersteinschätzung und initiale Beurteilung xABCDE"
+  },
+  "pruefung": {
+    "freigabe": "Claude, 30.11.2026 – mehrstufig geprüft (docs/PRUEFPROZESS.md)",
+    "stufen": [
+      "1 Grundlage: nur Wissen-RD-Einträge mit ÄLRD-Quelle; jede bewertete Erwartung mit Eintrag und Abschnitt",
+      "2 Automatische Quellenprüfung (daten/pruefe_fall.py): Einträge, Abschnitte und Stände vorhanden",
+      "3 Abgleich mit den ÄLRD-Originaldokumenten: Dosierungen, Grenzwerte, Abläufe",
+      "4 Gegenprüfung als Prüfer: SpO2 86 % (≥ 85 %, nicht kritisch, < 88 %) bei bekannter COPD ohne LTOT → 2c mit Hyperkapnierisiko: 2 l/min Nasenbrille, Ziel 88–92 %; nach 5 Minuten 90 % → im Zielbereich, Transport. NEWS-2 nachgerechnet = 3 (nur SpO2) → kein Sepsis-Verdacht.",
+      "5 Spieltest: Musterlösung erreicht 100 %, typische Fehler werden erkannt; freie Formulierungen gegengeprüft (daten/spieltests/)"
+    ],
+    "originale": [
+      "ÄLRD Bayern: Delegationsalgorithmen 2c, Stand 01.11.2025 (aelrd-bayern.de)",
+      "ÄLRD Bayern: Medizinische Erläuterungen zu den 2c-Algorithmen, gültig ab 01.11.2025 (aelrd-bayern.de)",
+      "ÄLRD Bayern: Medikamente nach § 4 Abs. 2 Nr. 2c NotSanG, Version 2.0, gültig ab 01.11.2025 (aelrd-bayern.de)"
+    ],
+    "korrekturen": [
+      "keine"
+    ]
+  }
+}

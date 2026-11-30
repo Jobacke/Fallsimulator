@@ -1,6 +1,6 @@
 # Prüfansicht opiat-001 – „Abgeschlossene Toilettenkabine“
 
-Status: **geprueft** · Revision 1 · Rolle notsan · Schwierigkeit mittel
+Status: **geprueft** · Revision 2 · Rolle notsan · Schwierigkeit mittel
 
 > Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.
 
@@ -161,6 +161,7 @@ Die Notärztin kommt in die Toilette.
 **Korrekturen in der Prüfung:**
 
 - Begriffsliste Naloxon: zu allgemeines Wort „in“ entfernt (hätte jede Antwort als intranasal gewertet).
+- Rev. 2 (v1.0): Begriffsliste Repetition um „noch eine/noch einmal/nochmals/zweite Gabe“ ergänzt; Spieltest erneut bestanden.
 
 ## Einordnung
 

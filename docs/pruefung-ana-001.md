@@ -1,6 +1,6 @@
 # Prüfansicht ana-001 – „Wespe auf der Gartenparty“
 
-Status: **geprueft** · Revision 1 · Rolle notsan · Schwierigkeit mittel
+Status: **geprueft** · Revision 2 · Rolle notsan · Schwierigkeit mittel
 
 > Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist. Für die Anaphylaxie ist dort als ÄLRD-Vorgabe nur Adrenalin i.m. hinterlegt – vieles andere wird deshalb bewusst nicht bewertet.
 
@@ -145,7 +145,7 @@ Der Notarzt kniet sich neben den Patienten.
 
 **Korrekturen in der Prüfung:**
 
-- keine
+- Rev. 2 (v1.0): Begriffsliste Repetition um „noch eine/noch einmal/nochmals/zweite Gabe“ ergänzt; Spieltest erneut bestanden.
 
 ## Einordnung
 

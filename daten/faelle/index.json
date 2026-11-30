@@ -7,6 +7,11 @@
     "sepsis-001.json",
     "opiat-001.json",
     "krampf-001.json",
-    "sht-001.json"
+    "sht-001.json",
+    "brady-001.json",
+    "asthma-001.json",
+    "krupp-001.json",
+    "abdomen-001.json",
+    "copd-001.json"
   ]
 }

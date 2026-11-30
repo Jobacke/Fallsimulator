@@ -29,3 +29,8 @@ In der Auswertung jedes Schritts: **⚑ melden** – bei einer einzelnen Erwartu
 Die Meldungen werden zwischen deinen Geräten abgeglichen und stehen unter ⚙️ → **Gemeldete Fehler**.
 Mit **„📋 Offene Meldungen für Claude kopieren“** fügst du sie in den Chat ein; Claude prüft jeden Punkt gegen die Quellen,
 korrigiert den Fall (Revision +1) und lässt die Stufen 2–5 erneut laufen.
+
+## Was bewusst draußen bleibt
+- Themen, deren ÄLRD-Originaldokument nicht abrufbar oder nicht eindeutig zuzuordnen war (Stand v1.0.1: ACS), werden nicht gebaut.
+- Einzelne Schritte, die sich nicht gegen das Original prüfen lassen, werden aus einem Fall herausgelassen und im Prüfprotokoll
+  des Falls unter „Korrekturen“ vermerkt – der Fall bleibt dann so angelegt, dass er ohne diesen Schritt fachlich stimmt.

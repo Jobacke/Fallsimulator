@@ -1,0 +1,516 @@
+{
+  "id": "brady-001",
+  "titel": "An der Supermarktkasse",
+  "thema": "Lebensbedrohliche Bradykardie",
+  "leitbild": "bradykardie",
+  "schwierigkeit": "mittel",
+  "rolle": "notsan",
+  "grundlage": "aelrd",
+  "status": "geprueft",
+  "revision": 1,
+  "geprueftAm": "2026-11-30",
+  "hinweis": "Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.",
+  "grundlagen": [
+    {
+      "eintrag": "bradykardie",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "atropin",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "applikation",
+      "stand": "2024-07"
+    },
+    {
+      "eintrag": "xabcde",
+      "stand": "2024-07"
+    },
+    {
+      "eintrag": "epinephrin",
+      "stand": "2025-10"
+    }
+  ],
+  "schritte": [
+    {
+      "phase": "meldebild",
+      "titel": "Alarmierung",
+      "text": "Mittwoch, 11:30 Uhr. Die ILS alarmiert euch in einen Supermarkt: männlich, ca. 80 Jahre, an der Kasse zusammengebrochen, jetzt wieder wach.",
+      "frage": "Woran denkst du auf der Anfahrt?",
+      "erwartet": [],
+      "bewertung": "keine – Einstimmung"
+    },
+    {
+      "phase": "ersteindruck",
+      "titel": "Hinter der Kasse",
+      "text": "Der Mann sitzt blass und kaltschweißig auf einem Stuhl, den eine Kassiererin gebracht hat. Er sagt leise: „Mir wird immer wieder schwarz vor Augen.“ Eine Kundin hat gesehen, wie er umgekippt ist und nach wenigen Sekunden wieder zu sich kam.",
+      "frage": "Beschreibe deine Ersteinschätzung. Was erhebst du?",
+      "werte": [
+        {
+          "name": "Atemweg",
+          "begriffe": [
+            "atemweg",
+            "airway",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "frei"
+        },
+        {
+          "name": "Atmung",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "AF 18/min"
+        },
+        {
+          "name": "SpO2",
+          "begriffe": [
+            "spo2",
+            "saettigung",
+            "sättigung",
+            "pulsoxy"
+          ],
+          "wert": "95 %"
+        },
+        {
+          "name": "Puls/HF",
+          "begriffe": [
+            "puls",
+            "hf",
+            "herzfrequenz",
+            "kreislauf",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "36/min, regelmäßig, schwach tastbar"
+        },
+        {
+          "name": "Blutdruck",
+          "begriffe": [
+            "rr",
+            "blutdruck"
+          ],
+          "wert": "80/50 mmHg"
+        },
+        {
+          "name": "EKG",
+          "begriffe": [
+            "ekg",
+            "monitor",
+            "rhythmus",
+            "12 kanal",
+            "12-kanal"
+          ],
+          "wert": "Bradykardie 36/min, schmale QRS-Komplexe, vor jedem QRS eine P-Welle"
+        },
+        {
+          "name": "Bewusstsein",
+          "begriffe": [
+            "bewusstsein",
+            "gcs",
+            "neurologie",
+            "orientiert",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "wach, orientiert, etwas verlangsamt"
+        },
+        {
+          "name": "Blutzucker",
+          "begriffe": [
+            "bz",
+            "blutzucker"
+          ],
+          "wert": "124 mg/dl"
+        },
+        {
+          "name": "Haut",
+          "begriffe": [
+            "haut",
+            "exposure",
+            "bodycheck",
+            "verletz",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "blass, kaltschweißig; keine Sturzverletzungen"
+        },
+        {
+          "name": "Temperatur",
+          "begriffe": [
+            "temperatur",
+            "temp"
+          ],
+          "wert": "36,3 °C"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "xabcde",
+          "art": "pflicht",
+          "text": "Strukturierte Ersteinschätzung nach xABCDE",
+          "begriffe": [
+            "xabcde",
+            "abcde",
+            "ersteinschaetzung",
+            "ersteinschätzung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Ersteinschätzung und initiale Beurteilung erfolgen nach xABCDE."
+        },
+        {
+          "id": "ekg",
+          "art": "pflicht",
+          "text": "EKG ableiten (Rhythmusdiagnose)",
+          "begriffe": [
+            "ekg",
+            "monitor",
+            "rhythmus",
+            "12 kanal"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "C – Circulation"
+          },
+          "erklaerung": "C – Circulation: Kreislauffunktion? Die C-Maßnahmen (Kardioversion, Defibrillation, Schrittmacher) setzen die EKG-Diagnose voraus."
+        },
+        {
+          "id": "rr",
+          "art": "pflicht",
+          "text": "Blutdruck messen",
+          "begriffe": [
+            "rr",
+            "blutdruck"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "C – Circulation"
+          },
+          "erklaerung": "C – Circulation: Kreislauffunktion?"
+        }
+      ]
+    },
+    {
+      "phase": "vitalwerte",
+      "titel": "Einschätzung",
+      "text": "HF 36/min, RR 80/50 mmHg, Synkope, kaltschweißig.",
+      "frage": "Deine Arbeitsdiagnose? Notarzt – ja oder nein?",
+      "erwartet": [
+        {
+          "id": "vd",
+          "art": "pflicht",
+          "text": "Lebensbedrohliche Bradykardie (mit Hypotonie und Synkope)",
+          "begriffe": [
+            "bradykard",
+            "brady",
+            "langsam"
+          ],
+          "quelle": {
+            "eintrag": "atropin",
+            "abschnitt": "Indikation nach § 2a NotSanG"
+          },
+          "erklaerung": "Lebensbedrohliche Bradykardie ist Indikation für Atropin nach § 2a. Die Instabilitätszeichen (Schock, Synkope …) stammen aus den ERC-Leitlinien, nicht vom ÄLRD Bayern."
+        },
+        {
+          "id": "na",
+          "art": "pflicht",
+          "text": "Notarzt nachfordern (kritisches C-Problem)",
+          "begriffe": [
+            "notarzt",
+            "na",
+            "nef",
+            "nachfordern",
+            "nachalarmieren",
+            "nachforderung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Bei jedem x-, A-, B-, C-, D- oder E-Problem: Notarzt alarmiert?"
+        }
+      ]
+    },
+    {
+      "phase": "rueckfragen",
+      "titel": "Nachfragen",
+      "text": "Die Kundin und der Mann selbst beantworten deine Fragen.",
+      "frage": "Was willst du wissen?",
+      "antworten": [
+        {
+          "begriffe": [
+            "medikament",
+            "tabletten",
+            "nimmt"
+          ],
+          "antwort": "„Für das Herz und den Blutdruck. Die Namen weiß ich nicht, die Liste ist daheim.“"
+        },
+        {
+          "begriffe": [
+            "vorerkrankung",
+            "herz",
+            "krankheit"
+          ],
+          "antwort": "„Ich hab’s mit dem Herzen, seit Jahren.“"
+        },
+        {
+          "begriffe": [
+            "brust",
+            "schmerz",
+            "druck"
+          ],
+          "antwort": "„Schmerzen habe ich keine, nur dieser Schwindel.“"
+        },
+        {
+          "begriffe": [
+            "seit wann",
+            "wann",
+            "heute",
+            "schon"
+          ],
+          "antwort": "„Seit heute Morgen ist mir immer wieder komisch.“"
+        }
+      ],
+      "erwartet": [],
+      "hinweisBewertung": "Für die Anamnese bei Bradykardie ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – dieser Schritt wird nicht bewertet.",
+      "bewertung": "keine – keine ÄLRD-Vorgabe hinterlegt"
+    },
+    {
+      "phase": "massnahmen",
+      "titel": "Behandlung",
+      "text": "Der Notarzt ist nachgefordert, Eintreffen in etwa zwölf Minuten. Der Mann liegt jetzt auf der Trage.",
+      "frage": "Welche Maßnahmen ergreifst du – mit welcher Dosis und welchem Weg?",
+      "hinweisBewertung": "Lagerung wird nicht bewertet – dafür ist in Wissen RD keine ÄLRD-Vorgabe hinterlegt.",
+      "erwartet": [
+        {
+          "id": "iv",
+          "art": "pflicht",
+          "text": "IV-Zugang",
+          "begriffe": [
+            "zugang",
+            "iv",
+            "venenzugang",
+            "viggo",
+            "braunuele",
+            "braunüle",
+            "pvk"
+          ],
+          "quelle": {
+            "eintrag": "applikation",
+            "abschnitt": "Indikation"
+          },
+          "erklaerung": "Zwingende Notwendigkeit einer Medikamentengabe unter den Voraussetzungen von § 2a."
+        },
+        {
+          "id": "atropin",
+          "art": "pflicht",
+          "text": "Atropin 0,5 mg i.v.",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "atropin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Erwachsene: initial 0,5 mg i.v. (i.o.); ggf. Wiederholung alle 3–5 Minuten bis maximal 3 mg.",
+          "begriffsgruppen": [
+            [
+              "atropin"
+            ],
+            [
+              "0 5",
+              "0,5",
+              "halbes",
+              "iv",
+              "i v",
+              "intraven"
+            ]
+          ]
+        },
+        {
+          "id": "f-1mg",
+          "art": "fehler",
+          "text": "Atropin-Einzeldosis 1 mg",
+          "begriffe": [
+            "1 mg"
+          ],
+          "quelle": {
+            "eintrag": "atropin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Nach § 2a initial 0,5 mg, Wiederholung alle 3–5 Minuten.",
+          "nachfrage": "Hast du 1 mg Atropin auf einmal gegeben?"
+        },
+        {
+          "id": "f-adrenalin",
+          "art": "fehler",
+          "text": "Adrenalin bei Bradykardie",
+          "begriffe": [
+            "adrenalin",
+            "epinephrin",
+            "suprarenin"
+          ],
+          "quelle": {
+            "eintrag": "epinephrin",
+            "abschnitt": "Indikation nach § 2a NotSanG"
+          },
+          "erklaerung": "Adrenalin ist nach § 2a nur für Kreislaufstillstand, anaphylaktischen Schock und (inhalativ) obere Atemwegsschwellung vorgesehen.",
+          "nachfrage": "Hast du Adrenalin gegeben?"
+        }
+      ]
+    },
+    {
+      "phase": "verlauf",
+      "titel": "Vier Minuten später",
+      "text": "Vier Minuten nach der Atropin-Gabe: HF 40/min, RR 84/52 mmHg, weiter kaltschweißig und schwindelig.",
+      "frage": "Wie geht es weiter?",
+      "erwartet": [
+        {
+          "id": "repetition",
+          "art": "pflicht",
+          "text": "Repetition: erneut Atropin 0,5 mg i.v. (alle 3–5 Minuten, max. 3 mg)",
+          "begriffe": [
+            "repetition",
+            "erneut",
+            "nochmal",
+            "zweite",
+            "wiederhol",
+            "weitere",
+            "noch eine",
+            "noch einmal",
+            "nochmals",
+            "zweite gabe",
+            "wiederhole"
+          ],
+          "quelle": {
+            "eintrag": "atropin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Ggf. Wiederholung alle 3–5 Minuten bis maximal 3 mg."
+        },
+        {
+          "id": "maximal",
+          "art": "plus",
+          "text": "Höchstdosis 3 mg im Blick",
+          "begriffe": [
+            "3 mg",
+            "maximal",
+            "hoechstdosis",
+            "höchstdosis",
+            "max"
+          ],
+          "quelle": {
+            "eintrag": "atropin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Bis maximal 3 mg."
+        }
+      ],
+      "aufloesung": "Nach der zweiten Gabe steigt die Frequenz auf 58/min, RR 105/65 mmHg, der Schwindel lässt nach. Der Notarzt trifft ein."
+    },
+    {
+      "phase": "uebergabe",
+      "titel": "Übergabe an den Notarzt",
+      "text": "Der Notarzt kommt dazu.",
+      "frage": "Übergib den Patienten.",
+      "hinweisBewertung": "Für ein Übergabeschema ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – bewertet werden nur die Inhalte.",
+      "erwartet": [
+        {
+          "id": "ue-atropin",
+          "art": "pflicht",
+          "text": "Zweimal Atropin 0,5 mg i.v. (1 mg gesamt) mit Uhrzeiten",
+          "begriffe": [
+            "atropin",
+            "zweimal",
+            "2x",
+            "1 mg",
+            "gesamt"
+          ],
+          "quelle": {
+            "eintrag": "atropin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Gesamtdosis zählt wegen der Höchstdosis von 3 mg."
+        },
+        {
+          "id": "ue-verlauf",
+          "art": "pflicht",
+          "text": "Verlauf: HF 36 → 58/min, RR 80/50 → 105/65 mmHg",
+          "begriffe": [
+            "36",
+            "58",
+            "80",
+            "105"
+          ],
+          "quelle": {
+            "eintrag": "atropin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Wirkung der Gaben."
+        },
+        {
+          "id": "ue-synkope",
+          "art": "plus",
+          "text": "Synkope an der Kasse, seit dem Morgen Schwindel",
+          "begriffe": [
+            "synkope",
+            "kollaps",
+            "zusammengebrochen",
+            "schwindel",
+            "bewusstlos"
+          ],
+          "quelle": {
+            "eintrag": "bradykardie",
+            "abschnitt": "Typische Symptome (nicht ÄLRD Bayern)"
+          },
+          "erklaerung": "Einordnung aus Fachleitlinien (nicht ÄLRD Bayern)."
+        }
+      ]
+    }
+  ],
+  "lernpunkte": [
+    {
+      "text": "Atropin nach § 2a: initial 0,5 mg i.v., Wiederholung alle 3–5 Minuten bis maximal 3 mg.",
+      "eintrag": "atropin"
+    },
+    {
+      "text": "Lebensbedrohliche Bradykardie ist ein kritisches C-Problem → Notarzt nachfordern, Atropin trotzdem selbst geben.",
+      "eintrag": "xabcde"
+    },
+    {
+      "text": "Adrenalin ist in der § 2a-Liste nicht für die Bradykardie vorgesehen.",
+      "eintrag": "epinephrin"
+    }
+  ],
+  "einordnung": "Rechtsgrundlage: § 2a NotSanG (Atropin nach Medikamentenliste) mit Notarzt-Nachforderung. Der transthorakale Schrittmacher ist in Wissen RD als Checkliste hinterlegt, konnte aber nicht gegen das Original geprüft werden – deshalb spielt dieser Fall so, dass Atropin wirkt.",
+  "quellenTitel": {
+    "applikation": "Applikationstechniken für Medikamente und Infusionen",
+    "atropin": "Atropinsulfat",
+    "bradykardie": "Lebensbedrohliche Bradykardie",
+    "epinephrin": "Epinephrin (Adrenalin)",
+    "xabcde": "Ersteinschätzung und initiale Beurteilung xABCDE"
+  },
+  "pruefung": {
+    "freigabe": "Claude, 30.11.2026 – mehrstufig geprüft (docs/PRUEFPROZESS.md)",
+    "stufen": [
+      "1 Grundlage: nur Wissen-RD-Einträge mit ÄLRD-Quelle; jede bewertete Erwartung mit Eintrag und Abschnitt",
+      "2 Automatische Quellenprüfung (daten/pruefe_fall.py): Einträge, Abschnitte und Stände vorhanden",
+      "3 Abgleich mit den ÄLRD-Originaldokumenten: Dosierungen, Grenzwerte, Abläufe",
+      "4 Gegenprüfung als Prüfer: HF 36 mit schmalen QRS und P-Wellen (Sinusbradykardie) – Ansprechen auf Atropin plausibel; RR 80/50 und Synkope → lebensbedrohlich, kritisches C-Problem → Notarzt; Atropin 0,5 mg, Wiederholung nach 4 Minuten (Fenster 3–5 Minuten), Gesamtdosis 1 mg < 3 mg. Schrittmacher bewusst nicht einbezogen: Die Checkliste (Stand 25.07.2024) war im Original nicht abrufbar.",
+      "5 Spieltest: Musterlösung erreicht 100 %, typische Fehler werden erkannt; freie Formulierungen gegengeprüft (daten/spieltests/)"
+    ],
+    "originale": [
+      "ÄLRD Bayern: Medikamente zur Anwendung nach § 2a NotSanG, Version 1.5, Stand 22.10.2025, gültig bis 31.10.2027 (aelrd-bayern.de)"
+    ],
+    "korrekturen": [
+      "Schrittmacher-Pfad entfernt, weil die Checkliste nicht gegen das Original geprüft werden konnte; der Fall endet mit wirksamem Atropin."
+    ]
+  }
+}

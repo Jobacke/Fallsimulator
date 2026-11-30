@@ -1,6 +1,6 @@
 # Prüfansicht krampf-001 – „Großraumbüro, dritter Stock“
 
-Status: **geprueft** · Revision 1 · Rolle notsan · Schwierigkeit mittel
+Status: **geprueft** · Revision 2 · Rolle notsan · Schwierigkeit mittel
 
 > Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.
 
@@ -160,6 +160,7 @@ Der Notarzt kniet sich zu euch.
 **Korrekturen in der Prüfung:**
 
 - Übergabe-Punkt „Krampfdauer“ von Pflicht auf Plus gesetzt – die Dauer-Definition stammt aus Fachleitlinien, nicht vom ÄLRD Bayern.
+- Rev. 2 (v1.0): Begriffsliste Repetition um „noch eine/noch einmal/nochmals/zweite Gabe“ ergänzt; Spieltest erneut bestanden.
 
 ## Einordnung
 
