@@ -1,17 +1,18 @@
-/* Fallsimulator – Design „Anthrazit & Saphir“ (passend zum Icon Blaulicht) */
+/* Fallsimulator – Design „Anthrazit, Rubin & Gold“ (passend zum Icon Einsatzprotokoll) */
 
 :root {
-  --akzent: #1f7ae0; --akzent-dunkel: #0f56a8; --akzent-weich: #e3efff;
-  --gruen: #1f9d63; --gelb: #c98f25; --rot: #c2405a;
-  --bg: #f3f4f6; --karte: #ffffff; --text: #1a1f29; --leise: #737b8a; --linie: #e3e6eb;
-  --schatten: 0 1px 2px rgba(15, 25, 45, .06), 0 6px 18px rgba(15, 25, 45, .07);
-  --kopf: linear-gradient(115deg, #1b1d20 0%, #2a2f38 55%, #16202e 100%);
+  --akzent: #d0204e; --akzent-dunkel: #a3123a; --akzent-weich: #fde8ee;
+  --gold: #b8860b; --gold-hell: #ffcf3d; --gruen: #1f9d63; --gelb: #b97d10; --rot: #c0392b;
+  --bg: #f3f3f5; --karte: #ffffff; --text: #1b1d22; --leise: #757a85; --linie: #e4e5e9;
+  --schatten: 0 1px 2px rgba(20, 20, 30, .06), 0 6px 18px rgba(20, 20, 30, .07);
+  --kopf: linear-gradient(115deg, #2a2d31 0%, #1b1d20 55%, #33373c 100%);
+  --knopf: linear-gradient(180deg, #ff4a70 0%, #d0204e 55%, #a8002c 100%);
 }
 @media (prefers-color-scheme: dark) {   /* Nachtdienst */
   :root {
-    --bg: #101317; --karte: #1a1e25; --text: #eef1f5; --leise: #a0a8b6; --linie: #2a303a;
-    --akzent: #4ea3ff; --akzent-dunkel: #8cc4ff; --akzent-weich: rgba(78, 163, 255, .15);
-    --gruen: #3ccf8e; --gelb: #e7b04a; --rot: #f07a8f;
+    --bg: #111215; --karte: #1c1e23; --text: #eff0f3; --leise: #a3a7b1; --linie: #2b2e35;
+    --akzent: #ff4a70; --akzent-dunkel: #ff9aae; --akzent-weich: rgba(255, 74, 112, .14);
+    --gold: #ffcf3d; --gruen: #3ccf8e; --gelb: #e7b04a; --rot: #ff6b5e;
     --schatten: 0 1px 2px rgba(0, 0, 0, .35);
   }
 }
@@ -30,7 +31,7 @@ a { color: inherit; }
   position: sticky; top: 0; z-index: 10; background: var(--kopf); color: #fff;
   padding: calc(env(safe-area-inset-top) + 8px) 12px 9px;
   box-shadow: 0 4px 18px rgba(10, 20, 40, .35);
-  border-bottom: 2px solid rgba(78, 163, 255, .55);
+  border-bottom: 2px solid rgba(255, 207, 61, .55);
 }
 .kopf-zeile { display: flex; align-items: center; gap: 8px; max-width: 760px; margin: 0 auto; }
 .logo { margin-right: auto; display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 1.02rem; }
@@ -47,11 +48,11 @@ h3 { margin: 1.4em 0 .5em; font-size: .72rem; font-weight: 700; color: var(--lei
 .leise { color: var(--leise); }
 .klein { font-size: .86rem; }
 .mitte { text-align: center; margin-top: 3em; }
-.ueber { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--akzent); margin-bottom: 2px; }
+.ueber { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--gold); margin-bottom: 2px; }
 
 /* ---------- Karten ---------- */
 .karte { background: var(--karte); border: 1px solid var(--linie); border-radius: 16px; padding: 16px; box-shadow: var(--schatten); margin-bottom: 12px; }
-.held { border-top: 3px solid var(--akzent); }
+.held { border-top: 3px solid var(--gold-hell); }
 .liste { display: grid; gap: 8px; }
 .karte.zeile { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-decoration: none; margin: 0; }
 .rechts { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
@@ -70,7 +71,8 @@ button, .primaer, .sekundaer, .gefahr {
   -webkit-tap-highlight-color: transparent;
 }
 button:active { transform: scale(.97); }
-.primaer { background: var(--akzent); color: #fff; }
+.primaer { background: var(--knopf); color: #fff; box-shadow: 0 2px 8px rgba(208, 32, 78, .25); }
+button:disabled { opacity: .45; cursor: default; transform: none; }
 .sekundaer { background: var(--akzent-weich); color: var(--akzent-dunkel); }
 .gefahr { background: rgba(194,64,90,.12); color: var(--rot); }
 .breit { display: block; width: 100%; margin-top: 10px; }
@@ -144,3 +146,40 @@ input:focus, textarea:focus { border-color: var(--akzent); box-shadow: 0 0 0 3px
 .toast.sichtbar { opacity: 1; transform: translateX(-50%); }
 .toast.fehler { background: var(--rot); }
 .login { max-width: 420px; margin: 2em auto; }
+
+/* ---------- v0.2/0.3: Bewertung, Kennzahlen, Verlauf ---------- */
+.chip.rubin { background: var(--akzent-weich); color: var(--akzent); border-color: transparent; }
+.rubin-text { color: var(--akzent); font-weight: 600; }
+.gruen-text { color: var(--gruen); font-weight: 600; }
+.erledigt { color: var(--gruen); font-weight: 700; margin: 4px 0 0; }
+.kennzahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 6px; }
+.kz { background: var(--karte); border: 1px solid var(--linie); border-radius: 14px; padding: 10px; text-align: center; text-decoration: none; box-shadow: var(--schatten); }
+.kz strong { display: block; font-size: 1.25rem; }
+.kz span { font-size: .72rem; color: var(--leise); text-transform: uppercase; letter-spacing: .06em; }
+.aufl-kopf { display: flex; justify-content: space-between; align-items: baseline; }
+.punkte { font-weight: 750; color: var(--akzent); }
+.soll-kopf { display: flex; justify-content: space-between; gap: 8px; }
+.zustand { font-size: .78rem; font-weight: 650; }
+.z-erkannt .zustand, .z-ok .zustand { color: var(--gruen); }
+.z-selbst .zustand { color: var(--gelb); }
+.z-fehlt .zustand, .z-fehler .zustand { color: var(--rot); }
+.z-nachfrage .zustand { color: var(--akzent); }
+.z-nein { opacity: .75; }
+button.mini { padding: 5px 12px; font-size: .82rem; margin-top: 8px; border-radius: 99px; background: var(--bg); color: var(--text); border: 1px solid var(--linie); }
+button.mini.an { background: var(--gruen); border-color: var(--gruen); color: #fff; }
+button.mini.an.rot { background: var(--rot); border-color: var(--rot); }
+.nachfrage { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: var(--akzent-weich); }
+.nachfrage span { flex: 1 1 100%; font-weight: 600; font-size: .88rem; }
+.nachfrage button.mini { margin-top: 0; }
+.merk { font-size: .86rem; padding: 3px 0; }
+.ring {
+  --p: 0; width: 132px; height: 132px; margin: 10px auto 6px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--akzent) calc(var(--p) * 1%), var(--linie) 0);
+}
+.ring span { width: 104px; height: 104px; border-radius: 50%; background: var(--karte); display: grid; place-items: center; font-size: 1.6rem; font-weight: 800; }
+.mitte-text { text-align: center; margin: 4px 0; }
+.knopf-link { text-align: center; text-decoration: none; }
+label.schalter { display: flex; align-items: center; gap: 10px; margin: 0; }
+label.schalter input { width: 20px; height: 20px; margin: 0; accent-color: var(--akzent); }
+.knopfreihe { display: flex; flex-wrap: wrap; gap: 8px; }
+.punkte .plus { color: var(--gold); font-weight: 650; font-size: .85rem; }

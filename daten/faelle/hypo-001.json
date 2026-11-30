@@ -1,6 +1,7 @@
 {
   "id": "hypo-001",
   "titel": "Der Nachbar auf dem Sofa",
+  "thema": "Hypoglykämie",
   "leitbild": "hypoglykaemie",
   "rolle": "notsan",
   "schwierigkeit": "mittel",
@@ -587,7 +588,8 @@
             "eintrag": "thiamin",
             "abschnitt": "Dosierung / Hinweise (§ 2a)"
           },
-          "erklaerung": "Thiamin-Gabe vor i.v./i.o.-Hypoglykämie-Ausgleich."
+          "erklaerung": "Thiamin-Gabe vor i.v./i.o.-Hypoglykämie-Ausgleich.",
+          "betrifft": "thiamin-vor-glukose"
         },
         {
           "id": "f-io",

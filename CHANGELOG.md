@@ -1,5 +1,11 @@
 # Änderungsprotokoll Fallsimulator
 
+## v0.3.0 (Build 4) – 2026-11-30
+- Verlauf und Wiederholung (2 · 7 · 21 · 60 Tage), Auswahl „Fall des Tages“ (fällige Wiederholung zuerst), Kennzahlen und häufigste Lücken; zwei neue Fälle als Entwurf: „Glatteis vor der Bäckerei“ (2c traumatischer Schmerz) und „Wespe auf der Gartenparty“ (Anaphylaxie)
+
+## v0.2.0 (Build 3) – 2026-11-30
+- Bewertung: Abgleich je Schritt mit Punkten, Fehler-Nachfrage statt automatischem Abzug, „Hatte ich“ zum Selbstabhaken, Auswertung mit Gefehlt/Fehler-Liste; Farben an das Icon angepasst (Anthrazit, Rubin, Gold)
+
 ## v0.1.1 (Build 2) – 2026-11-30
 - Neues App-Icon „Einsatzprotokoll“ im Stil der App-Familie (Chrom-Klemmbrett, Gold-Klemme, Neon-Rubin-Puls)
 

@@ -1,11 +1,11 @@
 // Service Worker – Cache-Name enthält die Version, damit jede neue Version sauber übernommen wird.
 // Die Zeile CACHE wird von version-erhoehen.sh automatisch angepasst.
-const CACHE = "fallsimulator-0.1.1-b2";
+const CACHE = "fallsimulator-0.3.0-b4";
 const SHELL = [
   "./", "index.html", "css/style.css", "manifest.webmanifest",
   "js/version.js", "js/app.js", "js/text.js", "js/firebase-config.js",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
-  "daten/faelle/index.json", "daten/faelle/hypo-001.json"
+  "daten/faelle/index.json", "daten/faelle/hypo-001.json", "daten/faelle/trauma-001.json", "daten/faelle/ana-001.json"
 ];
 const SDK = ["firebase-app.js", "firebase-auth.js"]
   .map(f => "https://www.gstatic.com/firebasejs/10.12.4/" + f);

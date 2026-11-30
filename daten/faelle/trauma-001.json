@@ -1,0 +1,804 @@
+{
+  "id": "trauma-001",
+  "titel": "Glatteis vor der Bäckerei",
+  "thema": "Traumatischer Schmerz",
+  "leitbild": "2c-trauma-schmerz",
+  "rolle": "notsan",
+  "schwierigkeit": "mittel",
+  "grundlage": "aelrd",
+  "status": "entwurf",
+  "revision": 1,
+  "geprueftAm": null,
+  "hinweis": "Patientin, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist.",
+  "grundlagen": [
+    {
+      "eintrag": "2c-trauma-schmerz",
+      "stand": "2025-11"
+    },
+    {
+      "eintrag": "piritramid",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "reposition",
+      "stand": "2024-07"
+    },
+    {
+      "eintrag": "xabcde",
+      "stand": "2024-07"
+    },
+    {
+      "eintrag": "delegation-2c",
+      "stand": "2022-05"
+    }
+  ],
+  "schritte": [
+    {
+      "phase": "meldebild",
+      "titel": "Alarmierung",
+      "text": "Mittwoch, 07:15 Uhr. Die ILS alarmiert euch: weiblich, ca. 45 Jahre, auf dem Gehweg gestürzt, Fuß verletzt, starke Schmerzen. Draußen −3 °C, die Gehwege sind spiegelglatt.",
+      "frage": "Woran denkst du auf der Anfahrt?",
+      "erwartet": [],
+      "bewertung": "keine – Einstimmung"
+    },
+    {
+      "phase": "ersteindruck",
+      "titel": "Am Gehweg",
+      "text": "Die Frau sitzt vor einer Bäckerei auf dem vereisten Gehweg, hält ihr rechtes Sprunggelenk und stöhnt. Sie ist wach und spricht in ganzen Sätzen. Ein Passant hat sie gestützt: Sie sei ausgerutscht und mit dem Fuß umgeknickt, den Kopf habe sie nicht angeschlagen. Keine Blutung zu sehen.",
+      "frage": "Beschreibe deine Ersteinschätzung. Was erhebst du?",
+      "werte": [
+        {
+          "name": "Atemweg",
+          "begriffe": [
+            "atemweg",
+            "airway",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "frei"
+        },
+        {
+          "name": "Atmung",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "AF 18/min, unauffällig"
+        },
+        {
+          "name": "SpO2",
+          "begriffe": [
+            "spo2",
+            "saettigung",
+            "sättigung",
+            "pulsoxy"
+          ],
+          "wert": "98 %"
+        },
+        {
+          "name": "Puls/HF",
+          "begriffe": [
+            "puls",
+            "hf",
+            "herzfrequenz",
+            "kreislauf",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "96/min, regelmäßig, kräftig"
+        },
+        {
+          "name": "Blutdruck",
+          "begriffe": [
+            "rr",
+            "blutdruck"
+          ],
+          "wert": "145/85 mmHg"
+        },
+        {
+          "name": "EKG",
+          "begriffe": [
+            "ekg",
+            "monitor"
+          ],
+          "wert": "Sinusrhythmus"
+        },
+        {
+          "name": "Bewusstsein",
+          "begriffe": [
+            "bewusstsein",
+            "gcs",
+            "neurologie",
+            "orientierung",
+            "orientiert",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "wach, orientiert, GCS 15"
+        },
+        {
+          "name": "Schmerz (NRS)",
+          "begriffe": [
+            "nrs",
+            "schmerzskala",
+            "schmerzstaerke",
+            "schmerzstärke",
+            "schmerz",
+            "schmerzen"
+          ],
+          "wert": "NRS 8 von 10 – „Das ist nicht auszuhalten.“"
+        },
+        {
+          "name": "DMS rechter Fuß",
+          "begriffe": [
+            "dms",
+            "durchblutung",
+            "motorik",
+            "sensibilitaet",
+            "sensibilität",
+            "fusspuls",
+            "fußpuls",
+            "pulse"
+          ],
+          "wert": "Durchblutung, Motorik und Sensibilität intakt, Fußpulse tastbar"
+        },
+        {
+          "name": "Sprunggelenk/Haut",
+          "begriffe": [
+            "sprunggelenk",
+            "fehlstellung",
+            "inspektion",
+            "haut",
+            "schwellung",
+            "bodycheck",
+            "verletzung",
+            "weichteil"
+          ],
+          "wert": "deutliche Schwellung am Außenknöchel, keine Fehlstellung, Haut intakt"
+        },
+        {
+          "name": "Temperatur",
+          "begriffe": [
+            "temperatur",
+            "temp",
+            "koerpertemperatur",
+            "körpertemperatur"
+          ],
+          "wert": "36,2 °C"
+        },
+        {
+          "name": "Blutzucker",
+          "begriffe": [
+            "bz",
+            "blutzucker"
+          ],
+          "wert": "104 mg/dl"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "xabcde",
+          "art": "pflicht",
+          "text": "Strukturierte Ersteinschätzung nach xABCDE",
+          "begriffe": [
+            "xabcde",
+            "abcde",
+            "ersteinschaetzung",
+            "ersteinschätzung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Ersteinschätzung und initiale Beurteilung erfolgen nach xABCDE."
+        },
+        {
+          "id": "nrs",
+          "art": "pflicht",
+          "text": "Schmerzstärke mit NRS erheben",
+          "begriffe": [
+            "nrs",
+            "schmerzskala",
+            "schmerzstaerke",
+            "schmerzstärke",
+            "schmerzintensitaet",
+            "schmerzintensität"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "Schmerzniveau vor und nach Analgesie mit NRS erheben und dokumentieren."
+        },
+        {
+          "id": "dms",
+          "art": "pflicht",
+          "text": "Durchblutung, Motorik und Sensibilität prüfen",
+          "begriffe": [
+            "dms",
+            "durchblutung",
+            "motorik",
+            "sensibilitaet",
+            "sensibilität",
+            "pulse",
+            "fusspuls",
+            "fußpuls"
+          ],
+          "quelle": {
+            "eintrag": "2c-trauma-schmerz",
+            "abschnitt": "Checkbox Ausschlusskriterien"
+          },
+          "erklaerung": "Ein Defizit von Durchblutung, Motorik oder Sensibilität ist Ausschlusskriterium für den 2c-Weg."
+        },
+        {
+          "id": "fehlstellung-haut",
+          "art": "pflicht",
+          "text": "Fehlstellung und Weichteilmantel/Haut beurteilen",
+          "begriffe": [
+            "fehlstellung",
+            "disloziert",
+            "haut",
+            "weichteil",
+            "inspektion",
+            "offen",
+            "geschlossen"
+          ],
+          "quelle": {
+            "eintrag": "2c-trauma-schmerz",
+            "abschnitt": "Checkbox Ausschlusskriterien"
+          },
+          "erklaerung": "Grob dislozierte Fraktur und Beeinträchtigung von Weichteilmantel/Haut sind Ausschlusskriterien."
+        },
+        {
+          "id": "temperatur",
+          "art": "plus",
+          "text": "Körpertemperatur messen",
+          "begriffe": [
+            "temperatur",
+            "temp",
+            "koerpertemperatur",
+            "körpertemperatur"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Monitoring"
+          },
+          "erklaerung": "Bei 2c-Maßnahmen Körpertemperatur mindestens einmal erheben."
+        }
+      ]
+    },
+    {
+      "phase": "vitalwerte",
+      "titel": "Einschätzung",
+      "text": "Du hast deine Befunde. Die Patientin hält das Bein still und bittet um etwas gegen die Schmerzen.",
+      "frage": "Deine Arbeitsdiagnose? Brauchst du einen Notarzt? Welcher Weg ist möglich?",
+      "erwartet": [
+        {
+          "id": "vd",
+          "art": "pflicht",
+          "text": "V. a. Sprunggelenksverletzung/-fraktur nach Umknicktrauma",
+          "begriffe": [
+            "fraktur",
+            "bruch",
+            "distorsion",
+            "sprunggelenk",
+            "verstauchung",
+            "bandverletzung",
+            "verletzung"
+          ],
+          "quelle": {
+            "eintrag": "2c-trauma-schmerz",
+            "abschnitt": "Einstieg"
+          },
+          "erklaerung": "Einstieg in den Algorithmus: akutes Trauma."
+        },
+        {
+          "id": "kein-ausschluss",
+          "art": "pflicht",
+          "text": "Kein xABCDE-Problem, keine Schockraum-A-Indikation, kein Ausschlusskriterium → 2c-Algorithmus, kein Notarzt nötig",
+          "begriffe": [
+            "kein notarzt",
+            "ohne notarzt",
+            "kein na",
+            "2c",
+            "kein ausschluss",
+            "keine ausschluss",
+            "stabil"
+          ],
+          "quelle": {
+            "eintrag": "2c-trauma-schmerz",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Notarzt-Nachforderung nur bei Schwerverletzten, kritischem Patienten, xABCDE-Problem, Schockraum-A-Indikation oder Ausschlusskriterium – hier nichts davon."
+        },
+        {
+          "id": "nicht-tolerabel",
+          "art": "pflicht",
+          "text": "Schmerz nicht tolerabel (NRS 8) → Analgesie nach 2c",
+          "begriffe": [
+            "nicht tolerabel",
+            "nicht auszuhalten",
+            "analgesie",
+            "schmerzmittel",
+            "piritramid",
+            "dipidolor",
+            "schmerztherapie"
+          ],
+          "quelle": {
+            "eintrag": "2c-trauma-schmerz",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Für den Patienten tolerabler Schmerz? Nein → Patientenaufklärung → IV-Zugang + Piritramid."
+        }
+      ]
+    },
+    {
+      "phase": "rueckfragen",
+      "titel": "Rückfragen an die Patientin",
+      "text": "Die Patientin ist ansprechbar und beantwortet deine Fragen.",
+      "frage": "Was musst du vor einer Analgesie wissen?",
+      "hinweisBewertung": "Allergien, Vorerkrankungen und Medikamente sind sinnvoll zu erfragen, sind in den hinterlegten ÄLRD-Vorgaben für diesen Algorithmus aber nicht ausdrücklich gefordert – sie werden nicht bewertet.",
+      "antworten": [
+        {
+          "begriffe": [
+            "gewicht",
+            "wiegen",
+            "kilo",
+            "kg",
+            "schwer"
+          ],
+          "antwort": "„So um die 68 Kilo.“"
+        },
+        {
+          "begriffe": [
+            "schwanger",
+            "schwangerschaft",
+            "periode"
+          ],
+          "antwort": "„Nein, ganz sicher nicht.“"
+        },
+        {
+          "begriffe": [
+            "allergie",
+            "allergien",
+            "vertragen",
+            "unvertraeglich",
+            "unverträglich"
+          ],
+          "antwort": "„Nicht dass ich wüsste.“"
+        },
+        {
+          "begriffe": [
+            "vorerkrankung",
+            "krankheit",
+            "erkrankung",
+            "medikament",
+            "tabletten",
+            "nehmen"
+          ],
+          "antwort": "„Nur Schilddrüsentabletten, sonst nichts.“"
+        },
+        {
+          "begriffe": [
+            "kopf",
+            "bewusstlos",
+            "ohnmaechtig",
+            "ohnmächtig",
+            "schwindel"
+          ],
+          "antwort": "„Nein, Kopf ist nichts passiert. Mir war vorher auch nicht schwindelig, das war nur das Eis.“"
+        },
+        {
+          "begriffe": [
+            "schmerzmittel",
+            "eingenommen",
+            "genommen"
+          ],
+          "antwort": "„Nein, heute noch gar nichts.“"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "gewicht",
+          "art": "pflicht",
+          "text": "Körpergewicht > 50 kg sicherstellen",
+          "begriffe": [
+            "gewicht",
+            "wiegen",
+            "kilo",
+            "kg"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "Piritramid nur bei Erwachsenen/Adoleszenten > 50 kg KG."
+        },
+        {
+          "id": "schwanger",
+          "art": "pflicht",
+          "text": "Schwangerschaft ausschließen",
+          "begriffe": [
+            "schwanger",
+            "schwangerschaft"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "Piritramid in der 2c-Delegation nicht bei Schwangeren."
+        }
+      ]
+    },
+    {
+      "phase": "massnahmen",
+      "titel": "Versorgung",
+      "text": "Ihr habt die Patientin mit zwei Helfern auf die Trage gebracht.",
+      "frage": "Welche Maßnahmen ergreifst du – in welcher Reihenfolge und mit welcher Dosis?",
+      "erwartet": [
+        {
+          "id": "aufklaerung",
+          "art": "pflicht",
+          "text": "Patientenaufklärung über IV-Zugang und Medikament",
+          "begriffe": [
+            "aufklaerung",
+            "aufklärung",
+            "aufklaeren",
+            "aufklären",
+            "einwilligung",
+            "einverstanden"
+          ],
+          "quelle": {
+            "eintrag": "2c-trauma-schmerz",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Patientenaufklärung über IV-Zugang / Medikamente vor der Gabe."
+        },
+        {
+          "id": "basismonitoring",
+          "art": "pflicht",
+          "text": "Basismonitoring vor Behandlungsbeginn: EKG, SpO2, Blutdruck",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Monitoring"
+          },
+          "erklaerung": "Basismonitoring (EKG, SpO2, Blutdruck) vor Behandlungsbeginn. Alle drei müssen genannt sein.",
+          "begriffsgruppen": [
+            [
+              "ekg",
+              "monitor"
+            ],
+            [
+              "spo2",
+              "saettigung",
+              "sättigung",
+              "pulsoxy"
+            ],
+            [
+              "rr",
+              "blutdruck"
+            ]
+          ]
+        },
+        {
+          "id": "iv",
+          "art": "pflicht",
+          "text": "IV-Zugang (max. 2 Versuche)",
+          "begriffe": [
+            "zugang",
+            "iv",
+            "venenzugang",
+            "viggo",
+            "braunuele",
+            "braunüle",
+            "pvk"
+          ],
+          "quelle": {
+            "eintrag": "2c-trauma-schmerz",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "2c: IV-Zugang + Piritramid. IV-Zugang max. 2 Versuche, kein IO-Zugang."
+        },
+        {
+          "id": "piritramid",
+          "art": "pflicht",
+          "text": "Piritramid 7,5 mg in 100 ml NaCl 0,9 % als Kurzinfusion über mindestens 5 Minuten",
+          "begriffe": [
+            "piritramid",
+            "dipidolor"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "7,5 mg intravenös in 100 ml NaCl 0,9 % als Kurzinfusion über mindestens 5 Minuten; keine Repetitionsgabe."
+        },
+        {
+          "id": "liegend",
+          "art": "plus",
+          "text": "Gabe möglichst im Liegen",
+          "begriffe": [
+            "liegend",
+            "liegen",
+            "hinlegen",
+            "trage"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "Gabe möglichst in stabiler liegender Position unter vollständigem Basismonitoring."
+        },
+        {
+          "id": "lagerung",
+          "art": "pflicht",
+          "text": "Achsengerechte Lagerung bei Frakturverdacht",
+          "begriffe": [
+            "lagerung",
+            "lagern",
+            "schiene",
+            "vakuumschiene",
+            "ruhigstell",
+            "achsengerecht",
+            "immobilis",
+            "sam splint"
+          ],
+          "quelle": {
+            "eintrag": "2c-trauma-schmerz",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "2c: bei Frakturverdacht achsengerechte Lagerung → Transport."
+        },
+        {
+          "id": "f-reposition",
+          "art": "fehler",
+          "text": "Reposition ohne Indikation",
+          "begriffe": [
+            "reposition",
+            "reponieren",
+            "reponiert",
+            "einrenken"
+          ],
+          "quelle": {
+            "eintrag": "reposition",
+            "abschnitt": "Indikation"
+          },
+          "erklaerung": "Reposition nur bei fehlstehender Extremität mit Störung von Durchblutung, Motorik und/oder Sensibilität – hier keine Fehlstellung, DMS intakt.",
+          "nachfrage": "Hast du das Sprunggelenk reponiert?"
+        },
+        {
+          "id": "f-anderes-analgetikum",
+          "art": "fehler",
+          "text": "Anderes Analgetikum im 2c-Weg",
+          "begriffe": [
+            "fentanyl",
+            "morphin",
+            "metamizol",
+            "novalgin",
+            "ibuprofen",
+            "paracetamol",
+            "esketamin",
+            "ketamin",
+            "ketanest"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Medikamente"
+          },
+          "erklaerung": "Medikamentengabe in Delegation ist an Präparat und Dosis der Algorithmen gebunden; andere Analgetika sind nicht möglich.",
+          "nachfrage": "Hast du ein anderes Schmerzmittel als Piritramid gegeben?"
+        },
+        {
+          "id": "f-io",
+          "art": "fehler",
+          "text": "i.o.-Zugang nach misslungenem i.v.-Zugang im 2c-Weg",
+          "begriffe": [
+            "io",
+            "intraossaer",
+            "intraossär",
+            "ezio",
+            "bohr"
+          ],
+          "quelle": {
+            "eintrag": "2c-trauma-schmerz",
+            "abschnitt": "Hinweise"
+          },
+          "erklaerung": "IV-Zugang: max. 2 Versuche – kein IO-Zugang.",
+          "nachfrage": "Hast du im Rahmen der 2c-Delegation einen i.o.-Zugang gelegt?"
+        }
+      ]
+    },
+    {
+      "phase": "verlauf",
+      "titel": "Zehn Minuten später",
+      "text": "Die Kurzinfusion ist durchgelaufen. Vitalwerte stabil. Die Patientin verzieht das Gesicht: „Etwas besser, aber das ist immer noch kaum auszuhalten.“",
+      "frage": "Wie geht es weiter?",
+      "erwartet": [
+        {
+          "id": "nrs-nach",
+          "art": "pflicht",
+          "text": "Schmerz nach der Analgesie erneut mit NRS erheben",
+          "begriffe": [
+            "nrs",
+            "schmerzskala",
+            "schmerzstaerke",
+            "schmerzstärke",
+            "erneut erheben",
+            "nachfragen"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "Schmerzniveau vor und nach Analgesie mit NRS erheben und dokumentieren."
+        },
+        {
+          "id": "keine-repetition",
+          "art": "pflicht",
+          "text": "Keine zweite Piritramid-Gabe in der 2c-Delegation",
+          "begriffe": [
+            "keine repetition",
+            "keine zweite",
+            "keine weitere",
+            "nicht nochmal",
+            "nicht erneut",
+            "nicht wiederholen",
+            "keine wiederholung",
+            "keine nachdosierung"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "In der 2c-Delegation keine Repetitionsgabe."
+        },
+        {
+          "id": "na-nach",
+          "art": "pflicht",
+          "text": "Weiterhin nicht tolerabler Schmerz → Notarzt-Nachforderung",
+          "begriffe": [
+            "notarzt",
+            "na",
+            "nef",
+            "nachfordern",
+            "nachalarmieren"
+          ],
+          "quelle": {
+            "eintrag": "2c-trauma-schmerz",
+            "abschnitt": "Ablauf 2c"
+          },
+          "erklaerung": "Danach tolerabler Schmerz? Nein → Notarzt-Nachforderung."
+        },
+        {
+          "id": "f-repetition",
+          "art": "fehler",
+          "text": "Zweite Piritramid-Gabe",
+          "begriffe": [
+            "repetition",
+            "zweite",
+            "nochmal piritramid",
+            "weitere 7",
+            "nachdosier",
+            "erneut piritramid",
+            "piritramid erneut"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "In der 2c-Delegation keine Repetitionsgabe.",
+          "nachfrage": "Hast du ein zweites Mal Piritramid gegeben?"
+        }
+      ],
+      "aufloesung": "Der Notarzt trifft nach acht Minuten ein und übernimmt die weitere Analgesie."
+    },
+    {
+      "phase": "uebergabe",
+      "titel": "Übergabe an den Notarzt",
+      "text": "Die Notärztin steigt zu euch in den RTW.",
+      "frage": "Übergib die Patientin.",
+      "hinweisBewertung": "Für ein Übergabeschema ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – bewertet werden nur die Inhalte. Grundlage ist die Mindestdokumentation bei 2c-Maßnahmen.",
+      "erwartet": [
+        {
+          "id": "ue-mechanismus",
+          "art": "pflicht",
+          "text": "Unfallmechanismus und Befund: Umknicktrauma, Schwellung, keine Fehlstellung, DMS intakt",
+          "begriffe": [
+            "umgeknickt",
+            "glatteis",
+            "ausgerutscht",
+            "gestuerzt",
+            "gestürzt",
+            "dms",
+            "fehlstellung",
+            "schwellung",
+            "sprunggelenk"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Klinisches Zustandsbild zu allen im Algorithmus abgefragten Aspekten."
+        },
+        {
+          "id": "ue-piritramid",
+          "art": "pflicht",
+          "text": "Piritramid 7,5 mg als Kurzinfusion (mit Uhrzeit)",
+          "begriffe": [
+            "piritramid",
+            "dipidolor",
+            "7 5"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Maßnahme, Medikament mit Dosis, Überwachung."
+        },
+        {
+          "id": "ue-nrs",
+          "art": "pflicht",
+          "text": "Schmerzverlauf: NRS 8 vorher, weiter kaum auszuhalten nachher",
+          "begriffe": [
+            "nrs",
+            "8",
+            "schmerz"
+          ],
+          "quelle": {
+            "eintrag": "piritramid",
+            "abschnitt": "2c-Delegation (Algorithmen Traumatisch bedingter Schmerz / Akuter Abdominalschmerz)"
+          },
+          "erklaerung": "Schmerzniveau vor und nach Analgesie mit NRS dokumentieren."
+        },
+        {
+          "id": "ue-2c",
+          "art": "plus",
+          "text": "Als 2c-Behandlung gekennzeichnet (Protokoll)",
+          "begriffe": [
+            "2c",
+            "delegation"
+          ],
+          "quelle": {
+            "eintrag": "delegation-2c",
+            "abschnitt": "Dokumentation (mindestens)"
+          },
+          "erklaerung": "Kennzeichnung als „2c-Behandlung“ im elektronischen Einsatzprotokoll."
+        }
+      ]
+    }
+  ],
+  "lernpunkte": [
+    {
+      "text": "Vor dem 2c-Weg die Ausschlusskriterien prüfen: grob dislozierte Fraktur, DMS-Defizit, Weichteil-/Hautschaden, Beckenverletzung, große Verbrennung, Inhalationstrauma, lange Rettungszeit.",
+      "eintrag": "2c-trauma-schmerz"
+    },
+    {
+      "text": "Piritramid in 2c: nur > 50 kg, nicht in der Schwangerschaft – also Gewicht und Schwangerschaft immer erfragen.",
+      "eintrag": "piritramid"
+    },
+    {
+      "text": "Piritramid 7,5 mg in 100 ml NaCl 0,9 % als Kurzinfusion über mindestens 5 Minuten, möglichst liegend unter Basismonitoring, NRS vorher und nachher.",
+      "eintrag": "piritramid"
+    },
+    {
+      "text": "Keine Repetition in 2c: Bleibt der Schmerz nicht tolerabel, wird der Notarzt nachgefordert.",
+      "eintrag": "2c-trauma-schmerz"
+    },
+    {
+      "text": "Reposition nur bei Fehlstellung mit gestörter Durchblutung, Motorik oder Sensibilität.",
+      "eintrag": "reposition"
+    }
+  ],
+  "einordnung": "Rechtsgrundlage in diesem Fall: 2c-Delegation (kein xABCDE-Problem, kein Ausschlusskriterium). Eine zweite Analgetika-Gabe ist in der Delegation nicht vorgesehen – die weitere Analgesie übernimmt der Notarzt. Maßnahmen nach § 2a NotSanG kämen nach dem Algorithmus nur in Betracht, wenn eine Wartezeit auf den Notarzt medizinisch nicht vertretbar ist.",
+  "quellenTitel": {
+    "2c-trauma-schmerz": "Traumatisch bedingter Schmerz: Delegation von IV-Zugang, Infusion, IV-Analgesie BtM und achsengerechter Lagerung",
+    "delegation-2c": "2c-Delegation – Grundsätze",
+    "piritramid": "Piritramid",
+    "reposition": "Reposition in achsengerechte Lage",
+    "xabcde": "Ersteinschätzung und initiale Beurteilung xABCDE"
+  }
+}

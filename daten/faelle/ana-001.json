@@ -1,0 +1,477 @@
+{
+  "id": "ana-001",
+  "titel": "Wespe auf der Gartenparty",
+  "thema": "Anaphylaxie",
+  "leitbild": "anaphylaxie",
+  "rolle": "notsan",
+  "schwierigkeit": "mittel",
+  "grundlage": "aelrd",
+  "status": "entwurf",
+  "revision": 1,
+  "geprueftAm": null,
+  "hinweis": "Patient, Umgebung und Werte sind fiktiv. Bewertet wird nur, was mit einer Quelle aus Wissen RD (ÄLRD Bayern) belegt ist. Für die Anaphylaxie ist dort als ÄLRD-Vorgabe nur Adrenalin i.m. hinterlegt – vieles andere wird deshalb bewusst nicht bewertet.",
+  "grundlagen": [
+    {
+      "eintrag": "anaphylaxie",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "epinephrin",
+      "stand": "2025-10"
+    },
+    {
+      "eintrag": "xabcde",
+      "stand": "2024-07"
+    },
+    {
+      "eintrag": "delegation-2c",
+      "stand": "2022-05"
+    },
+    {
+      "eintrag": "prednisolon",
+      "stand": "2025-04"
+    },
+    {
+      "eintrag": "dimetinden",
+      "stand": "2025-04"
+    }
+  ],
+  "schritte": [
+    {
+      "phase": "meldebild",
+      "titel": "Alarmierung",
+      "text": "Samstag, 16:20 Uhr. Die ILS alarmiert euch zu einem Gartenfest: männlich, ca. 50 Jahre, nach Wespenstich Atemnot und Ausschlag.",
+      "frage": "Woran denkst du auf der Anfahrt?",
+      "erwartet": [],
+      "bewertung": "keine – Einstimmung"
+    },
+    {
+      "phase": "ersteindruck",
+      "titel": "Im Garten",
+      "text": "Der Mann sitzt unruhig auf einem Gartenstuhl, das Gesicht gerötet, an Hals und Armen Quaddeln, die Lippen geschwollen. Er spricht in kurzen Sätzen: „Mir ist so schwindelig.“ Seine Frau sagt, die Wespe habe ihn vor etwa zehn Minuten in den Unterarm gestochen.",
+      "frage": "Beschreibe deine Ersteinschätzung. Was erhebst du?",
+      "werte": [
+        {
+          "name": "Atemweg",
+          "begriffe": [
+            "atemweg",
+            "airway",
+            "stridor",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "frei, Lippen geschwollen, kein Stridor"
+        },
+        {
+          "name": "Atmung",
+          "begriffe": [
+            "atmung",
+            "af",
+            "atemfrequenz",
+            "auskultation",
+            "giemen",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "AF 24/min, kein Giemen"
+        },
+        {
+          "name": "SpO2",
+          "begriffe": [
+            "spo2",
+            "saettigung",
+            "sättigung",
+            "pulsoxy"
+          ],
+          "wert": "95 %"
+        },
+        {
+          "name": "Puls/HF",
+          "begriffe": [
+            "puls",
+            "hf",
+            "herzfrequenz",
+            "kreislauf",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "128/min, flach"
+        },
+        {
+          "name": "Blutdruck",
+          "begriffe": [
+            "rr",
+            "blutdruck"
+          ],
+          "wert": "80/50 mmHg"
+        },
+        {
+          "name": "EKG",
+          "begriffe": [
+            "ekg",
+            "monitor"
+          ],
+          "wert": "Sinustachykardie"
+        },
+        {
+          "name": "Bewusstsein",
+          "begriffe": [
+            "bewusstsein",
+            "gcs",
+            "neurologie",
+            "orientiert",
+            "orientierung",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "wach, unruhig, orientiert"
+        },
+        {
+          "name": "Haut",
+          "begriffe": [
+            "haut",
+            "quaddeln",
+            "exposure",
+            "bodycheck",
+            "entkleiden",
+            "ausschlag",
+            "xabcde",
+            "abcde"
+          ],
+          "wert": "generalisierte Quaddeln, Flush, starker Juckreiz; Einstichstelle am rechten Unterarm"
+        },
+        {
+          "name": "Temperatur",
+          "begriffe": [
+            "temperatur",
+            "temp"
+          ],
+          "wert": "36,8 °C"
+        },
+        {
+          "name": "Blutzucker",
+          "begriffe": [
+            "bz",
+            "blutzucker"
+          ],
+          "wert": "112 mg/dl"
+        }
+      ],
+      "erwartet": [
+        {
+          "id": "xabcde",
+          "art": "pflicht",
+          "text": "Strukturierte Ersteinschätzung nach xABCDE",
+          "begriffe": [
+            "xabcde",
+            "abcde",
+            "ersteinschaetzung",
+            "ersteinschätzung"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Ersteinschätzung und initiale Beurteilung erfolgen nach xABCDE."
+        },
+        {
+          "id": "kreislauf",
+          "art": "pflicht",
+          "text": "Kreislauf beurteilen: Puls und Blutdruck",
+          "begriffe": [
+            "rr",
+            "blutdruck",
+            "puls",
+            "kreislauf",
+            "hf"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "C – Circulation"
+          },
+          "erklaerung": "C – Circulation: Kreislauffunktion?"
+        }
+      ]
+    },
+    {
+      "phase": "vitalwerte",
+      "titel": "Einschätzung",
+      "text": "Blutdruck 80/50, Puls 128. Der Mann wird blasser.",
+      "frage": "Deine Arbeitsdiagnose? Brauchst du einen Notarzt?",
+      "erwartet": [
+        {
+          "id": "vd",
+          "art": "pflicht",
+          "text": "V. a. anaphylaktischen Schock",
+          "begriffe": [
+            "anaphylax",
+            "anaphylaktisch",
+            "allergischer schock",
+            "allergische reaktion",
+            "allergie"
+          ],
+          "quelle": {
+            "eintrag": "epinephrin",
+            "abschnitt": "Indikation nach § 2a NotSanG"
+          },
+          "erklaerung": "Anaphylaktischer Schock ist Indikation für Epinephrin nach § 2a NotSanG. Die typischen Symptome stehen in Wissen RD aus Fachleitlinien (nicht ÄLRD Bayern) – sie dienen nur der Einordnung."
+        },
+        {
+          "id": "na",
+          "art": "pflicht",
+          "text": "Notarzt nachfordern (kritisches C-Problem)",
+          "begriffe": [
+            "notarzt",
+            "na",
+            "nef",
+            "nachfordern",
+            "nachalarmieren"
+          ],
+          "quelle": {
+            "eintrag": "xabcde",
+            "abschnitt": "Grundsatz"
+          },
+          "erklaerung": "Bei jedem x-, A-, B-, C-, D- oder E-Problem: Notarzt alarmiert? Kritische ABCDE-Probleme erfordern grundsätzlich den Notarzt."
+        }
+      ]
+    },
+    {
+      "phase": "rueckfragen",
+      "titel": "Die Ehefrau",
+      "text": "Die Ehefrau steht neben euch.",
+      "frage": "Was willst du von ihr wissen?",
+      "hinweisBewertung": "Für die Anamnese bei Anaphylaxie ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – dieser Schritt wird nicht bewertet.",
+      "antworten": [
+        {
+          "begriffe": [
+            "allergie",
+            "allergisch",
+            "bekannt",
+            "wespe",
+            "insekt",
+            "schon mal"
+          ],
+          "antwort": "„Ja, gegen Wespen. Vor zwei Jahren war es auch schon schlimm.“"
+        },
+        {
+          "begriffe": [
+            "notfallset",
+            "notfall set",
+            "pen",
+            "adrenalinpen",
+            "injektor",
+            "fastjekt",
+            "epipen"
+          ],
+          "antwort": "„Er hat so ein Notfallset, aber das liegt im Auto. Benutzt hat er es nicht.“"
+        },
+        {
+          "begriffe": [
+            "medikament",
+            "tabletten",
+            "nimmt",
+            "vorerkrankung",
+            "krankheit"
+          ],
+          "antwort": "„Blutdrucktabletten, die Namen weiß ich nicht.“"
+        },
+        {
+          "begriffe": [
+            "wann",
+            "zeit",
+            "minuten",
+            "gestochen"
+          ],
+          "antwort": "„Vor zehn Minuten, vielleicht zwölf.“"
+        }
+      ],
+      "erwartet": [],
+      "bewertung": "keine – keine ÄLRD-Vorgabe hinterlegt"
+    },
+    {
+      "phase": "massnahmen",
+      "titel": "Behandlung",
+      "text": "Der Notarzt ist nachgefordert, Eintreffen in etwa zwölf Minuten.",
+      "frage": "Welche Maßnahmen ergreifst du – mit welcher Dosis und welchem Applikationsweg?",
+      "hinweisBewertung": "Lagerung, Sauerstoff, Zugang und Infusion werden hier nicht bewertet: Für die Anaphylaxie ist in Wissen RD nur Adrenalin i.m. als ÄLRD-Vorgabe hinterlegt. Für Dimetinden und Prednisolon enthalten die ÄLRD-Dokumente keine Dosierungsempfehlung (Kompetenzmatrix Kategorie 2).",
+      "erwartet": [
+        {
+          "id": "adrenalin",
+          "art": "pflicht",
+          "text": "Adrenalin (Epinephrin) 0,5 mg i.m.",
+          "begriffe": [],
+          "quelle": {
+            "eintrag": "epinephrin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Anaphylaktischer Schock, Erwachsene: 0,5 mg i.m.; Repetition (i.m.) nach 5 Minuten bei ausbleibender Wirkung.",
+          "begriffsgruppen": [
+            [
+              "adrenalin",
+              "epinephrin",
+              "suprarenin"
+            ],
+            [
+              "0 5",
+              "i m",
+              "im",
+              "intramuskul",
+              "oberschenkel"
+            ]
+          ]
+        },
+        {
+          "id": "f-iv",
+          "art": "fehler",
+          "text": "Adrenalin intravenös statt intramuskulär",
+          "begriffe": [
+            "adrenalin i v",
+            "adrenalin iv",
+            "epinephrin i v",
+            "epinephrin iv",
+            "adrenalin intravenoes",
+            "adrenalin intravenös"
+          ],
+          "quelle": {
+            "eintrag": "epinephrin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Beim anaphylaktischen Schock nach § 2a: 0,5 mg i.m.",
+          "nachfrage": "Hast du das Adrenalin intravenös gegeben?"
+        },
+        {
+          "id": "f-1mg",
+          "art": "fehler",
+          "text": "Falsche Dosis (1 mg bzw. ganze Ampulle)",
+          "begriffe": [
+            "1 mg",
+            "ganze ampulle",
+            "komplette ampulle"
+          ],
+          "quelle": {
+            "eintrag": "epinephrin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Erwachsene: 0,5 mg i.m. – die Ampulle enthält 1 mg / 1 ml.",
+          "nachfrage": "Hast du 1 mg Adrenalin gegeben?"
+        }
+      ]
+    },
+    {
+      "phase": "verlauf",
+      "titel": "Fünf Minuten später",
+      "text": "Fünf Minuten nach der Adrenalingabe: RR 82/52 mmHg, Puls 124/min, die Quaddeln sind unverändert, er wird zunehmend schläfrig. Der Notarzt ist noch etwa sieben Minuten entfernt.",
+      "frage": "Wie geht es weiter?",
+      "erwartet": [
+        {
+          "id": "repetition",
+          "art": "pflicht",
+          "text": "Repetition: erneut 0,5 mg Adrenalin i.m. (ausbleibende Wirkung nach 5 Minuten)",
+          "begriffe": [
+            "repetition",
+            "erneut",
+            "nochmal",
+            "zweite",
+            "wiederhol",
+            "nachspritzen",
+            "weitere 0"
+          ],
+          "quelle": {
+            "eintrag": "epinephrin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Repetition (i.m.) nach 5 Minuten bei ausbleibender Wirkung."
+        }
+      ],
+      "aufloesung": "Nach der zweiten Gabe steigt der Blutdruck auf 105/70 mmHg, er wird wieder wacher. Der Notarzt trifft ein."
+    },
+    {
+      "phase": "uebergabe",
+      "titel": "Übergabe an den Notarzt",
+      "text": "Der Notarzt kniet sich neben den Patienten.",
+      "frage": "Übergib den Patienten.",
+      "hinweisBewertung": "Für ein Übergabeschema ist in Wissen RD keine ÄLRD-Bayern-Vorgabe hinterlegt – bewertet werden nur die Inhalte.",
+      "erwartet": [
+        {
+          "id": "ue-adrenalin",
+          "art": "pflicht",
+          "text": "Zweimal Adrenalin 0,5 mg i.m. mit Uhrzeiten",
+          "begriffe": [
+            "adrenalin",
+            "epinephrin",
+            "zweimal",
+            "2x",
+            "2 mal",
+            "zwei mal"
+          ],
+          "quelle": {
+            "eintrag": "epinephrin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Medikament mit Dosis, Applikationsweg und Zeitpunkt sind für die weitere Behandlung entscheidend."
+        },
+        {
+          "id": "ue-verlauf",
+          "art": "pflicht",
+          "text": "Verlauf: RR 80/50 → nach zweiter Gabe 105/70, wacher",
+          "begriffe": [
+            "80",
+            "105",
+            "besser",
+            "gebessert",
+            "angestiegen",
+            "wacher"
+          ],
+          "quelle": {
+            "eintrag": "epinephrin",
+            "abschnitt": "Dosierung / Hinweise (§ 2a)"
+          },
+          "erklaerung": "Die Wirkung der Gaben begründet, ob weiter repetiert werden muss."
+        },
+        {
+          "id": "ue-ausloeser",
+          "art": "plus",
+          "text": "Auslöser Wespenstich, bekannte Wespenallergie",
+          "begriffe": [
+            "wespe",
+            "stich",
+            "allergie",
+            "allergisch"
+          ],
+          "quelle": {
+            "eintrag": "anaphylaxie",
+            "abschnitt": "Typische Symptome (nicht ÄLRD Bayern)"
+          },
+          "erklaerung": "Einordnung aus Fachleitlinien (nicht ÄLRD Bayern)."
+        }
+      ]
+    }
+  ],
+  "lernpunkte": [
+    {
+      "text": "Anaphylaktischer Schock, Erwachsene: Adrenalin 0,5 mg i.m. – nicht i.v., nicht die ganze 1-mg-Ampulle.",
+      "eintrag": "epinephrin"
+    },
+    {
+      "text": "Ausbleibende Wirkung nach 5 Minuten → Repetition 0,5 mg i.m.",
+      "eintrag": "epinephrin"
+    },
+    {
+      "text": "Kritisches C-Problem → Notarzt nachfordern; Adrenalin trotzdem sofort selbst geben (§ 2a).",
+      "eintrag": "xabcde"
+    },
+    {
+      "text": "Dimetinden und Prednisolon: in den ÄLRD-Dokumenten keine Dosierungsempfehlung (Kompetenzmatrix Kategorie 2).",
+      "eintrag": "anaphylaxie"
+    }
+  ],
+  "einordnung": "Rechtsgrundlage: § 2a NotSanG – Adrenalin i.m. beim anaphylaktischen Schock ist eine Maßnahme nach der Medikamentenliste zu § 2a. Wegen des kritischen C-Problems gehört der Notarzt dazu. Weitere Therapie (Volumen, Dimetinden, Prednisolon) ist in den hinterlegten ÄLRD-Dokumenten für die Anaphylaxie nicht beschrieben und wird deshalb nicht bewertet.",
+  "quellenTitel": {
+    "anaphylaxie": "Anaphylaktischer Schock",
+    "delegation-2c": "2c-Delegation – Grundsätze",
+    "dimetinden": "Dimetinden",
+    "epinephrin": "Epinephrin (Adrenalin)",
+    "prednisolon": "Prednisolon",
+    "xabcde": "Ersteinschätzung und initiale Beurteilung xABCDE"
+  }
+}

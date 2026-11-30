@@ -1,20 +1,22 @@
-// Fallsimulator – Hauptlogik (v0.1: Fall spielbar, Auflösung je Schritt, noch ohne Punktebewertung)
+// Fallsimulator – Hauptlogik
+// v0.2: Bewertung je Schritt (Abgleich, Fehler-Nachfrage, „Hatte ich“, Punkte)
+// v0.3: Verlauf, Wiederholung (2 · 7 · 21 · 60 Tage), Auswahl „Fall des Tages“ – vorerst auf dem Gerät gespeichert
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail,
   setPersistence, browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { trifft, esc } from "./text.js";
+import { trifft, erfuellt, erstePosition, esc, heute, plusTage } from "./text.js";
 
 const WISSEN = "https://wissen.vjbackhaus.de/#/e/";
 const PHASEN = {
   meldebild: "Meldebild", ersteindruck: "Ersteindruck", vitalwerte: "Einschätzung",
   rueckfragen: "Rückfragen", massnahmen: "Maßnahmen", verlauf: "Verlauf", uebergabe: "Übergabe"
 };
-const ART = {
-  pflicht: ["✅", "Pflicht"], vertretbar: ["⚖️", "Vertretbar"], plus: ["➕", "Plus"], fehler: ["❌", "Typischer Fehler"]
-};
+const ART = { pflicht: "Pflicht", vertretbar: "Vertretbar", plus: "Plus", fehler: "Typischer Fehler" };
+const PUNKTE = { pflicht: 2, vertretbar: 2, plus: 1, fehler: -2 };
+const INTERVALLE = [2, 7, 21, 60];   // Tage bis zur Wiederholung je Stufe
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -30,12 +32,19 @@ function hinweis(text, fehler = false) {
   clearTimeout(hinweis._t);
   hinweis._t = setTimeout(() => (t.className = "toast"), 3500);
 }
+const datumKurz = d => new Date(d + "T12:00:00").toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
 
 $("#version").textContent = `Version ${self.APP_VERSION} (Build ${self.APP_BUILD})`;
 
+// ---------------- Lokaler Speicher ----------------
+const lies = (k, standard) => { try { return JSON.parse(localStorage.getItem(k)) ?? standard; } catch { return standard; } };
+const schreib = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* egal */ } };
+const verlauf = () => lies("sim-verlauf", []);
+const wdh = () => lies("sim-wdh", {});
+const entwuerfeErlaubt = () => localStorage.getItem("sim-entwuerfe") !== "aus";
+
 // ---------------- Anmeldung ----------------
-// Wie bei Wissen RD: Standard ist Direktstart. In v0.1 liegen die Fälle in der App selbst,
-// das Konto wird erst für Verlauf und Wiederholung (v0.3) gebraucht.
+// Standard ist Direktstart (wie Wissen RD). Das Konto wird für den Abgleich zwischen Geräten gebraucht (folgt).
 const lokal = { email: "", displayName: "Johannes", localMode: true };
 const passwortSchutzAn = () => localStorage.getItem("sim-passwort-schutz") === "an";
 
@@ -102,14 +111,43 @@ async function ladeFaelle() {
   }
 }
 
-// ---------------- Spielstand (lokal) ----------------
-const leererLauf = () => ({ schritt: 0, antworten: {}, erhoben: {}, gefragt: {}, aufgeloest: {}, start: new Date().toISOString() });
-function lauf(id) {
-  try { return JSON.parse(localStorage.getItem("sim-lauf-" + id)) || null; } catch { return null; }
+// ---------------- Spielstand je Fall ----------------
+const leererLauf = () => ({
+  schritt: 0, antworten: {}, eingaben: {}, erhoben: {}, gefragt: {}, aufgeloest: {},
+  treffer: {}, selbst: {}, fehlerAntwort: {}, start: new Date().toISOString()
+});
+const lauf = id => lies("sim-lauf-" + id, null);
+const speichere = (id, l) => schreib("sim-lauf-" + id, l);
+
+// ---------------- Fall des Tages ----------------
+function zugelassen(f) {
+  if (f.status === "geprueft") return true;
+  return f.status === "entwurf" && entwuerfeErlaubt();
 }
-function speichere(id, l) {
-  try { localStorage.setItem("sim-lauf-" + id, JSON.stringify(l)); } catch { /* egal */ }
+function letztesErgebnis(id) {
+  return verlauf().filter(v => v.fallId === id).at(-1) || null;
 }
+function fallDesTages() {
+  const t = heute();
+  const gemerkt = lies("sim-heute", null);
+  if (gemerkt?.datum === t) {
+    const f = st.faelle.find(x => x.id === gemerkt.id);
+    if (f) return f;
+  }
+  const kand = st.faelle.filter(zugelassen);
+  if (!kand.length) return null;
+  const w = wdh();
+  const faellig = kand.filter(f => w[f.id] && w[f.id].faellig <= t).sort((a, b) => w[a.id].faellig.localeCompare(w[b.id].faellig));
+  const neu = kand.filter(f => !letztesErgebnis(f.id));
+  const rest = [...kand].sort((a, b) => (w[a.id]?.faellig || "").localeCompare(w[b.id]?.faellig || ""));
+  const f = faellig[0] || neu[0] || rest[0];
+  schreib("sim-heute", { datum: t, id: f.id });
+  return f;
+}
+const faelligAnzahl = () => {
+  const w = wdh(), t = heute();
+  return st.faelle.filter(f => zugelassen(f) && w[f.id] && w[f.id].faellig <= t).length;
+};
 
 // ---------------- Routing ----------------
 window.addEventListener("hashchange", route);
@@ -118,11 +156,11 @@ function route() {
   const [, teil, id] = decodeURIComponent(location.hash.slice(1) || "/").split("/");
   window.scrollTo(0, 0);
   if (teil === "heute") {
-    // v0.1: der erste Fall. Auswahl nach Wiederholung und Dienstplan folgt in v0.3.
-    const f = st.faelle[0];
+    const f = fallDesTages();
     if (f) { location.replace("#/fall/" + f.id); return; }
   }
   if (teil === "fall" && id) return zeigeFall(id);
+  if (teil === "verlauf") return zeigeVerlauf();
   if (teil === "einstellungen") return zeigeEinstellungen();
   zeigeStart();
 }
@@ -131,60 +169,169 @@ function route() {
 function statusChip(f) {
   if (f.status === "geprueft") return `<span class="chip gruen">geprüft</span>`;
   if (f.status === "neu-pruefen") return `<span class="chip rot">neu prüfen</span>`;
-  return `<span class="chip gelb">Entwurf – noch nicht freigegeben</span>`;
+  return `<span class="chip gelb">Entwurf</span>`;
 }
-function fortschritt(f) {
-  const l = lauf(f.id);
-  if (!l) return "";
-  if (l.schritt >= f.schritte.length) return `<span class="leise klein">✔︎ durchgespielt</span>`;
-  return `<span class="leise klein">Schritt ${l.schritt + 1} von ${f.schritte.length}</span>`;
+function fallZeile(f) {
+  const e = letztesErgebnis(f.id), w = wdh()[f.id], l = lauf(f.id);
+  const laufend = l && l.schritt > 0 && l.schritt < f.schritte.length;
+  const info = laufend ? `Schritt ${l.schritt + 1} von ${f.schritte.length}`
+    : e ? `zuletzt ${datumKurz(e.datum)} · ${e.prozent} %` : "noch nicht gespielt";
+  const wieder = w ? (w.faellig <= heute() ? `<span class="chip rubin">fällig</span>` : `<span class="leise klein">wieder ${datumKurz(w.faellig)}</span>`) : "";
+  return `
+    <a class="karte zeile" href="#/fall/${esc(f.id)}" data-neu="${f.id}">
+      <div><strong>${esc(f.titel)}</strong><div class="leise klein">${esc(f.thema || f.leitbild)} · ${info}</div></div>
+      <div class="rechts">${statusChip(f)}${wieder}</div>
+    </a>`;
 }
 
 function zeigeStart() {
-  const f = st.faelle[0];
-  if (!f) { inhalt.innerHTML = `<p class="leise mitte">Keine Fälle vorhanden.</p>`; return; }
-  const l = lauf(f.id);
-  const knopf = !l ? "▶︎ Fall starten" : (l.schritt >= f.schritte.length ? "↻ Nochmal spielen" : "▶︎ Fortsetzen");
+  const f = fallDesTages();
+  const v = verlauf();
+  const schnitt = v.length ? Math.round(v.reduce((s, x) => s + x.prozent, 0) / v.length) : null;
+  let held;
+  if (!f) {
+    held = `<section class="karte held"><div class="ueber">Fall des Tages</div>
+      <p>Kein freigegebener Fall vorhanden. In den Einstellungen kannst du Entwürfe zulassen.</p></section>`;
+  } else {
+    const erledigt = v.find(x => x.datum === heute() && x.fallId === f.id);
+    const l = lauf(f.id);
+    const laufend = l && l.schritt > 0 && l.schritt < f.schritte.length;
+    const knopf = erledigt ? "↻ Nochmal spielen" : laufend ? "▶︎ Fortsetzen" : "▶︎ Fall starten";
+    const grund = wdh()[f.id] && wdh()[f.id].faellig <= heute() && !erledigt ? "Wiederholung – beim letzten Mal fehlte etwas" : "";
+    held = `
+      <section class="karte held">
+        <div class="ueber">Fall des Tages · ${new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}</div>
+        <h2>${esc(f.titel)}</h2>
+        <div class="zeile-chips">${statusChip(f)}<span class="chip">${esc(f.thema || f.leitbild)}</span><span class="chip">${esc(f.schwierigkeit)}</span></div>
+        ${grund ? `<p class="klein rubin-text">↻ ${grund}</p>` : ""}
+        ${erledigt ? `<p class="erledigt">✔︎ Heute erledigt – ${erledigt.prozent} %</p>` : ""}
+        <button class="${erledigt ? "sekundaer" : "primaer"} breit" id="start">${knopf}</button>
+      </section>`;
+  }
   inhalt.innerHTML = `
-    <section class="karte held">
-      <div class="ueber">Fall des Tages</div>
-      <h2>${esc(f.titel)}</h2>
-      <div class="zeile-chips">${statusChip(f)}<span class="chip">${esc(f.schwierigkeit)}</span><span class="chip">Notfallsanitäter</span></div>
-      <p class="leise klein">Rev. ${f.revision} · ${f.schritte.length} Schritte ${fortschritt(f) ? "· " + fortschritt(f) : ""}</p>
-      <button class="primaer breit" id="start">${knopf}</button>
-    </section>
-
-    <h3>Alle Fälle</h3>
-    <div class="liste">
-      ${st.faelle.map(x => `
-        <a class="karte zeile" href="#/fall/${esc(x.id)}">
-          <div><strong>${esc(x.titel)}</strong><div class="leise klein">${esc(x.id)} · Rev. ${x.revision}</div></div>
-          <div class="rechts">${statusChip(x)}${fortschritt(x)}</div>
-        </a>`).join("")}
+    ${held}
+    <div class="kennzahlen">
+      <a class="kz" href="#/verlauf"><strong>${v.length}</strong><span>gespielt</span></a>
+      <a class="kz" href="#/verlauf"><strong>${schnitt ?? "–"}${schnitt != null ? " %" : ""}</strong><span>Durchschnitt</span></a>
+      <a class="kz" href="#/verlauf"><strong>${faelligAnzahl()}</strong><span>fällig</span></a>
     </div>
-
+    <h3>Alle Fälle</h3>
+    <div class="liste">${st.faelle.map(fallZeile).join("")}</div>
     <section class="karte hinweisbox">
       <strong>Fachliche Grundlage</strong>
       <p class="klein">Bewertet wird nur, was in Wissen RD mit einer ÄLRD-Bayern-Quelle belegt ist. Patienten, Umgebung und Werte sind erfunden.
-      Maßgeblich im Einsatz bleiben die gültigen Originalvorgaben des ÄLRD Bayern.</p>
+      Maßgeblich im Einsatz bleiben die gültigen Originalvorgaben des ÄLRD Bayern. „Entwurf“ = von dir noch nicht fachlich freigegeben.</p>
     </section>`;
-  $("#start").onclick = () => {
-    if (l && l.schritt >= f.schritte.length) speichere(f.id, leererLauf());
-    location.hash = "#/fall/" + f.id;
-  };
+  if (f) $("#start").onclick = () => starte(f);
+  inhalt.querySelectorAll("[data-neu]").forEach(a => a.onclick = ev => {
+    ev.preventDefault();
+    starte(st.faelle.find(x => x.id === a.dataset.neu));
+  });
+}
+
+function starte(f) {
+  const l = lauf(f.id);
+  if (!l || l.schritt >= f.schritte.length || l.revision !== f.revision) speichere(f.id, { ...leererLauf(), revision: f.revision });
+  location.hash = "#/fall/" + f.id;
+}
+
+// ---------------- Bewertung ----------------
+function bewerteSchritt(s, l, i) {
+  const antwort = l.antworten[i] || "";
+  const alles = [antwort, ...(l.eingaben[i] || []), ...(l.gefragt[i] || []).map(g => g.frage)].join(" \n ");
+  const t = {};
+  for (const e of s.erwartet || []) {
+    if (e.art !== "fehler") { t[e.id] = erfuellt(alles, e); continue; }
+    const m = /^reihenfolge:([\w-]+)<([\w-]+)$/.exec(e.pruefung || "");
+    if (m) {
+      const a = s.erwartet.find(x => x.id === m[1]), b = s.erwartet.find(x => x.id === m[2]);
+      const pa = erstePosition(antwort, a?.begriffe), pb = erstePosition(antwort, b?.begriffe);
+      t[e.id] = pa >= 0 && pb >= 0 && pa < pb;
+    } else {
+      t[e.id] = trifft(antwort, e.begriffe);
+    }
+  }
+  l.treffer[i] = t;
+}
+
+// Zustand einer Erwartung: erkannt · selbst · fehlt · nein (Plus nicht genannt) · nachfrage · fehler · ok
+function zustand(e, l, i) {
+  const tr = l.treffer[i]?.[e.id];
+  if (e.art === "fehler") {
+    if (!tr) return "ok";
+    const a = l.fehlerAntwort[i]?.[e.id];
+    return a === "ja" ? "fehler" : a === "nein" ? "ok" : "nachfrage";
+  }
+  // Ein bestätigter Fehler kann eine Pflicht aufheben (z. B. Thiamin genannt, aber nach der Glukose)
+  const s = l._schritte?.[i];
+  if (s && (s.erwartet || []).some(x => x.art === "fehler" && x.betrifft === e.id && l.fehlerAntwort[i]?.[x.id] === "ja" && l.treffer[i]?.[x.id])) {
+    return l.selbst[i]?.[e.id] ? "selbst" : "fehlt";
+  }
+  if (tr) return "erkannt";
+  if (e.art === "plus") return "nein";
+  return l.selbst[i]?.[e.id] ? "selbst" : "fehlt";
+}
+function punkteSchritt(s, l, i) {
+  let erreicht = 0, max = 0, offen = 0, plus = 0;
+  for (const e of s.erwartet || []) {
+    const z = zustand(e, l, i);
+    if (e.art === "pflicht" || e.art === "vertretbar") { max += PUNKTE[e.art]; if (z === "erkannt" || z === "selbst") erreicht += PUNKTE[e.art]; }
+    if (e.art === "plus" && z === "erkannt") plus += PUNKTE.plus;   // Pluspunkte zählen nicht in die Prozent
+    if (e.art === "fehler" && z === "fehler" && !e.betrifft) erreicht += PUNKTE.fehler;   // mit „betrifft“ zählt nur die aufgehobene Pflicht
+    if (z === "nachfrage") offen++;
+  }
+  return { erreicht, max, offen, plus };
+}
+function gesamt(f, l) {
+  let erreicht = 0, max = 0, plus = 0;
+  const fehlend = [], fehler = [];
+  let selbst = 0;
+  f.schritte.forEach((s, i) => {
+    const p = punkteSchritt(s, l, i);
+    erreicht += p.erreicht; max += p.max; plus += p.plus;
+    for (const e of s.erwartet || []) {
+      const z = zustand(e, l, i);
+      if (z === "fehlt") fehlend.push(e);
+      if (z === "fehler") fehler.push(e);
+      if (z === "selbst") selbst++;
+    }
+  });
+  const prozent = max ? Math.max(0, Math.min(100, Math.round(100 * erreicht / max))) : 100;
+  return { erreicht: Math.max(0, erreicht), max, prozent, fehlend, fehler, selbst, plus };
+}
+
+function speichereErgebnis(f, l) {
+  if (l.gespeichert) return;
+  const g = gesamt(f, l);
+  const v = verlauf();
+  v.push({
+    datum: heute(), zeit: new Date().toISOString(), fallId: f.id, titel: f.titel, revision: f.revision,
+    erreicht: g.erreicht, max: g.max, prozent: g.prozent, selbst: g.selbst,
+    fehlend: g.fehlend.map(e => ({ id: e.id, text: e.text })), fehler: g.fehler.map(e => ({ id: e.id, text: e.text }))
+  });
+  schreib("sim-verlauf", v.slice(-500));
+  const w = wdh();
+  const fehlerhaft = g.fehlend.length > 0 || g.fehler.length > 0;
+  const stufe = fehlerhaft ? 0 : Math.min((w[f.id]?.stufe ?? 0) + 1, INTERVALLE.length - 1);
+  w[f.id] = { stufe, faellig: plusTage(heute(), INTERVALLE[stufe]) };
+  schreib("sim-wdh", w);
+  l.gespeichert = true;
+  speichere(f.id, l);
 }
 
 // ---------------- Fall spielen ----------------
 function quelleHtml(f, q) {
   const titel = (f.quellenTitel || {})[q.eintrag] || q.eintrag;
-  return `<a class="quelle" href="${WISSEN}${encodeURIComponent(q.eintrag)}" target="_blank" rel="noopener">📖 ${esc(titel)} → ${esc(q.abschnitt)}</a>`;
+  return `<a class="quelle" href="${WISSEN}${encodeURIComponent(q.eintrag)}" target="_blank" rel="noopener">📖 ${esc(titel)}${q.abschnitt ? " → " + esc(q.abschnitt) : ""}</a>`;
 }
 
 function zeigeFall(id) {
   const f = st.faelle.find(x => x.id === id);
   if (!f) { inhalt.innerHTML = `<p class="leise mitte">Fall „${esc(id)}“ nicht gefunden.</p>`; return; }
   let l = lauf(id);
-  if (!l) { l = leererLauf(); speichere(id, l); }
+  if (!l || l.revision !== f.revision) { l = { ...leererLauf(), revision: f.revision }; speichere(id, l); }
+  for (const k of ["eingaben", "treffer", "selbst", "fehlerAntwort"]) l[k] = l[k] || {};
+  Object.defineProperty(l, "_schritte", { value: f.schritte, enumerable: false });
   if (l.schritt >= f.schritte.length) return zeigeAbschluss(f, l);
 
   const i = l.schritt;
@@ -221,6 +368,8 @@ function zeigeFall(id) {
         </div>`}
     </div>` : "";
 
+  const p = aufgeloest ? punkteSchritt(s, l, i) : null;
+
   inhalt.innerHTML = `
     <div class="fall-kopf">
       <a href="#/" class="link">‹ Übersicht</a>
@@ -238,27 +387,28 @@ function zeigeFall(id) {
         ${aufgeloest
           ? `<div class="meine">${esc(l.antworten[i] || "– keine Antwort –")}</div>`
           : `<textarea id="antwort" rows="5" placeholder="Tippen oder 🎙 Diktat über die Tastatur …">${esc(l.antworten[i] || "")}</textarea>
-             <button id="festhalten" class="primaer breit">Antwort festhalten & Auflösung zeigen</button>`}
+             <button id="festhalten" class="primaer breit">Antwort festhalten & auswerten</button>`}
       </div>
     </section>
-    ${aufgeloest ? aufloesungHtml(f, s, erhoben) : ""}
-    ${aufgeloest ? `<button id="weiter" class="primaer breit">${i + 1 < f.schritte.length ? "Weiter →" : "Zum Abschluss →"}</button>` : ""}`;
+    ${aufgeloest ? aufloesungHtml(f, s, l, i, p) : ""}
+    ${aufgeloest ? `<button id="weiter" class="primaer breit" ${p.offen ? "disabled" : ""}>${p.offen ? "Bitte zuerst die Nachfrage beantworten" : i + 1 < f.schritte.length ? "Weiter →" : "Zur Auswertung →"}</button>` : ""}`;
 
-  // Antwortentwurf mitschreiben, damit nichts verloren geht
   const ta = $("#antwort");
   if (ta) ta.oninput = () => { l.antworten[i] = ta.value; speichere(id, l); };
 
   const erh = $("#erheben");
   if (erh) {
     const go = () => {
-      const neu = s.werte.filter(w => !erhoben.includes(w.name) && trifft(erh.value, w.begriffe));
-      if (!erh.value.trim()) return;
+      const text = erh.value.trim();
+      if (!text) return;
+      const neu = s.werte.filter(w => !erhoben.includes(w.name) && trifft(text, w.begriffe));
       if (!neu.length) {
-        const schon = s.werte.some(w => erhoben.includes(w.name) && trifft(erh.value, w.begriffe));
+        const schon = s.werte.some(w => erhoben.includes(w.name) && trifft(text, w.begriffe));
         hinweis(schon ? "Schon erhoben" : "Nichts Passendes erkannt – anders formulieren?", !schon);
         return;
       }
       l.erhoben[i] = [...erhoben, ...neu.map(w => w.name)];
+      l.eingaben[i] = [...(l.eingaben[i] || []), text];
       speichere(id, l);
       zeigeFall(id);
       $("#erheben")?.focus();
@@ -285,14 +435,24 @@ function zeigeFall(id) {
   const fh = $("#festhalten");
   if (fh) fh.onclick = () => {
     const text = $("#antwort").value.trim();
-    if (!text && !confirm("Ohne Antwort weiter zur Auflösung?")) return;
+    if (!text && !confirm("Ohne Antwort weiter zur Auswertung?")) return;
     l.antworten[i] = text;
-    // Was in der Antwort genannt wurde, gilt als erhoben bzw. gefragt
     if (s.werte) l.erhoben[i] = [...new Set([...erhoben, ...s.werte.filter(w => trifft(text, w.begriffe)).map(w => w.name)])];
     l.aufgeloest[i] = true;
+    bewerteSchritt(s, l, i);
     speichere(id, l);
     zeigeFall(id);
   };
+
+  // „Hatte ich“ und Fehler-Nachfragen
+  inhalt.querySelectorAll("[data-selbst]").forEach(b => b.onclick = () => {
+    l.selbst[i] = { ...(l.selbst[i] || {}), [b.dataset.selbst]: !l.selbst[i]?.[b.dataset.selbst] };
+    speichere(id, l); zeigeFall(id);
+  });
+  inhalt.querySelectorAll("[data-fehler]").forEach(b => b.onclick = () => {
+    l.fehlerAntwort[i] = { ...(l.fehlerAntwort[i] || {}), [b.dataset.fehler]: b.dataset.wert };
+    speichere(id, l); zeigeFall(id);
+  });
 
   const we = $("#weiter");
   if (we) we.onclick = () => {
@@ -303,21 +463,48 @@ function zeigeFall(id) {
   };
 }
 
-function aufloesungHtml(f, s, erhoben) {
+const SYMBOL = { erkannt: "✅", selbst: "☑️", fehlt: "⚠️", nein: "➖", nachfrage: "❓", fehler: "❌", ok: "✔︎" };
+const ZUSTANDTEXT = {
+  erkannt: "erkannt", selbst: "selbst abgehakt", fehlt: "fehlt", nein: "nicht genannt",
+  nachfrage: "Nachfrage", fehler: "Fehler", ok: "kein Fehler"
+};
+
+function aufloesungHtml(f, s, l, i, p) {
+  const erhoben = l.erhoben[i] || [];
   const nichtErhoben = (s.werte || []).filter(w => !erhoben.includes(w.name));
   const erwartet = s.erwartet || [];
+  const zeilen = erwartet.map(e => {
+    const z = zustand(e, l, i);
+    // Fehler, die nicht ausgelöst wurden, nur als Merksatz unten zeigen
+    if (e.art === "fehler" && !l.treffer[i]?.[e.id]) return "";
+    let aktion = "";
+    if ((e.art === "pflicht" || e.art === "vertretbar") && (z === "fehlt" || z === "selbst"))
+      aktion = `<button class="mini ${z === "selbst" ? "an" : ""}" data-selbst="${e.id}">${z === "selbst" ? "☑️ Hatte ich (zurücknehmen)" : "Hatte ich"}</button>`;
+    if (e.art === "fehler" && z !== "ok" || (e.art === "fehler" && l.fehlerAntwort[i]?.[e.id] === "nein")) {
+      const a = l.fehlerAntwort[i]?.[e.id];
+      aktion = `<div class="nachfrage"><span>${esc(e.nachfrage || "Hast du das so gemacht?")}</span>
+        <button class="mini ${a === "ja" ? "an rot" : ""}" data-fehler="${e.id}" data-wert="ja">Ja</button>
+        <button class="mini ${a === "nein" ? "an" : ""}" data-fehler="${e.id}" data-wert="nein">Nein</button></div>`;
+    }
+    return `
+      <div class="soll ${e.art} z-${z}">
+        <div class="soll-kopf"><span class="art">${ART[e.art]}</span><span class="zustand">${SYMBOL[z]} ${ZUSTANDTEXT[z]}</span></div>
+        <div class="soll-text">${esc(e.text)}</div>
+        <div class="soll-erkl">${esc(e.erklaerung)}</div>
+        ${quelleHtml(f, e.quelle)}
+        ${aktion}
+      </div>`;
+  }).join("");
+  const merk = erwartet.filter(e => e.art === "fehler" && !l.treffer[i]?.[e.id]);
   return `
     <section class="karte aufloesung">
-      <div class="ueber">Auflösung</div>
+      <div class="aufl-kopf"><div class="ueber">Auswertung</div>
+        ${p.max || erwartet.length ? `<div class="punkte">${p.erreicht} / ${p.max} Punkte${p.plus ? ` <span class="plus">+${p.plus} Plus</span>` : ""}</div>` : ""}</div>
       ${s.hinweisBewertung ? `<p class="klein hinweis-zeile">ℹ️ ${esc(s.hinweisBewertung)}</p>` : ""}
       ${s.bewertung ? `<p class="leise klein">Bewertung: ${esc(s.bewertung)}</p>` : ""}
-      ${erwartet.map(e => `
-        <div class="soll ${e.art}">
-          <div class="soll-kopf"><span class="art">${ART[e.art][0]} ${ART[e.art][1]}</span></div>
-          <div class="soll-text">${esc(e.text)}</div>
-          <div class="soll-erkl">${esc(e.erklaerung)}</div>
-          ${quelleHtml(f, e.quelle)}
-        </div>`).join("")}
+      ${zeilen}
+      ${merk.length ? `<div class="block"><div class="block-titel">Typische Fehler – hier vermieden</div>
+        ${merk.map(e => `<div class="merk">✔︎ ${esc(e.text)} <span class="leise">– ${esc(e.erklaerung)}</span></div>`).join("")}</div>` : ""}
       ${nichtErhoben.length ? `
         <div class="block">
           <div class="block-titel">Nicht erhoben</div>
@@ -328,13 +515,24 @@ function aufloesungHtml(f, s, erhoben) {
 }
 
 function zeigeAbschluss(f, l) {
+  speichereErgebnis(f, l);
+  const g = gesamt(f, l);
+  const w = wdh()[f.id];
+  const quelleVon = e => quelleHtml(f, e.quelle);
   inhalt.innerHTML = `
     <div class="fall-kopf"><a href="#/" class="link">‹ Übersicht</a><span class="leise klein">${esc(f.titel)} · Rev. ${f.revision}</span></div>
-    <section class="karte held">
-      <div class="ueber">Fall abgeschlossen</div>
+    <section class="karte held ergebnis">
+      <div class="ueber">Auswertung</div>
       <h2>${esc(f.titel)}</h2>
-      <p class="leise klein">Die Bewertung mit Punkten kommt in Version 0.2.</p>
+      <div class="ring" style="--p:${g.prozent}"><span>${g.prozent} %</span></div>
+      <p class="mitte-text">${g.erreicht} von ${g.max} Punkten${g.plus ? ` · +${g.plus} Plus` : ""}${g.selbst ? ` · davon ${g.selbst}× selbst abgehakt` : ""}</p>
+      <p class="mitte-text klein ${g.fehlend.length || g.fehler.length ? "rubin-text" : "gruen-text"}">
+        ${g.fehlend.length || g.fehler.length ? `↻ Kommt wieder am ${datumKurz(w.faellig)}` : `✔︎ Alles Wesentliche dabei – nächste Wiederholung am ${datumKurz(w.faellig)}`}</p>
     </section>
+    ${g.fehler.length ? `<h3>Fehler</h3><section class="karte">${g.fehler.map(e => `
+      <div class="lernpunkt"><strong>❌ ${esc(e.text)}</strong><div class="soll-erkl">${esc(e.erklaerung)}</div>${quelleVon(e)}</div>`).join("")}</section>` : ""}
+    ${g.fehlend.length ? `<h3>Gefehlt</h3><section class="karte">${g.fehlend.map(e => `
+      <div class="lernpunkt"><strong>⚠️ ${esc(e.text)}</strong><div class="soll-erkl">${esc(e.erklaerung)}</div>${quelleVon(e)}</div>`).join("")}</section>` : ""}
     <h3>Lernpunkte</h3>
     <section class="karte">
       ${f.lernpunkte.map(p => `
@@ -347,11 +545,31 @@ function zeigeAbschluss(f, l) {
     <h3>Deine Antworten</h3>
     <section class="karte">
       ${f.schritte.map((s, n) => `
-        <div class="rueckblick"><div class="leise klein">${n + 1}. ${esc(PHASEN[s.phase] || s.phase)}</div>
-<div class="rb-text">${esc(l.antworten[n] || "–")}</div></div>`).join("")}
+        <div class="rueckblick"><div class="leise klein">${n + 1}. ${esc(PHASEN[s.phase] || s.phase)}</div><div class="rb-text">${esc(l.antworten[n] || "–")}</div></div>`).join("")}
     </section>
-    <button id="nochmal" class="primaer breit">↻ Nochmal spielen</button>`;
-  $("#nochmal").onclick = () => { speichere(f.id, leererLauf()); zeigeFall(f.id); };
+    <button id="nochmal" class="sekundaer breit">↻ Nochmal spielen</button>
+    <a href="#/" class="primaer breit knopf-link">Zur Übersicht</a>`;
+  $("#nochmal").onclick = () => { speichere(f.id, { ...leererLauf(), revision: f.revision }); zeigeFall(f.id); };
+}
+
+// ---------------- Verlauf ----------------
+function zeigeVerlauf() {
+  const v = verlauf();
+  const luecken = {};
+  for (const x of v) for (const e of [...x.fehlend, ...x.fehler]) {
+    luecken[e.text] = (luecken[e.text] || 0) + 1;
+  }
+  const top = Object.entries(luecken).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  inhalt.innerHTML = `
+    <div class="fall-kopf"><a href="#/" class="link">‹ Übersicht</a></div>
+    <h2>Verlauf</h2>
+    ${top.length ? `<h3>Deine häufigsten Lücken</h3><section class="karte">${top.map(([t, n]) =>
+      `<div class="zeile-info"><span>${esc(t)}</span><strong>${n}×</strong></div>`).join("")}</section>` : ""}
+    <h3>Gespielte Fälle</h3>
+    <section class="karte">${v.length ? [...v].reverse().map(x => `
+      <div class="zeile-info"><span>${datumKurz(x.datum)} · ${esc(x.titel)}</span><strong>${x.prozent} %</strong></div>`).join("")
+      : `<p class="leise klein">Noch nichts gespielt.</p>`}</section>
+    <p class="leise klein">Verlauf und Wiederholungen liegen bisher nur auf diesem Gerät.</p>`;
 }
 
 // ---------------- Einstellungen ----------------
@@ -362,20 +580,31 @@ async function zeigeEinstellungen() {
     <h2>Einstellungen</h2>
     <section class="karte">
       <div class="zeile-info"><span>Version</span><strong>${self.APP_VERSION} (Build ${self.APP_BUILD})</strong></div>
-      <div class="zeile-info"><span>Stand</span><strong>${new Date(self.APP_DATUM).toLocaleDateString("de-DE")}</strong></div>
-      <div class="zeile-info"><span>Fälle</span><strong>${st.faelle.length}</strong></div>
+      <div class="zeile-info"><span>Stand</span><strong>${new Date(self.APP_DATUM + "T12:00:00").toLocaleDateString("de-DE")}</strong></div>
+      <div class="zeile-info"><span>Fälle</span><strong>${st.faelle.length} (${st.faelle.filter(f => f.status === "geprueft").length} geprüft)</strong></div>
+    </section>
+    <h3>Fall des Tages</h3>
+    <section class="karte">
+      <label class="schalter"><input type="checkbox" id="entwuerfe" ${entwuerfeErlaubt() ? "checked" : ""}> Auch Entwürfe als Fall des Tages</label>
+      <p class="leise klein">Solange du die Fälle noch nicht fachlich freigegeben hast. Entwürfe sind in der App gekennzeichnet.</p>
     </section>
     <h3>Konto</h3>
     <section class="karte">
-      <p class="klein">${angemeldet ? "Angemeldet als <strong>" + esc(st.user.email) + "</strong>" : "Ohne Anmeldung – dein Spielstand liegt nur auf diesem Gerät."}</p>
+      <p class="klein">${angemeldet ? "Angemeldet als <strong>" + esc(st.user.email) + "</strong>" : "Ohne Anmeldung."} Verlauf und Wiederholungen liegen bisher nur auf diesem Gerät.</p>
       ${angemeldet ? `<button id="abmelden" class="sekundaer">Abmelden</button>` : `<button id="anmelden" class="sekundaer">Mit Konto anmelden</button>`}
     </section>
-    <h3>Spielstand</h3>
-    <section class="karte">
-      <button id="zuruecksetzen" class="gefahr">Fortschritt aller Fälle zurücksetzen</button>
+    <h3>Daten</h3>
+    <section class="karte knopfreihe">
+      <button id="zuruecksetzen" class="gefahr">Laufende Fälle zurücksetzen</button>
+      <button id="verlauf-weg" class="gefahr">Verlauf und Wiederholungen löschen</button>
     </section>
     <h3>Änderungsprotokoll</h3>
     <section class="karte"><div id="changelog" class="klein leise">Lade …</div></section>`;
+  $("#entwuerfe").onchange = ev => {
+    localStorage.setItem("sim-entwuerfe", ev.target.checked ? "an" : "aus");
+    localStorage.removeItem("sim-heute");
+    hinweis(ev.target.checked ? "Entwürfe zugelassen" : "Nur geprüfte Fälle");
+  };
   if ($("#abmelden")) $("#abmelden").onclick = async () => {
     localStorage.setItem("sim-passwort-schutz", "an");
     st.forceLogin = true;
@@ -383,9 +612,14 @@ async function zeigeEinstellungen() {
   };
   if ($("#anmelden")) $("#anmelden").onclick = () => { st.user = null; zeigeLogin(); };
   $("#zuruecksetzen").onclick = () => {
-    if (!confirm("Fortschritt aller Fälle auf diesem Gerät löschen?")) return;
+    if (!confirm("Laufende Fälle auf diesem Gerät zurücksetzen? Verlauf bleibt erhalten.")) return;
     Object.keys(localStorage).filter(k => k.startsWith("sim-lauf-")).forEach(k => localStorage.removeItem(k));
-    hinweis("Fortschritt zurückgesetzt");
+    hinweis("Laufende Fälle zurückgesetzt");
+  };
+  $("#verlauf-weg").onclick = () => {
+    if (!confirm("Verlauf und alle Wiederholungstermine auf diesem Gerät endgültig löschen?")) return;
+    ["sim-verlauf", "sim-wdh", "sim-heute"].forEach(k => localStorage.removeItem(k));
+    hinweis("Verlauf gelöscht");
   };
   try {
     const md = await fetch("CHANGELOG.md").then(r => r.text());
@@ -410,7 +644,7 @@ if ("serviceWorker" in navigator) {
       });
     });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update(); });
-  });
+  }).catch(() => {});
   let neuGeladen = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (!neuGeladen) { neuGeladen = true; location.reload(); }

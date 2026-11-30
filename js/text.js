@@ -10,21 +10,49 @@ export function woerter(s) {
     .trim();
 }
 
-// Kommt ein Begriff in der Antwort vor?
+// Position eines Begriffs in der Antwort (−1 = kommt nicht vor).
 // Kurze Begriffe (≤ 3 Zeichen, z. B. „bz“, „rr“, „ekg“) nur als ganzes Wort,
 // längere auch als Wortanfang („blutzucker“ trifft „blutzuckermessung“).
 // Mehrwortbegriffe („per os“) als Wortfolge.
-export function enthaelt(antwort, begriff) {
+export function position(antwort, begriff) {
   const a = " " + woerter(antwort) + " ";
   const b = woerter(begriff);
-  if (!b) return false;
-  if (b.length <= 3 || b.includes(" ")) return a.includes(" " + b + " ");
-  return a.includes(" " + b);
+  if (!b) return -1;
+  if (b.includes(" ")) {
+    // Wortfolge; Wörter ab 4 Zeichen dürfen weitergehen („kein kritisch“ trifft „kein kritisches“)
+    const muster = b.split(" ").map(w => w.length <= 3 ? w : w + "[a-z0-9]*").join(" ");
+    const m = new RegExp(" " + muster + " ").exec(a);
+    return m ? m.index : -1;
+  }
+  if (b.length <= 3) return a.indexOf(" " + b + " ");
+  return a.indexOf(" " + b);
 }
+
+export const enthaelt = (antwort, begriff) => position(antwort, begriff) >= 0;
 
 export function trifft(antwort, begriffe = []) {
   return begriffe.some(b => enthaelt(antwort, b));
 }
 
+// Früheste Fundstelle irgendeines Begriffs (−1 = keiner gefunden)
+export function erstePosition(antwort, begriffe = []) {
+  const p = begriffe.map(b => position(antwort, b)).filter(x => x >= 0);
+  return p.length ? Math.min(...p) : -1;
+}
+
+// Erwartung erfüllt? Entweder Begriffsliste (einer genügt) oder Begriffsgruppen (aus jeder Gruppe einer).
+export function erfuellt(antwort, e) {
+  if (e.begriffsgruppen) return e.begriffsgruppen.every(g => trifft(antwort, g));
+  return trifft(antwort, e.begriffe || []);
+}
+
 export const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Datum als JJJJ-MM-TT in Ortszeit
+export const heute = (d = new Date()) => d.toLocaleDateString("sv-SE");
+export function plusTage(datum, n) {
+  const d = new Date(datum + "T12:00:00");
+  d.setDate(d.getDate() + n);
+  return heute(d);
+}

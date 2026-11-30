@@ -97,6 +97,9 @@ Normalisierung und Klangsuche (Kölner Phonetik) wie in Wissen RD abgeglichen.
 | `plus` | sinnvoll, aber nicht zwingend | Zusatzpunkt, keine Wiederholung |
 | `fehler` | Abweichung von der Vorgabe | wird **nicht automatisch abgezogen**: Werden Begriffe erkannt, fragt die App nach („Hast du Glukose oral gegeben?“) – so führt „**kein** Gel, weil …“ nicht zu Abzug |
 
+Punkte: Pflicht und Vertretbar je 2, bestätigter Fehler −2 (hebt ein Fehler eine Pflicht auf, z. B. Thiamin nach statt vor der
+Glukose, zählt nur die aufgehobene Pflicht). Plus-Punkte werden angezeigt, zählen aber nicht in die Prozent.
+
 Nicht erkannte Pflicht-Erwartungen kannst du in der Auswertung selbst als „Hatte ich“ abhaken
 (wird gekennzeichnet). Grenze dieses Verfahrens: Freie Formulierungen ohne passenden Begriff werden nicht
 verstanden – die Begriffslisten wachsen deshalb mit (wie die Lernschleife bei Wissen RD).
@@ -206,9 +209,10 @@ und Wissen RD übernommen. Quelle: `icons/gen_icons.py` (Vorschlag 1) → `icons
 
 | Version | Inhalt |
 |---|---|
-| 0.1 | Gerüst, Login, Icon, Version, ein Fall spielbar (ohne Bewertung) |
-| 0.2 | Bewertung + Auswertung mit Links nach Wissen RD |
-| 0.3 | Verlauf + Wiederholung, Fall des Tages |
+| 0.1 ✅ | Gerüst, Login, Icon, Version, ein Fall spielbar (ohne Bewertung) |
+| 0.2 ✅ | Bewertung + Auswertung mit Links nach Wissen RD, Farben Anthrazit/Rubin/Gold |
+| 0.3 ✅ | Verlauf + Wiederholung, Fall des Tages (vorerst nur auf dem Gerät), Fälle Trauma-Schmerz und Anaphylaxie |
+| 0.3.x | Verlauf über Firestore zwischen Geräten abgleichen (braucht Regel-Ergänzung im Repo WissenRD) |
 | 0.4 | Kurzbefehle (Siri + Automation mit Dienstplan), Board-Kachel |
 | 0.5 | Fallsammlung: ein bis zwei Fälle je ÄLRD-Leitbild, alle von dir geprüft |
 | später | Quiz-Einbindung, RS-Modus, optional KI-gestützte Bewertung freier Antworten |
