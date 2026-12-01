@@ -9,6 +9,7 @@ import {
 import { firebaseConfig } from "./firebase-config.js";
 import { erstelleSync } from "./sync.js";
 import { trifft, erfuellt, erstePosition, esc, heute, plusTage } from "./text.js";
+import { diktatKnopf, diktatLaeuft, pruefeSchluessel } from "./diktat.js";
 
 const WISSEN = "https://wissen.vjbackhaus.de/#/e/";
 const PHASEN = {
@@ -47,7 +48,7 @@ const sync = erstelleSync(app, {
   entferneLokal: k => localStorage.removeItem(k),
   beiAenderung: (art, id) => {
     zeigeSyncStatus();
-    if (art === "status" || !st.user) return;
+    if (art === "status" || !st.user || diktatLaeuft()) return;
     const [, teil, fallId] = decodeURIComponent(location.hash.slice(1) || "/").split("/");
     if (!teil) zeigeStart();
     else if (teil === "verlauf") zeigeVerlauf();
@@ -66,6 +67,8 @@ function zeigeSyncStatus() {
 window.addEventListener("online", zeigeSyncStatus);
 window.addEventListener("offline", zeigeSyncStatus);
 const verlauf = () => lies("sim-verlauf", []);
+const groqSchluessel = () => lies("sim-groq", {}).key || "";
+const diktatOptionen = { schluessel: groqSchluessel, hinweis, einrichten: () => { location.hash = "#/einstellungen"; } };
 const wdh = () => lies("sim-wdh", {});
 
 // ---------------- Anmeldung ----------------
@@ -424,7 +427,7 @@ function zeigeFall(id) {
         <div class="block-titel">❓ ${esc(s.frage)}</div>
         ${aufgeloest
           ? `<div class="meine">${esc(l.antworten[i] || "– keine Antwort –")}</div>`
-          : `<textarea id="antwort" rows="5" placeholder="Tippen oder 🎙 Diktat über die Tastatur …">${esc(l.antworten[i] || "")}</textarea>
+          : `<textarea id="antwort" rows="5" placeholder="Tippen oder diktieren …">${esc(l.antworten[i] || "")}</textarea>
              <button id="festhalten" class="primaer breit">Antwort festhalten & auswerten</button>`}
       </div>
     </section>
@@ -432,7 +435,9 @@ function zeigeFall(id) {
     ${aufgeloest ? `<button id="weiter" class="primaer breit" ${p.offen ? "disabled" : ""}>${p.offen ? "Bitte zuerst die Nachfrage beantworten" : i + 1 < f.schritte.length ? "Weiter →" : "Zur Auswertung →"}</button>` : ""}`;
 
   const ta = $("#antwort");
-  if (ta) ta.oninput = () => { l.antworten[i] = ta.value; speichere(id, l); };
+  const wachsen = () => { ta.style.height = "auto"; ta.style.height = Math.max(128, ta.scrollHeight + 2) + "px"; };
+  if (ta) { ta.oninput = () => { l.antworten[i] = ta.value; speichere(id, l); wachsen(); }; requestAnimationFrame(wachsen); }
+  ["#antwort", "#fragen", "#erheben"].forEach(sel => diktatKnopf($(sel), diktatOptionen));
 
   const erh = $("#erheben");
   if (erh) {
@@ -670,6 +675,19 @@ async function zeigeEinstellungen() {
       <div class="zeile-info"><span>Stand</span><strong>${new Date(self.APP_DATUM + "T12:00:00").toLocaleDateString("de-DE")}</strong></div>
       <div class="zeile-info"><span>Fälle</span><strong>${sichtbareFaelle().length} geprüft · ${sichtbareFaelle().filter(bekannt).length} gespielt</strong></div>
     </section>
+    <h3>Diktat 🎙</h3>
+    <section class="karte">
+      <p class="klein">Die 🎙-Taste in jedem Antwortfeld nimmt auf und erkennt den Text mit <strong>Groq Whisper</strong> (gut bei Fachbegriffen).
+        Ohne Schlüssel oder ohne Verbindung übernimmt die Spracherkennung des Browsers. Kurzbefehl am Mac: <kbd>ctrl</kbd> + <kbd>M</kbd>.</p>
+      <div class="zeile-info"><span>Groq Whisper</span><strong id="groq-status" class="${groqSchluessel() ? "an" : "leise"}">${groqSchluessel() ? "● aktiv" : "nicht eingerichtet"}</strong></div>
+      <div class="eingabe-zeile">
+        <input id="groq-key" type="password" placeholder="Groq-Schlüssel gsk_… (derselbe wie im Board)" autocomplete="off" spellcheck="false" value="${esc(groqSchluessel())}">
+        <button id="groq-speichern" class="sekundaer">Prüfen & speichern</button>
+      </div>
+      <p class="klein leise">Den Schlüssel bekommst du kostenlos unter console.groq.com → API Keys.
+        ${angemeldet ? "Er wird mit deinem Konto zwischen deinen Geräten abgeglichen." : "Ohne Anmeldung bleibt er nur auf diesem Gerät."}</p>
+      ${groqSchluessel() ? `<button id="groq-weg" class="mini">Schlüssel entfernen</button>` : ""}
+    </section>
     <h3>Gemeldete Fehler</h3>
     <section class="karte">${meldungenHtml()}</section>
     <h3>Konto</h3>
@@ -686,6 +704,26 @@ async function zeigeEinstellungen() {
     <h3>Änderungsprotokoll</h3>
     <section class="karte"><div id="changelog" class="klein leise">Lade …</div></section>`;
   verdrahteMeldungen();
+  $("#groq-speichern").onclick = async () => {
+    const key = $("#groq-key").value.trim();
+    if (!key) { hinweis("Bitte zuerst den Schlüssel einfügen", true); return; }
+    const b = $("#groq-speichern");
+    b.disabled = true; b.textContent = "Prüfe …";
+    try {
+      await pruefeSchluessel(key);
+      schreib("sim-groq", { key, stand: Date.now() });
+      hinweis("✅ Groq Whisper aktiv – die 🎙-Taste ist bereit");
+      zeigeEinstellungen();
+    } catch (e) {
+      hinweis("❌ " + (e.message || "Prüfung fehlgeschlagen"), true);
+      b.disabled = false; b.textContent = "Prüfen & speichern";
+    }
+  };
+  if ($("#groq-weg")) $("#groq-weg").onclick = () => {
+    if (!confirm("Groq-Schlüssel entfernen? Die 🎙-Taste nutzt dann die Spracherkennung des Browsers.")) return;
+    schreib("sim-groq", { key: "", stand: Date.now() });
+    zeigeEinstellungen();
+  };
   if ($("#abmelden")) $("#abmelden").onclick = async () => {
     localStorage.setItem("sim-passwort-schutz", "an");
     st.forceLogin = true;

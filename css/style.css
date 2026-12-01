@@ -190,3 +190,53 @@ button.melden { background: none; border: 0; padding: 4px 0; margin-top: 4px; fo
 button.melden:hover { color: var(--akzent); }
 .meldung { padding: 8px 0; border-top: 1px solid var(--linie); }
 .meldung:first-child { border-top: 0; padding-top: 0; }
+
+/* ---------- Diktat-Taste 🎙 (v1.0.2) ---------- */
+.diktat-feld { position: relative; margin-top: 4px; }
+.eingabe-zeile .diktat-feld { flex: 1; min-width: 0; margin: 0; }
+.diktat-feld > textarea { margin: 0; padding-right: 58px; resize: none; min-height: 128px; overflow-y: hidden; }
+.diktat-feld > input { margin: 0; padding-right: 46px; }
+.diktat-feld.hoert > textarea, .diktat-feld.hoert > input {
+  border-color: var(--akzent); box-shadow: 0 0 0 3px var(--akzent-weich);
+}
+.eingabe-zeile .diktat-knopf, .diktat-knopf {
+  position: absolute; right: 10px; bottom: 10px; z-index: 1;
+  width: 40px; height: 40px; padding: 0; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  background: var(--karte); color: var(--akzent);
+  border: 1px solid var(--linie);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 4px 12px rgba(208, 32, 78, .14);
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .12s ease;
+}
+.diktat-feld > input + .diktat-knopf { width: 32px; height: 32px; right: 6px; bottom: 50%; transform: translateY(50%); }
+.diktat-feld > input + .diktat-knopf:active { transform: translateY(50%) scale(.92); }
+@media (hover: hover) { .diktat-knopf:not([data-zustand="aufnahme"]):not(:disabled):hover { color: #fff; background: var(--knopf); border-color: transparent; } }
+.diktat-knopf:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.diktat-knopf svg { grid-area: 1 / 1; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.diktat-knopf svg.mic rect { fill: currentColor; stroke: none; }
+.diktat-knopf svg.stopp { display: none; fill: currentColor; stroke: none; }
+.diktat-feld > input + .diktat-knopf svg { width: 17px; height: 17px; }
+.diktat-knopf .kreisel { grid-area: 1 / 1; display: none; width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--akzent-weich); border-top-color: var(--akzent); animation: diktat-dreh .8s linear infinite; }
+.diktat-knopf .zeit {
+  position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%);
+  font: 600 .78rem/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--akzent);
+  background: var(--akzent-weich); padding: 5px 8px; border-radius: 99px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+}
+.diktat-knopf[data-zustand="aufnahme"] { background: var(--knopf); color: #fff; border-color: transparent; animation: diktat-puls 1.6s ease-out infinite; }
+.diktat-knopf[data-zustand="aufnahme"] svg.mic { display: none; }
+.diktat-knopf[data-zustand="aufnahme"] svg.stopp { display: block; }
+.diktat-knopf[data-zustand="aufnahme"] .zeit { opacity: 1; }
+.diktat-knopf[data-zustand="erkenne"] { opacity: 1; }
+.diktat-knopf[data-zustand="erkenne"] svg { display: none; }
+.diktat-knopf[data-zustand="erkenne"] .kreisel { display: block; }
+@keyframes diktat-puls {
+  0% { box-shadow: 0 0 0 0 rgba(255, 74, 112, .55); }
+  70% { box-shadow: 0 0 0 12px rgba(255, 74, 112, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 74, 112, 0); }
+}
+@keyframes diktat-dreh { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .diktat-knopf { animation: none !important; } }
+kbd { font: 600 .78em ui-monospace, "SF Mono", Menlo, monospace; border: 1px solid var(--linie); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; }
+#groq-status.an { color: var(--gruen); }

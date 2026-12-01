@@ -3,7 +3,7 @@
 // Die App arbeitet weiter mit dem lokalen Speicher (schnell, offline). Dieses Modul spiegelt ihn nach
 // Firestore und führt Änderungen anderer Geräte zusammen:
 //
-//   sim_nutzer/{uid}                 wdh (Wiederholungen je Fall), heute (Fall des Tages), meldungen,
+//   sim_nutzer/{uid}                 wdh (Wiederholungen je Fall), heute (Fall des Tages), meldungen, groq (Diktat-Schlüssel),
 //                                    verlaufGeloeschtAm, laeufeGeloeschtAm
 //   sim_nutzer/{uid}/verlauf/{id}    je gespieltem Fall ein Eintrag (wird nur ergänzt)
 //   sim_nutzer/{uid}/laeufe/{fall}   laufender Fall als JSON-Text + geaendert (ms)
@@ -94,6 +94,11 @@ export function erstelleSync(app, { lies, schreibLokal, entferneLokal, beiAender
     if (!gleich(mm, lm)) { schreibLokal("sim-meldungen", mm); geaendert = true; }
     if (!gleich(mm, rm)) setzeFelder({ meldungen: mm });
 
+    // Groq-Schlüssel fürs Diktat: neuerer Stand gewinnt
+    const rg = r.groq || null, lg = lies("sim-groq", null);
+    if (rg && (!lg || (rg.stand || 0) > (lg.stand || 0))) schreibLokal("sim-groq", rg);
+    else if (lg && (!rg || (lg.stand || 0) > (rg.stand || 0))) setzeFelder({ groq: lg });
+
     if (geaendert) beiAenderung("daten");
     if (!bereit) { bereit = true; abonniereRest(); }
   }
@@ -178,6 +183,7 @@ export function erstelleSync(app, { lies, schreibLokal, entferneLokal, beiAender
       else if (k === "sim-wdh") setzeFelder({ wdh: v });
       else if (k === "sim-heute") setzeFelder({ heute: v });
       else if (k === "sim-meldungen") setzeFelder({ meldungen: v });
+      else if (k === "sim-groq") setzeFelder({ groq: v });
       else if (k.startsWith("sim-lauf-")) {
         const id = k.slice(9);
         clearTimeout(zeitgeber[id]);

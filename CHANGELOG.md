@@ -1,5 +1,8 @@
 # Änderungsprotokoll Fallsimulator
 
+## v1.0.2 (Build 11) – 2026-12-01
+- 🎙-Taste in jedem Antwort-, Frage- und Erhebungsfeld: Diktat mit Groq Whisper (Fachbegriffe), Rückfall auf die Spracherkennung des Browsers; Schlüssel unter ⚙️ → Diktat, wird zwischen den Geräten abgeglichen; am Mac auch ctrl + M
+
 ## v1.0.1 (Build 10) – 2026-11-30
 - Erste reguläre Version: zwölf geprüfte Fälle, alle Spieltests bestanden, Abgleich über Firestore, Siri-Kurzbefehle, Fehler melden
 

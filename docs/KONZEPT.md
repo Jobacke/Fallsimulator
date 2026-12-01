@@ -83,9 +83,12 @@ Das Siri-Lesekonto bekommt keinen Zugriff (der Kurzbefehl öffnet nur die App).
 
 Was du in einer Phase **nicht** erhoben oder gefragt hast, wird am Ende angezeigt („nicht erhoben: Temperatur 35,2 °C“).
 
-**Eingabe:** Textfeld pro Phase. Sprache über das **Diktat der iOS-Tastatur** (funktioniert sicher).
-Eine eigene Mikrofon-Taste in der App prüfen wir im Test – ob die Spracherkennung im Browser in einer
-Home-Bildschirm-App zuverlässig läuft, ist offen.
+**Eingabe:** Textfeld pro Phase, Tippen oder Diktat. Ab v1.0.2 hat jedes Antwort-, Frage- und Erhebungsfeld eine
+**🎙-Taste** (antippen → sprechen → nochmal antippen; am Mac auch `ctrl` + `M`). Der Text wird an der Schreibstelle eingefügt.
+1. **Groq Whisper large-v3** (bevorzugt): Aufnahme im Browser, Erkennung mit deutschem Rettungsdienst-Fachwortschatz.
+   Schlüssel unter ⚙️ → Diktat (derselbe wie im Board), wird mit dem Konto zwischen den Geräten abgeglichen (`sim_nutzer/{uid}.groq`).
+2. **Spracherkennung des Browsers** (Rückfall): ohne Schlüssel, ohne Verbindung oder wenn Groq nicht erreichbar ist.
+Das Diktat der iOS-/macOS-Tastatur funktioniert weiterhin. Test: `python3 werkzeug/diktattest.py`.
 
 ---
 
@@ -235,6 +238,7 @@ und Wissen RD übernommen. Quelle: `icons/gen_icons.py` (Vorschlag 1) → `icons
 | 0.5 ✅ | Abgleich über Firestore zwischen Geräten (und Safari ↔ Home-Bildschirm); Regel-Ergänzung im Repo WissenRD |
 | 0.6 ✅ | Prüfprozess durch Claude, keine Spoiler, „⚑ melden“, sieben geprüfte Fälle |
 | 1.0 ✅ | **Erste reguläre Version (v1.0.1):** zwölf geprüfte Fälle (Themen bleiben bis zum Spielen verborgen), alle Spieltests bestanden |
+| 1.0.2 ✅ | 🎙-Taste: Groq Whisper mit Rückfall auf die Spracherkennung des Browsers |
 | 1.1 | Weitere Fälle nach demselben Prüfprozess; Themen, die sich nicht vollständig gegen das ÄLRD-Original prüfen lassen, bleiben draußen |
 | später | Quiz-Einbindung, RS-Modus, optional KI-gestützte Bewertung freier Antworten |
 
