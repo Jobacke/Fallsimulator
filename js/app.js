@@ -36,11 +36,7 @@ function hinweis(text, fehler = false) {
 }
 const datumKurz = d => new Date(d + "T12:00:00").toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
 
-const verEl = $("#version");
-verEl.textContent = `Version ${self.APP_VERSION} (Build ${self.APP_BUILD})`;
-verEl.style.cursor = "pointer";
-verEl.title = "Tippen zum Prüfen & Laden neuer Versionen";
-verEl.addEventListener("click", async () => {
+const checkFallUpdate = async () => {
   const applyReload = async () => {
     try {
       if ("caches" in window) {
@@ -63,15 +59,27 @@ verEl.addEventListener("click", async () => {
     const remoteVer = d && typeof d.version === "string" ? d.version.trim() : "";
     const remoteBuild = d && d.build ? Number(d.build) : null;
     if ((remoteVer && remoteVer !== String(self.APP_VERSION)) || (remoteBuild && remoteBuild > Number(self.APP_BUILD))) {
-      hinweis(`Neue Version ${remoteVer || self.APP_VERSION} gefunden – wird geladen…`);
+      hinweis(`Neue Version v${remoteVer || self.APP_VERSION} gefunden – wird geladen…`);
       setTimeout(applyReload, 500);
     } else {
-      hinweis(`✓ Version ${self.APP_VERSION} (Build ${self.APP_BUILD}) ist aktuell!`);
+      hinweis(`✓ Fallsimulator v${self.APP_VERSION} ist aktuell!`);
     }
   } catch {
-    hinweis(`Installiert: Version ${self.APP_VERSION} (Update-Check offline nicht möglich)`);
+    hinweis(`Installiert: v${self.APP_VERSION} (Update-Check offline nicht möglich)`);
   }
-});
+};
+const verBadge = $("#version-badge");
+if (verBadge) {
+  verBadge.textContent = `v${self.APP_VERSION}`;
+  verBadge.addEventListener("click", checkFallUpdate);
+}
+const verEl = $("#version");
+if (verEl) {
+  verEl.textContent = `v${self.APP_VERSION} (Build ${self.APP_BUILD})`;
+  verEl.style.cursor = "pointer";
+  verEl.title = "Tippen zum Prüfen & Laden neuer Versionen";
+  verEl.addEventListener("click", checkFallUpdate);
+}
 
 // ---------------- Lokaler Speicher (+ Abgleich, wenn angemeldet) ----------------
 const lies = (k, standard) => { try { return JSON.parse(localStorage.getItem(k)) ?? standard; } catch { return standard; } };
