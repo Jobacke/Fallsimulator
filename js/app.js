@@ -36,7 +36,42 @@ function hinweis(text, fehler = false) {
 }
 const datumKurz = d => new Date(d + "T12:00:00").toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
 
-$("#version").textContent = `Version ${self.APP_VERSION} (Build ${self.APP_BUILD})`;
+const verEl = $("#version");
+verEl.textContent = `Version ${self.APP_VERSION} (Build ${self.APP_BUILD})`;
+verEl.style.cursor = "pointer";
+verEl.title = "Tippen zum Prüfen & Laden neuer Versionen";
+verEl.addEventListener("click", async () => {
+  const applyReload = async () => {
+    try {
+      if ("caches" in window) {
+        const ks = await caches.keys();
+        await Promise.all(ks.map(k => caches.delete(k)));
+      }
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.update().catch(() => {})));
+      }
+    } catch {}
+    const u = new URL(location.href);
+    u.searchParams.set("_r", String(Date.now()));
+    location.replace(u.toString());
+  };
+  try {
+    const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const d = await res.json();
+    const remoteVer = d && typeof d.version === "string" ? d.version.trim() : "";
+    const remoteBuild = d && d.build ? Number(d.build) : null;
+    if ((remoteVer && remoteVer !== String(self.APP_VERSION)) || (remoteBuild && remoteBuild > Number(self.APP_BUILD))) {
+      hinweis(`Neue Version ${remoteVer || self.APP_VERSION} gefunden – wird geladen…`);
+      setTimeout(applyReload, 500);
+    } else {
+      hinweis(`✓ Version ${self.APP_VERSION} (Build ${self.APP_BUILD}) ist aktuell!`);
+    }
+  } catch {
+    hinweis(`Installiert: Version ${self.APP_VERSION} (Update-Check offline nicht möglich)`);
+  }
+});
 
 // ---------------- Lokaler Speicher (+ Abgleich, wenn angemeldet) ----------------
 const lies = (k, standard) => { try { return JSON.parse(localStorage.getItem(k)) ?? standard; } catch { return standard; } };
